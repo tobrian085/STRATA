@@ -1,0 +1,27 @@
+/* Shared controls for the engineering workspace. */
+:root{font:12px "Segoe UI",Arial,sans-serif;color:var(--fg);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}
+button{border:1px solid var(--border-strong);border-radius:2px;padding:6px 10px;background:var(--accent);color:var(--on-accent);cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:var(--panel);color:var(--fg);border-color:var(--border)}
+.text-button{background:transparent;border-color:transparent;color:var(--muted)}a{color:var(--fg);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:14px;font-weight:600}h2{font-size:12px;font-weight:600}h3{font-size:10px;font-weight:600}small,.subtle{font-size:10px;color:var(--muted);line-height:1.5}
+label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 5px;font-size:11px}label span{color:var(--muted);font-size:10px}
+input:not([type=file]),select{width:100%;padding:6px 7px;border:1px solid var(--border-strong);border-radius:2px;background:var(--field);color:var(--fg);min-width:0}
+input:focus-visible{outline:2px solid var(--focus);outline-offset:1px}input:disabled{opacity:.45}input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--accent);cursor:pointer}
+input[type=checkbox]{width:auto;padding:0;accent-color:var(--accent)}.pair,.triple{display:grid;grid-template-columns:1fr 1fr;gap:10px}.triple{grid-template-columns:1fr}
+fieldset{border:0;padding:0;margin:0;min-inline-size:0}.card{background:var(--panel);min-width:0}.tag{font-size:10px;color:var(--muted);white-space:nowrap;font-weight:400}
+button:focus-visible,a:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+summary{cursor:pointer;list-style:none;position:relative;padding:10px 24px 10px 12px;font-size:11px;font-weight:600}summary::-webkit-details-marker{display:none}
+summary::after{content:"▸";position:absolute;right:10px;top:10px;color:var(--muted)}details[open]>summary::after{content:"▾"}
+summary span{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:2px}.menu-body{padding:0 12px 12px}.menu-body small{display:block;margin:8px 0}
+.fixed{display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:8px;margin-top:10px;color:var(--muted);font-size:10px}.fixed strong{display:block;color:var(--fg);font-weight:400}
+#custom-position{padding:8px;border:1px solid var(--border);margin-top:10px}#custom-position label{margin-top:4px}.orbit-position-control{margin:12px 0}.orbit-position-control output{font-variant-numeric:tabular-nums}
+.solar-values{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.solar-values dt{font-size:10px;color:var(--muted)}.solar-values dd{margin:4px 0;font-size:11px;font-variant-numeric:tabular-nums}.solar-values div:last-child{grid-column:1/-1}
+.scene-readout{display:grid;gap:10px;padding:12px 0}.scene-readout small{display:block;margin:0}.scene-readout strong{display:block;font-size:13px;margin-top:3px;font-weight:500}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-block:1px solid var(--border);padding:10px 0}.metric{font-size:16px;font-variant-numeric:tabular-nums;margin-top:3px}
+.state{margin-top:8px}.state summary{padding-left:0}table{border-collapse:collapse;width:100%;font-size:10px}th,td{display:block;text-align:left;padding:4px 0;overflow-wrap:anywhere}th{color:var(--muted);font-weight:400;border-top:1px solid var(--border)}
+.assumptions ul{padding-left:16px;line-height:1.6;font-size:11px;color:var(--muted)}
+canvas{display:block;width:100%;background:var(--canvas);border-radius:0}#geometry-view{touch-action:none;cursor:grab}#geometry-view:active{cursor:grabbing}
+.legend{display:flex;align-items:center;justify-content:center;gap:7px;font-size:10px;color:var(--muted)}.key{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px}
+.wire-control{display:flex;align-items:center;gap:5px;font-size:10px;margin:0;white-space:nowrap}
+[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

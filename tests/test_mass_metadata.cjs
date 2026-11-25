@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),H=require('../spacecad/ui/thermal_math.js');
+const record={property:'SW-MassProp-Config-0',configuration_index:0,mass_value:2.390743,value_as_stored:'2.390743',scope:'part-total',units:null,requires_review:true,source:'docProps/ISolidWorksInformation.xml'};
+const model={schema_version:1,units:'m',source:{type:'solidworks-native-saved-mesh',mass_properties:[record]},components:[{id:'a',name:'part',material:{name:null},surface:{},triangles:[[[0,0,0],[1,0,0],[0,1,0]]]}]};
+assert.equal(H.cadMassCandidates(model).length,1);assert.equal(H.defaults(model).profiles[0].mass_kg,null,'Saved values need an explicit review action');
+for(const [raw,unit,expected] of [[1,'kg',1],[1000,'g',1],[1000000,'mg',1],[1,'lb',.45359237],[16,'oz',.45359237]])assert.ok(Math.abs(H.massToKg(raw,unit)-expected)<1e-12);
+for(const unit of ['',null,'__proto__','stone'])assert.throws(()=>H.massToKg(1,unit));
+for(const v of [NaN,Infinity,-1,0,1e20])assert.throws(()=>H.massToKg(v,'kg'));
+assert.equal(H.cadMassCandidates({...model,source:{...model.source,type:'solidworks-native-assembly-saved-mesh'}}).length,0);
+assert.equal(H.cadMassCandidates({...model,components:[...model.components,...model.components]}).length,0);
+for(const change of [{scope:'assembly-total'},{units:'kg'},{requires_review:false},{source:'unknown'},{configuration_index:1},{mass_value:NaN},{value_as_stored:'3'},{property:['SW-MassProp-Config-0']}])assert.equal(H.cadMassCandidates({...model,source:{...model.source,mass_properties:[{...record,...change}]}}).length,0);
+console.log('Saved CAD mass: reviewed metadata only, no implicit mass assignment, unit conversions, invalid values, configuration consistency and assembly-total exclusion passed.');

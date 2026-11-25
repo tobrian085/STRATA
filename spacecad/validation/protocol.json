@@ -1,0 +1,26 @@
+{
+  "registered_before_run": true,
+  "span": [
+    "2026-01-01T00:00:00Z",
+    "2027-01-01T00:00:00Z"
+  ],
+  "orbit": {
+    "altitude_km": 500,
+    "inclination_deg": 51.6,
+    "raan_deg": 0,
+    "phase_deg": 0,
+    "j2": false
+  },
+  "point_sun_reference": {
+    "Earth_radius_km": 6378.137,
+    "Sun_radius_km": 1e-06,
+    "light_time": false,
+    "stellar_aberration": false
+  },
+  "tolerances": {
+    "textbook_absolute_fraction": 0.01,
+    "gmat_event_seconds": 60,
+    "unmatched_events": 0
+  },
+  "scope": "Matched spherical-Earth Sun-center model, independent GMAT point-mass propagation. Does not validate node-only J2 against full J2."
+}

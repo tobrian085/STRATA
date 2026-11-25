@@ -1,0 +1,54 @@
+{
+  "protocol.json": {
+    "bytes": 672,
+    "sha256": "b05ce1091d4b027d3a2c50cf9d0d88247bc3eef40bf1005b26436f2c682cb193"
+  },
+  "comparison.json": {
+    "bytes": 937303,
+    "sha256": "4a3c725ce3b89ac4ede398f517ab82a833d1540f208b033abb775d5d06e1eb3e"
+  },
+  "point-sun-year.script": {
+    "bytes": 1265,
+    "sha256": "f940ea58b0a55239d361c83c2100c42a1d8cb350f512e67aa36bc5e3d2f2b1d5"
+  },
+  "point-sun-year-events.txt": {
+    "bytes": 722344,
+    "sha256": "9c002c49568cfde14e04d3fa34be141c85edc4fa6c610fc905c106a09193abc1"
+  },
+  "spherical-point-sun.tpc": {
+    "bytes": 135661,
+    "sha256": "040ac19c033100fd9a34f61b38265846f6720b78b96347b9cc550c9aa76cf4ed"
+  },
+  "full-j2-year.script": {
+    "bytes": 1417,
+    "sha256": "b82c93caa785e6510a5473966b87300364105af00eff336c598efca8799ea95d"
+  },
+  "full-j2-point-sun-year-events.txt": {
+    "bytes": 694134,
+    "sha256": "9190b6bf9221b56d7ffff1cddf906d10e9db78f1dac89b02e5d5238e81d8a18d"
+  },
+  "full-j2-year-console.log": {
+    "bytes": 58155,
+    "sha256": "1ed9489fc2a8e06bbedeeb66298a9b8d45c387997906710d047e6dac74288491"
+  },
+  "physical-year.script": {
+    "bytes": 1276,
+    "sha256": "54da0e17790bf8b29a48822c559990b7aa384ecf2698062da48d6b50d811f5b7"
+  },
+  "physical-year-events.txt": {
+    "bytes": 2034175,
+    "sha256": "02d071a714ded97db5cead910a64feabcd91f55b6a4442140c7d387b156fdbdc"
+  },
+  "physical-year-console.log": {
+    "bytes": 57990,
+    "sha256": "e8da632a7940aca184ae24fde2feeb4de3684b62bd48ecd97c3c991d8937bcb6"
+  },
+  "spacecad_validation_startup.txt": {
+    "bytes": 11167,
+    "sha256": "328919b0cc9a3f2ba37bbea9eb7cb06859e6b905a278116a3d0cb279a6da7734"
+  },
+  "spacecad_physical_startup.txt": {
+    "bytes": 11128,
+    "sha256": "69f6f0f16b8f2d78a1c130f2f634d042f23097fd4871835680e06dac4f62fe31"
+  }
+}

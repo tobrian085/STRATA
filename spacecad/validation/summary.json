@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T00:02:56.798Z",
+  "gmat_version": "R2026a",
+  "gmat_archive_sha256": "f7b00bdeb51e75f5f0a93380a97109f0505e75396f69a43cd5583c21f5fed9fc",
+  "protocol": {
+    "registered_before_run": true,
+    "span": [
+      "2026-01-01T00:00:00Z",
+      "2027-01-01T00:00:00Z"
+    ],
+    "orbit": {
+      "altitude_km": 500,
+      "inclination_deg": 51.6,
+      "raan_deg": 0,
+      "phase_deg": 0,
+      "j2": false
+    },
+    "point_sun_reference": {
+      "Earth_radius_km": 6378.137,
+      "Sun_radius_km": 1e-06,
+      "light_time": false,
+      "stellar_aberration": false
+    },
+    "tolerances": {
+      "textbook_absolute_fraction": 0.01,
+      "gmat_event_seconds": 60,
+      "unmatched_events": 0
+    },
+    "scope": "Matched spherical-Earth Sun-center model, independent GMAT point-mass propagation. Does not validate node-only J2 against full J2."
+  },
+  "passed": true,
+  "j2_scope": "Gate applies to the two-body orbit. Node-only J2 has a separate full-force GMAT comparison; no full J2 trajectory validation is implied.",
+  "thermal_scope": "Thermal screening tests are independent of this orbit/eclipse gate. Material properties and thermal boundary assumptions still require review.",
+  "j2_full_force": {
+    "events": 5337,
+    "reference_sha256": "9190b6bf9221b56d7ffff1cddf906d10e9db78f1dac89b02e5d5238e81d8a18d",
+    "app_events": 5315,
+    "max_daily_fraction_difference": 0.15675228830357946,
+    "scope": "Full-force GMAT J2 versus the app node-only approximation; not a matched propagation model."
+  },
+  "standard_physical": {
+    "events": 15645,
+    "reference_sha256": "02d071a714ded97db5cead910a64feabcd91f55b6a4442140c7d387b156fdbdc"
+  },
+  "gmat": {
+    "passed": true,
+    "start_utc": "2026-01-01T00:00:00Z",
+    "end_utc": "2027-01-01T00:00:00Z",
+    "app_events": 5554,
+    "gmat_events": 5554,
+    "max_entry_error_s": 0.11539406515657902,
+    "max_exit_error_s": 0.10635736398398876,
+    "max_daily_fraction_error": 3.069629483098968e-06,
+    "reference_sha256": "9c002c49568cfde14e04d3fa34be141c85edc4fa6c610fc905c106a09193abc1",
+    "reference": "GMAT independent point-mass propagation; DE405/SPICE geometric Sun; spherical Earth and controlled point Sun; no light-time/aberration."
+  },
+  "textbook": {
+    "passed": true,
+    "max_absolute_fraction_error": 0.006191413990659683,
+    "max_independent_phase_integral_error": 9.79941492296188e-06
+  },
+  "overall_scope_status": "Two-body reference passed. Full-force J2 gate not passed; current node-only approximation is not precision annual timing."
+}

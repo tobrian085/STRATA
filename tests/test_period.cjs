@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict');
+const P=require('../spacecad/ui/period_math.js'),E=require('../spacecad/ui/eclipse_math.js'),O=require('../spacecad/ui/orbit_math.js'),T=require('../spacecad/ui/time_math.js'),S=require('../spacecad/ui/solar_math.js');
+const c={altitude_km:500,inclination_deg:51.6,raan_deg:0,argument_of_latitude_deg:0,epoch_utc:'2026-01-01T00:00:00Z',j2:true};
+const sc={part_mode:'orbit',part_position_km:[7000,0,0],sun_mode:'manual',sun:{right_ascension_deg:0,declination_deg:0,distance_au:1}},near=(a,b,t=1e-8)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);
+const original=JSON.stringify([c,sc]),r=P.analyze(c,sc,'2026-01-03T00:00:00Z'),duration=2*86400;
+assert.equal(r.duration_s,duration);assert.equal(r.samples[0].elapsed_s,0);assert.equal(r.samples.at(-1).elapsed_s,duration);assert.ok(r.sampling.sample_count<=P.MAX_SAMPLES);
+near(r.eclipse_summary.eclipse_duration_s+r.eclipse_summary.sunlight_duration_s,duration);near(r.time_mean_direct_irradiance_w_m2*duration,r.incident_beam_energy_j_m2,1e-6);
+near(r.orbit_summary.total_raan_drift_deg,O.circularOrbit(c).dynamics.raan_rate_deg_day*2);
+assert.deepEqual(r.end_state.position_km,T.stateAtTime(c,duration).position_km);assert.ok(r.samples.every(s=>s.position_km.every(Number.isFinite)));
+assert.equal(JSON.stringify([c,sc]),original);
+const eclipses=E.analyze(c,sc,duration),reused=P.analyze(c,sc,'2026-01-03T00:00:00Z',{eclipses});near(reused.eclipse_summary.eclipse_duration_s,r.eclipse_summary.eclipse_duration_s);
+// A stale schedule from another scene must not be reused.
+const wrong=E.analyze(c,{...sc,sun:{...sc.sun,declination_deg:90}},duration),correct=P.analyze(c,sc,'2026-01-03T00:00:00Z',{eclipses:wrong});near(correct.eclipse_summary.eclipse_duration_s,r.eclipse_summary.eclipse_duration_s);
+const tiny=P.analyze(c,sc,'2026-01-01T00:00:01Z');assert.equal(tiny.duration_s,1);assert.equal(tiny.samples.length,2);
+const staticScene={...sc,part_mode:'cartesian',part_position_km:[7000,0,0]},lit=P.analyze(c,staticScene,'2026-01-01T01:00:00Z');
+assert.equal(lit.orbit_summary,null);assert.equal(lit.eclipse_summary.eclipse_duration_s,0);near(lit.incident_beam_energy_j_m2,lit.samples[0].unoccluded_irradiance_w_m2*3600,1e-5);assert.deepEqual(lit.end_state.velocity_km_s,[0,0,0]);
+const dark=P.analyze(c,{...staticScene,part_position_km:[-7000,0,0]},'2026-01-01T01:00:00Z');assert.equal(dark.eclipse_summary.eclipse_duration_s,3600);assert.equal(dark.incident_beam_energy_j_m2,0);assert.equal(dark.time_mean_direct_irradiance_w_m2,0);
+const text=P.csv(r),lines=text.trim().split(/\r?\n/);assert.equal(lines.length,r.samples.length+1);assert.equal(lines[0].split(',').length,lines[1].split(',').length);assert.ok(lines.at(-1).startsWith('2026-01-03T00:00:00.000Z,'));assert.doesNotThrow(()=>JSON.parse(JSON.stringify(r)));
+for(const end of [null,c.epoch_utc,'2025-12-31T23:59:59Z','2027-01-03T00:00:00Z'])assert.throws(()=>P.analyze(c,sc,end));
+assert.throws(()=>P.analyze({...c,epoch_utc:'2049-12-31T00:00:00Z'},{...sc,sun_mode:'date'},'2050-01-01T00:00:00Z'));
+const leap=P.analyze({...c,epoch_utc:'2028-02-28T12:00:00Z'},sc,'2028-02-29T12:00:00Z');assert.equal(leap.duration_s,86400);
+const year=P.analyze(c,{...sc,sun_mode:'date'},'2027-01-02T00:00:00Z');assert.equal(year.sampling.sample_count,P.MAX_SAMPLES);assert.equal(year.end_utc,'2027-01-02T00:00:00Z');assert.ok(year.eclipse_summary.interval_count>1000);assert.ok(year.incident_beam_energy_j_m2>0);assert.equal(year.samples.length,P.MAX_SAMPLES);
+console.log('Date-range data: exact endpoints, short/leap/full-year spans, J2 drift, eclipse totals and stale-cache rejection, constant-flux energy, fully blocked/static scenes, bounded sampling, JSON/CSV exports and source preservation passed.');
