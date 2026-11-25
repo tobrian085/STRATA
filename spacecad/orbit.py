@@ -88,8 +88,6 @@ def circular_orbit(config):
     position = [radius * (co*cu-so*su*ci), radius * (so*cu+co*su*ci), radius * su*si]
     velocity = [speed * (-co*su-so*cu*ci), speed * (-so*su+co*cu*ci), speed * cu*si]
     rate = nodal_rate(config)
-    if config.get("j2", False):
-        velocity = [velocity[0]-rate*position[1], velocity[1]+rate*position[0], velocity[2]]
     warnings = [
         "Circular orbit definition only; time evolution and attitude history are pending.",
         "Spherical Earth reference radius; altitude is radial height above 6378.137 km, not geodetic height.",
@@ -101,8 +99,8 @@ def circular_orbit(config):
     if config["altitude_km"] < 160:
         warnings.append("This low altitude is definable mathematically; atmospheric drag and orbital lifetime are not assessed.")
     if config.get("j2", False):
-        warnings[0] = "Circular mean-plane approximation with first-order secular J2 node drift."
-        warnings[2] = "J2 rotates the orbit plane only; no short-period J2 terms, apsidal/mean-motion corrections, drag or maneuvers. Not a full J2 force integration."
+        warnings[0] = "Cartesian central-gravity plus J2 integration from the circular osculating initial state."
+        warnings[2] = "J2 includes short-period motion and evolving osculating elements. Earth pole uses IAU 1976 precession / IAU 1980 nutation; no polar motion, drag, higher gravity harmonics or third bodies."
     return {
         "schema_version": 1, "kind": "circular-earth-orbit", "reference_frame": FRAME,
         "orbit": config, "eccentricity": 0.0, "radius_km": radius,
@@ -110,7 +108,8 @@ def circular_orbit(config):
         "period_s": 2 * math.pi * radius / speed,
         "initial_position_km": position, "initial_velocity_km_s": velocity,
         "constants": {"earth_reference_radius_km": EARTH_RADIUS_KM, "earth_mu_km3_s2": EARTH_MU_KM3_S2},
-        "dynamics": {"model": "j2-node-drift" if config.get("j2", False) else "two-body", "j2": EARTH_J2,
+        "dynamics": {"model": "j2-cartesian" if config.get("j2", False) else "two-body", "j2": EARTH_J2,
+                     **({"integrator": "modified-midpoint-extrapolation-order8", "maximum_step_s": min(600, 2*math.pi*radius/speed/80), "dense_output": "quintic-Hermite", "pole_model": "IAU1976-IAU1980-106", "node_rate_is_estimate": True} if config.get("j2", False) else {}),
                      "raan_rate_rad_s": rate, "raan_rate_deg_day": math.degrees(rate)*86400},
         "warnings": warnings,
     }

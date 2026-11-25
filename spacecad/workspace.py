@@ -10,7 +10,7 @@ from .orbit import DEFAULT_ORBIT, circular_orbit
 from .sun import DEFAULT_SCENE, solar_scene
 
 UI_ASSETS = ("theme.js", "theme.css", "orbit_math.js", "workspace.css", "mesh_render.js", "geometry_view.js",
-             "scene_math.js", "scene_view.js", "time_math.js", "solar_math.js", "options_menu.js",
+             "scene_math.js", "scene_view.js", "j2_math.js", "time_math.js", "solar_math.js", "options_menu.js",
              "windows.js", "file_io.js", "scene_camera.js", "eclipse_math.js", "eclipse_view.js", "period_math.js", "period_view.js", "thermal_math.js", "thermal_worker.js", "thermal_mesh_view.js", "material_library.js", "thermal_picker.js", "thermal_ui.js", "playback_setup.js", "playback.css")
 
 

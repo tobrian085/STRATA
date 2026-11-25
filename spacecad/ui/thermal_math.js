@@ -134,14 +134,14 @@ function earthLoads(profile,setup,light){
   albedo_w:profile.solar_absorptance*profile.radiating_area_m2/4*(2/3)*setup.earth_bond_albedo*solar*q*q*Math.max(0,phase)};
 }
 function sceneAtTime(orbit,scene,elapsed){
- const reference=O.circularOrbit(orbit),state=T.stateAtTime(reference.orbit,elapsed),current={...reference,orbit:{...reference.orbit,raan_deg:state.raan_deg},initial_position_km:state.position_km,initial_velocity_km_s:state.velocity_km_s};
+ const reference=O.circularOrbit(orbit),state=T.stateAtTime(reference.orbit,elapsed),current={...reference,radius_km:state.radius_km,orbit:{...reference.orbit,raan_deg:state.raan_deg,inclination_deg:state.inclination_deg},initial_position_km:state.position_km,initial_velocity_km_s:state.velocity_km_s};
  const light=S.solarScene(current,scene,state.time_utc);light.elapsed_s=elapsed;light.time_utc=state.time_utc;light.argument_of_latitude_deg=scene.part_mode==='orbit'?state.argument_of_latitude_deg:null;
  return {state,current,light};
 }
 function createRun(model,orbit,scene,duration,configuration,{eclipses=null}={}){
  const setup=validateSetup(model,configuration),reference=O.circularOrbit(orbit),sc=S.validateScene(scene),c=reference.orbit;
  const thermalModel=analysisModel(model,setup.analysis_scope);
- T.validatePlayback({duration_s:duration,elapsed_s:0,rate:1},c);S.validateRange(sc,c.epoch_utc,T.stateAtTime(c,duration).time_utc);
+ T.validatePlayback({duration_s:duration,elapsed_s:0,rate:1},c);S.validateRange(sc,c.epoch_utc,T.utcAtTime(c,duration));
  const geometry=prepareGeometry(thermalModel),cache=new Map(),profiles=setup.profiles;
  let eclipseResult=eclipses?.applicable&&eclipses.duration_s===duration&&JSON.stringify(eclipses.orbit)===JSON.stringify(c)&&JSON.stringify(eclipses.scene)===JSON.stringify(sc)?eclipses:null;
  const eclipseJob=eclipseResult?null:E.createScan(c,sc,duration,{include_static:true});

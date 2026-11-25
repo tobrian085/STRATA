@@ -23,7 +23,7 @@ class WorkspaceTests(unittest.TestCase):
             refresh_workspace(timed)
             page = (timed / "index.html").read_text(encoding="utf-8")
             self.assertRegex(page, r'src="playback_setup.js\?v=[0-9a-f]{12}"')
-            self.assertEqual(len(re.findall(r'\?v=[0-9a-f]{12}', page)), 25)
+            self.assertEqual(len(re.findall(r'\?v=[0-9a-f]{12}', page)), 26)
             self.assertRegex(page, r'src="material_library.js\?v=[0-9a-f]{12}"')
             self.assertTrue((timed / "material_library.js").exists())
             self.assertIn('id="thermal-material-library"', page)

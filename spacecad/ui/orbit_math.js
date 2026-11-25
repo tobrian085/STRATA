@@ -46,14 +46,14 @@
     if(Math.abs(si)<1e-12)warnings.push("For an equatorial orbit the ascending node is undefined; RAAN is used as a reference convention.");
     if(c.altitude_km<160)warnings.push("This low altitude is definable mathematically; atmospheric drag and orbital lifetime are not assessed.");
     const rate=nodalRate(c);
-    if(c.j2){warnings[0]="Circular mean-plane approximation with first-order secular J2 node drift.";
-      warnings[2]="J2 rotates the orbit plane only; no short-period J2 terms, apsidal/mean-motion corrections, drag or maneuvers. Not a full J2 force integration.";}
+    if(c.j2){warnings[0]="Cartesian central-gravity plus J2 integration from the circular osculating initial state.";
+      warnings[2]="J2 includes short-period motion and evolving osculating elements. Earth pole uses IAU 1976 precession / IAU 1980 nutation; no polar motion, drag, higher gravity harmonics or third bodies.";}
     const position=[r*(co*cu-so*su*ci),r*(so*cu+co*su*ci),r*su*si];
     return {schema_version:1,kind:"circular-earth-orbit",reference_frame:"J2000-equatorial",orbit:c,
       eccentricity:0,radius_km:r,circular_speed_km_s:speed,period_s:2*Math.PI*r/speed,
       initial_position_km:position,
-      initial_velocity_km_s:[speed*(-co*su-so*cu*ci)-rate*position[1],speed*(-so*su+co*cu*ci)+rate*position[0],speed*cu*si],
-      dynamics:{model:c.j2?"j2-node-drift":"two-body",j2:J2,raan_rate_rad_s:rate,raan_rate_deg_day:rate*180/Math.PI*86400},
+      initial_velocity_km_s:[speed*(-co*su-so*cu*ci),speed*(-so*su+co*cu*ci),speed*cu*si],
+      dynamics:{model:c.j2?"j2-cartesian":"two-body",j2:J2,...(c.j2?{integrator:'modified-midpoint-extrapolation-order8',maximum_step_s:Math.min(600,2*Math.PI*r/speed/80),dense_output:'quintic-Hermite',pole_model:'IAU1976-IAU1980-106',node_rate_is_estimate:true}:{}),raan_rate_rad_s:rate,raan_rate_deg_day:rate*180/Math.PI*86400},
       constants:{earth_reference_radius_km:R,earth_mu_km3_s2:MU},warnings};
   }
   const api={validateOrbit,circularOrbit,nodalRate};

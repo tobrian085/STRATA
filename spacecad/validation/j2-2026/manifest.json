@@ -1,0 +1,90 @@
+{
+  "gmat-console.log": {
+    "bytes": 59676,
+    "sha256": "a91cd214fa9c8e836b4402a2fe87204536487ebd7fc9eab00e0c55be2f93a054"
+  },
+  "gmat-states.txt": {
+    "bytes": 5610,
+    "sha256": "37ed1527101006bd767757cd35361153056cdddd109f874fd25d008e1858e69b"
+  },
+  "protocol.json": {
+    "bytes": 1982,
+    "sha256": "6207295b71e2da5d882b17a7ed0977ae719203048265055828f336e5fc221b20"
+  },
+  "reference.script": {
+    "bytes": 5029,
+    "sha256": "f042830f54f835256159860b22be8c9581a1378cb316c3c02398542b962b3270"
+  },
+  "startup.txt": {
+    "bytes": 11184,
+    "sha256": "d30d6ffa99d70be658995410b18f0699a52297a50f7298356c0c1b4c1625011f"
+  },
+  "extra-cases.script": {
+    "bytes": 6147,
+    "sha256": "c20f0d0b5a3f0195f0bf105efafebf2d3a6ec268e0949d657ae0b83ecebc50d2"
+  },
+  "extra-cases.json": {
+    "bytes": 1555,
+    "sha256": "e689cfcdafe8e8f990ae7a498cf163e09360dcd0466ebbe92fbc5404da0d73ef"
+  },
+  "extra-states.txt": {
+    "bytes": 5600,
+    "sha256": "c66228d7e816371c7d6d1d5d73f7abae3da01dc686cfbda2061b2d200b9b8b56"
+  },
+  "extra-console.log": {
+    "bytes": 3824,
+    "sha256": "fb8e20a65d79e06e442a5e55f91bfa185c77f5102505ff81548cd86664dfcfd2"
+  },
+  "gmat-events/index.json": {
+    "bytes": 643,
+    "sha256": "43801a120567f26a6756fc92af6342277fa3c57bbcb5a828e0b6624284e5d38a"
+  },
+  "gmat-events/part-001.txt": {
+    "bytes": 58269,
+    "sha256": "bf4513382735bd6006787da73bfeb723105e9c94ce1ec4363f141fed68d10be4"
+  },
+  "gmat-events/part-002.txt": {
+    "bytes": 58500,
+    "sha256": "998be2fc9ccaf2dc66ece620134128c0a7f304f7ed171fe1ddddf1331c06b0cd"
+  },
+  "gmat-events/part-003.txt": {
+    "bytes": 58500,
+    "sha256": "21711dc929a3bef9188499066b98f3588146d3a33b7986422d39ff917fad8b5c"
+  },
+  "gmat-events/part-004.txt": {
+    "bytes": 58500,
+    "sha256": "f15424db6389276f40b7c53ab7d97fa5d87d17786132b90027bbf86248c30fc1"
+  },
+  "gmat-events/part-005.txt": {
+    "bytes": 58500,
+    "sha256": "378f37aec5d5f5243f320ecee6d79a1f10b59204d48fa41f8c0b8fd1531f7f7d"
+  },
+  "gmat-events/part-006.txt": {
+    "bytes": 58500,
+    "sha256": "b7ab2e788b01ef398dbf718426e6ad872262002826832089a1b00b01e758a96b"
+  },
+  "gmat-events/part-007.txt": {
+    "bytes": 58500,
+    "sha256": "501c40e1d836bcaabc8f2519b2ffe021fd66ebf4cffec4c68eb4b627f6e3cf34"
+  },
+  "gmat-events/part-008.txt": {
+    "bytes": 58500,
+    "sha256": "7193a2c08898fc927f5fd0a3bdc1201205af310b8bed7c796602a0fb381fbc76"
+  },
+  "gmat-events/part-009.txt": {
+    "bytes": 58500,
+    "sha256": "36015a1bfe4f00beed205348909152216d33215896d9ddc4c8a1c9841ce95f4b"
+  },
+  "gmat-events/part-010.txt": {
+    "bytes": 58500,
+    "sha256": "1b2aac24467a56b83799ed6ae08b3dd06db9768ec06a5a81853afbb799024f8a"
+  },
+  "gmat-events/part-011.txt": {
+    "bytes": 58500,
+    "sha256": "14e4bbdc6b526d00a7d6b5b963a8ff1403cf7f764b4f62cf918b4b023b0fe61f"
+  },
+  "gmat-events/part-012.txt": {
+    "bytes": 50865,
+    "sha256": "ad1ec6ef0d4e1081b8b5a3333d5652302e4d3c4d23b6af842e98910426c0bdb5"
+  }
+}

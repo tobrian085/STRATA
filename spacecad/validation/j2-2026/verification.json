@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "python_tests": 115,
+  "javascript_suites": 29,
+  "python_rerun_after_workspace_packaging_fix": "115 tests passed",
+  "javascript_checks": [
+    "test_assembly_thermal.cjs",
+    "test_eclipse.cjs",
+    "test_eclipse_view.cjs",
+    "test_file_io.cjs",
+    "test_geometry_browser.cjs",
+    "test_gmat_validation.cjs",
+    "test_j2_browser.cjs",
+    "test_j2_force.cjs",
+    "test_j2_year_gmat.cjs",
+    "test_mass_metadata.cjs",
+    "test_material_library.cjs",
+    "test_mesh_render.cjs",
+    "test_options_menu.cjs",
+    "test_orbit_browser.cjs",
+    "test_period.cjs",
+    "test_period_view.cjs",
+    "test_playback_controls.cjs",
+    "test_scene_browser.cjs",
+    "test_scene_camera.cjs",
+    "test_season_view.cjs",
+    "test_solar_browser.cjs",
+    "test_theme.cjs",
+    "test_thermal.cjs",
+    "test_thermal_accuracy.cjs",
+    "test_thermal_colors.cjs",
+    "test_thermal_location.cjs",
+    "test_thermal_orbit.cjs",
+    "test_time_math.cjs",
+    "test_windows.cjs"
+  ],
+  "browser": {
+    "j2_year_and_thermal": {
+      "passed": true,
+      "page_errors": [],
+      "checks": [
+        "year-long cooperative scan and superseding edits",
+        "5337 actual browser eclipse intervals",
+        "year-end position vs independent GMAT",
+        "date-range exact drift and J2 dynamics",
+        "current Validation report link",
+        "shared orbit/thermal XYZ and UTC",
+        "actual J2 thermal worker and eclipse heat input",
+        "playback still advances independently"
+      ]
+    },
+    "thermal_worker_and_fallback": true,
+    "independent_thermal_colors": true
+  },
+  "source_CAD_unchanged": true,
+  "limits": "Reference-year J2-only spherical-Earth/controlled-point-Sun eclipse validation; no arbitrary-mission or hardware qualification."
+}

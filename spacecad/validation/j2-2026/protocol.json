@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "span": [
+    "2026-01-01T00:00:00Z",
+    "2027-01-01T00:00:00Z"
+  ],
+  "orbit": {
+    "altitude_km": 500,
+    "inclination_deg": 51.6,
+    "raan_deg": 0,
+    "argument_of_latitude_deg": 0,
+    "epoch_utc": "2026-01-01T00:00:00Z",
+    "j2": true
+  },
+  "scene": {
+    "part_mode": "orbit",
+    "part_position_km": [
+      6878.137,
+      0,
+      0
+    ],
+    "sun_mode": "date",
+    "sun": {
+      "right_ascension_deg": 0,
+      "declination_deg": 0,
+      "distance_au": 1
+    }
+  },
+  "duration_s": 31536000,
+  "tolerances": {
+    "event_seconds": 60,
+    "absolute_daily_eclipse_fraction": 0.01,
+    "unmatched_events": 0
+  },
+  "threshold_provenance": "Inherited unchanged from ../protocol.json (original registered gate); this record was assembled after the new reference run and is not claimed to be preregistered.",
+  "gmat_version": "R2026a",
+  "archive_url": "https://sourceforge.net/projects/gmat/files/GMAT/GMAT-R2026a/gmat-win-R2026a.zip/download",
+  "archive_sha256": "f7b00bdeb51e75f5f0a93380a97109f0505e75396f69a43cd5583c21f5fed9fc",
+  "scope": "Central gravity plus degree-2/order-0 JGM2 force, spherical Earth and controlled point Sun. No drag, SRP, third-body gravity, relativity, finite solar disc, or hardware/thermal qualification.",
+  "app_gravity": {
+    "mu_km3_s2": 398600.4418,
+    "reference_radius_km": 6378.137,
+    "j2": 0.00108262668
+  },
+  "gmat_gravity": {
+    "mu_km3_s2": 398600.4415,
+    "reference_radius_km": 6378.1363,
+    "normalized_c20": -0.00048416539
+  },
+  "orientation_limits": "IAU 1976 / 106-term IAU 1980 pole with UTC proxy and hourly pole interpolation. GMAT includes additional Earth orientation corrections; their residuals remain in the measured comparison.",
+  "gravity_data_sha256": "bf182b1208e33be3716c8292a3947c1f87d4041ad6663a0c9ae621f65cafc20d",
+  "nutation_data_sha256": "633423d201aaed4cf4bf49427f85c5c3ed0e6c6f394f68d5c369dac673e31566"
+}

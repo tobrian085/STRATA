@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "j2-gmat-year-validation",
+  "passed": true,
+  "dynamics": "j2-cartesian",
+  "start_utc": "2026-01-01T00:00:00Z",
+  "end_utc": "2027-01-01T00:00:00Z",
+  "duration_s": 31536000,
+  "app_events": 5337,
+  "gmat_events": 5337,
+  "matched_events": 5337,
+  "unmatched_events": 0,
+  "max_entry_error_s": 0.9648732673376799,
+  "max_exit_error_s": 1.0488071013242006,
+  "max_daily_fraction_error": 0.00012719329750528197,
+  "tolerances": {
+    "event_seconds": 60,
+    "absolute_daily_eclipse_fraction": 0.01,
+    "unmatched_events": 0
+  },
+  "max_sampled_position_error_km": 0.5552545648619426,
+  "max_sampled_velocity_error_km_s": 0.0006150072834961724,
+  "scope": "Central gravity plus degree-2/order-0 JGM2 force, spherical Earth and controlled point Sun. No drag, SRP, third-body gravity, relativity, finite solar disc, or hardware/thermal qualification.",
+  "orientation_limits": "IAU 1976 / 106-term IAU 1980 pole with UTC proxy and hourly pole interpolation. GMAT includes additional Earth orientation corrections; their residuals remain in the measured comparison."
+}

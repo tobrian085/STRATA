@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>J2 year-long GMAT validation</title><style>body{font:16px/1.6 system-ui;max-width:980px;margin:36px auto;padding:20px;color:#181818;background:white}table{border-collapse:collapse}th,td{border:1px solid #aaa;padding:9px;text-align:left}pre{white-space:pre-wrap}a{color:#17488b}</style><h1>Cartesian J2 · year-long GMAT comparison</h1><p><strong>Passed the inherited eclipse timing gate for the reference case.</strong> A fresh official NASA GMAT R2026a run covers 1 January 2026 to 1 January 2027, starting at 500 km, inclination 51.6°, RAAN 0° and phase 0°. All 5,337 eclipse intervals match, with no missing or extra intervals.</p><table><tr><th>Measure</th><th>Observed</th><th>Limit</th></tr><tr><td>Maximum entry difference</td><td>0.964873 seconds</td><td>60 seconds</td></tr><tr><td>Maximum exit difference</td><td>1.048807 seconds</td><td>60 seconds</td></tr><tr><td>Maximum daily eclipse fraction difference</td><td>0.012719 percentage points</td><td>1 percentage point</td></tr><tr><td>Sampled Cartesian state difference</td><td>0.555255 km at 15 diagnostic samples</td><td>Diagnostic; not an inherited gate</td></tr></table><h2>What changed</h2><p>The former circular plane-only node drift is replaced by Cartesian integration of central gravity and J2. Short-period changes in radius, speed, inclination and phase now follow the force. The osculating circular initial velocity has no artificial node-rotation term. The pole uses IAU 1976 precession and the 106-term IAU 1980 nutation series. Fixed epoch checkpoints and quintic dense output preserve deterministic backward/forward seeking; eighth-order modified-midpoint extrapolation is checked independently by step halving.</p><h2>Scope and limits</h2><p>The reference intentionally matches a spherical Earth and controlled point Sun. GMAT uses degree 2/order 0 JGM2, whereas the app retains its documented WGS84 constants. Additional Earth orientation corrections in GMAT, approximate Sun ephemerides and UTC proxies remain in the measured residual. The result covers this reference year and starting orbit; it does not validate arbitrary missions, finite solar-disc eclipses, higher harmonics, drag, third-body gravity, maneuvers, attitude or thermal hardware. Mean node rate is shown only as an estimate; actual drift comes from the propagated state.</p><p>The 60-second, zero-unmatched and one-percentage-point limits are inherited unchanged from the original registered protocol. The new protocol record was assembled after this run and is not represented as a new preregistration. The historical failed node-only result remains available in the <a href="../report.html">earlier validation record</a>.</p><h2>Reproduce</h2><p>Run <code>node tools/validate_j2_gmat.cjs</code> or the complete regression suite. The utility checks all input hashes, matches intervals by overlap, compares all 365 daily fractions and reports Cartesian diagnostics. To rerun GMAT, download the official R2026a Windows release linked in protocol.json, use its bundled data, adapt the retained startup paths, and run GmatConsole.exe -s STARTUP -r reference.script. Each propagation command uses its own elapsed-days duration; the saved state report verifies the complete accumulated span.</p><p><a href="protocol.json">Protocol and constants</a> · <a href="manifest.json">Input hashes</a> · <a href="gmat-events/index.json">Raw GMAT events · ordered parts and original hash</a> · <a href="gmat-states.txt">Raw Cartesian states</a> · <a href="gmat-console.log">Console record</a> · <a href="reference.script">GMAT script</a> · <a href="startup.txt">Startup configuration</a> · <a href="comparison.json">All daily and state comparisons</a></p><h2>Compact summary</h2><pre>{
+  &quot;schema_version&quot;: 1,
+  &quot;kind&quot;: &quot;j2-gmat-year-validation&quot;,
+  &quot;passed&quot;: true,
+  &quot;dynamics&quot;: &quot;j2-cartesian&quot;,
+  &quot;start_utc&quot;: &quot;2026-01-01T00:00:00Z&quot;,
+  &quot;end_utc&quot;: &quot;2027-01-01T00:00:00Z&quot;,
+  &quot;duration_s&quot;: 31536000,
+  &quot;app_events&quot;: 5337,
+  &quot;gmat_events&quot;: 5337,
+  &quot;matched_events&quot;: 5337,
+  &quot;unmatched_events&quot;: 0,
+  &quot;max_entry_error_s&quot;: 0.9648732673376799,
+  &quot;max_exit_error_s&quot;: 1.0488071013242006,
+  &quot;max_daily_fraction_error&quot;: 0.00012719329750528197,
+  &quot;tolerances&quot;: {
+    &quot;event_seconds&quot;: 60,
+    &quot;absolute_daily_eclipse_fraction&quot;: 0.01,
+    &quot;unmatched_events&quot;: 0
+  },
+  &quot;max_sampled_position_error_km&quot;: 0.5552545648619426,
+  &quot;max_sampled_velocity_error_km_s&quot;: 0.0006150072834961724,
+  &quot;scope&quot;: &quot;Central gravity plus degree-2/order-0 JGM2 force, spherical Earth and controlled point Sun. No drag, SRP, third-body gravity, relativity, finite solar disc, or hardware/thermal qualification.&quot;,
+  &quot;orientation_limits&quot;: &quot;IAU 1976 / 106-term IAU 1980 pole with UTC proxy and hourly pole interpolation. GMAT includes additional Earth orientation corrections; their residuals remain in the measured comparison.&quot;
+}</pre>

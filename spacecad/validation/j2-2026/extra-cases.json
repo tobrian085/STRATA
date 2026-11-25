@@ -1,0 +1,74 @@
+[
+  {
+    "id": 0,
+    "name": "Equatorial",
+    "orbit": {
+      "altitude_km": 500,
+      "inclination_deg": 0,
+      "raan_deg": 0,
+      "argument_of_latitude_deg": 0,
+      "epoch_utc": "2026-01-01T00:00:00Z",
+      "j2": true
+    }
+  },
+  {
+    "id": 1,
+    "name": "Polar",
+    "orbit": {
+      "altitude_km": 500,
+      "inclination_deg": 90,
+      "raan_deg": 33,
+      "argument_of_latitude_deg": 45,
+      "epoch_utc": "2026-01-01T00:00:00Z",
+      "j2": true
+    }
+  },
+  {
+    "id": 2,
+    "name": "Retrograde",
+    "orbit": {
+      "altitude_km": 700,
+      "inclination_deg": 110,
+      "raan_deg": 123,
+      "argument_of_latitude_deg": 73,
+      "epoch_utc": "2026-01-01T00:00:00Z",
+      "j2": true
+    }
+  },
+  {
+    "id": 3,
+    "name": "Geosynchronous",
+    "orbit": {
+      "altitude_km": 35786,
+      "inclination_deg": 10,
+      "raan_deg": 250,
+      "argument_of_latitude_deg": 270,
+      "epoch_utc": "2026-01-01T00:00:00Z",
+      "j2": true
+    }
+  },
+  {
+    "id": 4,
+    "name": "Critical",
+    "orbit": {
+      "altitude_km": 400,
+      "inclination_deg": 63.43494882,
+      "raan_deg": 72,
+      "argument_of_latitude_deg": 270,
+      "epoch_utc": "2026-01-01T00:00:00Z",
+      "j2": true
+    }
+  },
+  {
+    "id": 5,
+    "name": "AssemblyOrbit",
+    "orbit": {
+      "altitude_km": 500,
+      "inclination_deg": 51.6,
+      "raan_deg": 121,
+      "argument_of_latitude_deg": 85,
+      "epoch_utc": "2026-01-01T00:00:00Z",
+      "j2": true
+    }
+  }
+]

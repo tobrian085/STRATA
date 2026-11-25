@@ -15,7 +15,7 @@ function createScan(config,scene,endUtc,{eclipses=null,model_reference=null}={})
  const samples=[],stats={};let index=0,darkIndex=0,energy=0,done=false,result=null;
  const fields=["beta_deg","part_sun_distance_au","unoccluded_irradiance_w_m2","direct_irradiance_w_m2","speed_km_s"];
  function sample(t){
-  const state=T.stateAtTime(c,t),current={...reference,orbit:{...c,raan_deg:state.raan_deg},initial_position_km:state.position_km,initial_velocity_km_s:state.velocity_km_s};
+  const state=T.stateAtTime(c,t),current={...reference,radius_km:state.radius_km,orbit:{...c,raan_deg:state.raan_deg,inclination_deg:state.inclination_deg},initial_position_km:state.position_km,initial_velocity_km_s:state.velocity_km_s};
   const light=S.solarScene(current,sc,state.time_utc);
   const p=light.part_position_km,v=staticMode?[0,0,0]:state.velocity_km_s;
   return {elapsed_s:t,time_utc:state.time_utc,position_km:p.slice(),velocity_km_s:v.slice(),
@@ -51,7 +51,7 @@ function createScan(config,scene,endUtc,{eclipses=null,model_reference=null}={})
    duration_s:duration,dynamics:reference.dynamics,part_mode:sc.part_mode,
    orbit_summary:staticMode?null:{radius_km:reference.radius_km,altitude_km:c.altitude_km,inclination_deg:c.inclination_deg,
     reference_period_s:reference.period_s,phase_cycles:duration/reference.period_s,raan_rate_deg_day:reference.dynamics.raan_rate_deg_day,
-    total_raan_drift_deg:reference.dynamics.raan_rate_deg_day*duration/86400,start_raan_deg:samples[0].raan_deg,end_raan_deg:samples.at(-1).raan_deg,
+    total_raan_drift_deg:samples.at(-1).raan_drift_deg,start_raan_deg:samples[0].raan_deg,end_raan_deg:samples.at(-1).raan_deg,
     node_defined:Math.abs(Math.sin(c.inclination_deg*Math.PI/180))>=1e-12},
    eclipse_summary:{eclipse_duration_s:eclipseResult.eclipse_duration_s,sunlight_duration_s:eclipseResult.sunlight_duration_s,
     eclipse_fraction:eclipseResult.eclipse_fraction,interval_count:eclipseResult.interval_count,longest_eclipse_s:longest,
@@ -59,7 +59,7 @@ function createScan(config,scene,endUtc,{eclipses=null,model_reference=null}={})
    incident_beam_energy_j_m2:energy,incident_beam_energy_kwh_m2:energy/3.6e6,time_mean_direct_irradiance_w_m2:energy/duration,
    sampled_extrema:stats,sampling:{sample_count:count,spacing_s:dt,maximum_samples:MAX_SAMPLES,method:"Uniform samples including both endpoints; linear unoccluded flux integrated only over computed sunlight intervals."},
    start_state:samples[0],end_state:samples.at(-1),eclipses:eclipseResult.intervals,samples,
-   assumptions:[staticMode?"Custom part position is static with zero assigned velocity; orbit settings are reference only.":c.j2?"First-order secular J2 node drift on a circular path; no short-period, apsidal or mean-motion J2 corrections.":"Two-body circular orbit without J2.",
+   assumptions:[staticMode?"Custom part position is static with zero assigned velocity; orbit settings are reference only.":c.j2?"Cartesian J2 trajectory with evolving radius and osculating plane; mean node rate is an estimate. No higher harmonics, drag or third bodies.":"Two-body circular orbit without J2.",
     "Earth masking is a spherical-Earth Sun-center ray test, not finite-disc eclipse coverage. Boundaries are clipped to the selected range.",
     "Reported longest/shortest intervals are within the selected window and may be clipped at its boundaries.",
     "Extrema and flux integrals are sampled approximations; eclipse durations use the adaptive event engine. Sampling can miss short irradiance extrema.",

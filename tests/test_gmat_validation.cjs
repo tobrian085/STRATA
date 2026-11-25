@@ -22,7 +22,7 @@ for(const altitude of [160,500,1000,10000,35786,100000])for(const ratio of [0,.2
 }assert.ok(worst<.01);
 // Preserve the failed fidelity comparison; never silently promote the J2 approximation to validated.
 assert.equal(parse('full-j2-point-sun-year-events.txt').length,5337);
-assert.equal(E.analyze({...c,j2:true},s,365*86400).intervals.length,5315);
+assert.equal(summary.j2_full_force.app_events,5315,'Historical plane-only comparison is preserved; current Cartesian J2 has a separate gate.');
 assert.ok(summary.j2_full_force.max_daily_fraction_difference>.15);
 assert.match(summary.overall_scope_status,/not precision/);
-console.log('GMAT: evidence hashes, 5,554 yearly events, 365 daily fractions, 54 textbook cases and explicit full-J2 validation limit passed.');
+console.log('GMAT: evidence hashes, 5,554 yearly events, 365 daily fractions, 54 textbook cases and preserved historical node-only limit passed.');

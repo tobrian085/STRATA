@@ -48,10 +48,10 @@ def validate_scene(config):
     return result
 
 
-def solar_scene(orbit_config, scene_config, time_utc=None):
+def solar_scene(orbit_config, scene_config, time_utc=None, position_km=None):
     orbit = circular_orbit(orbit_config)
     scene = validate_scene(scene_config)
-    part = orbit["initial_position_km"] if scene["part_mode"] == "orbit" else scene["part_position_km"]
+    part = (position_km if position_km is not None else orbit["initial_position_km"]) if scene["part_mode"] == "orbit" else scene["part_position_km"]
     part_radius = math.hypot(*part)
     if part_radius <= EARTH_RADIUS_KM:
         raise ValueError("The part reference point must be outside the Earth reference sphere.")
@@ -105,8 +105,7 @@ def solar_scene(orbit_config, scene_config, time_utc=None):
 def solar_scene_at_time(orbit_config, scene_config, elapsed_s):
     from .dynamics import state_at_time
     state = state_at_time(orbit_config, elapsed_s)
-    light = solar_scene({**orbit_config, "argument_of_latitude_deg": state["argument_of_latitude_deg"], "raan_deg": state["raan_deg"]}, scene_config,
-                        time_utc=state["time_utc"])
+    light = solar_scene(orbit_config, scene_config, time_utc=state["time_utc"], position_km=state['position_km'])
     light.update({"elapsed_s": state["elapsed_s"], "time_utc": state["time_utc"]})
     return light
 

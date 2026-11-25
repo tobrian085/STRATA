@@ -1,5 +1,5 @@
-/* Earth/Sun-center eclipse intervals for the existing two-body reference orbit.
-   Spherical Earth, point Sun, no penumbra/J2/atmosphere. See README Eclipse results.
+/* Earth/Sun-center eclipse intervals for two-body or Cartesian J2 trajectories.
+   Spherical Earth, point Sun, no penumbra/atmosphere. See README Eclipse results.
    Background scans use angular Lipschitz bounds, not a fixed sampling cadence. */
 (function(root){
 "use strict";
@@ -21,10 +21,10 @@ function sunVector(scene,utc){
  return [Math.cos(dec)*Math.cos(ra),Math.cos(dec)*Math.sin(ra),Math.sin(dec)].map(x=>x*r*AU);
 }
 function orbitMetrics(config,sun,elapsed=0){
- const orbit=O.circularOrbit(config),b=basis({...orbit.orbit,raan_deg:orbit.orbit.raan_deg+O.nodalRate(config)*elapsed*180/Math.PI}),s=unit(sun),distance=Math.hypot(...sun);
+ const orbit=O.circularOrbit(config),state=config.j2?T.stateAtTime(config,elapsed):null,b=basis(state?{...orbit.orbit,raan_deg:state.raan_deg,inclination_deg:state.inclination_deg}:orbit.orbit),s=unit(sun),distance=Math.hypot(...sun);
  if(sun.length!==3||!sun.every(Number.isFinite)||!Number.isFinite(distance)||distance<=R)throw Error("Invalid Sun position for eclipse results.");
  const beta=Math.asin(clamp(dot(b.n,s))),projection=Math.hypot(dot(b.p,s),dot(b.q,s));
- const alpha=Math.asin(R/orbit.radius_km),cap=alpha+Math.asin(R/distance);
+ const alpha=Math.asin(R/(state?.radius_km||orbit.radius_km)),cap=alpha+Math.asin(R/distance);
  const half=projection<1e-15?(cap>Math.PI/2?Math.PI:0):Math.acos(clamp(Math.cos(cap)/projection));
  const cylinderHalf=projection<1e-15?0:Math.acos(clamp(Math.cos(alpha)/projection));
  return {beta_deg:beta*180/Math.PI,critical_beta_deg:cap*180/Math.PI,
@@ -40,6 +40,7 @@ function createScan(config,scene,duration,{include_static=false}={}){
  S.validateRange(sc,c.epoch_utc,utc(duration));
  if(sc.part_mode!=="orbit"&&!include_static)return {step:()=>({done:true,progress:1,result:{applicable:false,reason:"Custom location has no orbit or velocity. Select On the circular orbit for eclipse timing."}})};
  const staticMode=sc.part_mode!=="orbit",radius=staticMode?Math.hypot(...sc.part_position_km):orbit.radius_km;
+ const trajectory=c.j2&&!staticMode?T.orbitPropagator(c):null;
  if(radius<=R)throw Error("The part must be outside the Earth reference sphere.");
  const nodeRate=staticMode?0:O.nodalRate(c);
  const b=basis(c),u0=c.argument_of_latitude_deg*Math.PI/180,n=TAU/orbit.period_s;
@@ -55,14 +56,15 @@ function createScan(config,scene,duration,{include_static=false}={}){
   result={schema_version:1,kind:"earth-center-ray-eclipse-results",applicable:true,orbit:c,scene:sc,
    model:"Spherical Earth / Sun-center ray / "+(staticMode?"static position":orbit.dynamics.model),dynamics:orbit.dynamics,start_utc:utc(0),end_utc:utc(duration),duration_s:duration,
    eclipse_duration_s:eclipse,sunlight_duration_s:Math.max(0,duration-eclipse),eclipse_fraction:eclipse/duration,
-   interval_count:intervals.length,intervals,timing_resolution_s:sc.sun_mode==="date"||nodeRate!==0?TOLERANCE_S:0,
+   interval_count:intervals.length,intervals,timing_resolution_s:sc.sun_mode==="date"||c.j2||nodeRate!==0?TOLERANCE_S:0,
    warnings:["Intervals are clipped to the selected run; clipped boundaries are not measured entry/exit events.",
-    "No penumbra, finite solar disc, atmospheric refraction or external GMAT validation. Gravity model: "+(staticMode?"static position":orbit.dynamics.model)+".",
+    "No penumbra, finite solar disc or atmospheric refraction. Scoped GMAT reference checks are available under Data > Validation. Gravity model: "+(staticMode?"static position":orbit.dynamics.model)+".",
     "Date-based results retain the approximate JPL Sun model; numerical resolution is not physical accuracy. Events shorter than the timing resolution may be unresolved."]};
   return {done,progress:1,result};
  }
- const bound=(staticMode?0:n)+Math.abs(nodeRate)+1e-5,cap0=Math.asin(R/radius);
+ let bound=(staticMode?0:c.j2?4*n:n)+1e-5,certified=false;const cap0=Math.asin(R/radius);
  function margin(t){
+  if(trajectory){const p=trajectory.at(t).slice(0,3),r=Math.hypot(...p),sun=sunVector(sc,utc(t)),d=Math.hypot(...sun),a=p.map(v=>-v/r),s=sun.map(v=>v/d),cross=[a[1]*s[2]-a[2]*s[1],a[2]*s[0]-a[0]*s[2],a[0]*s[1]-a[1]*s[0]];if(r<=R)throw Error('The J2 trajectory intersects the Earth reference sphere. Increase the starting altitude.');return Math.atan2(Math.hypot(...cross),clamp(dot(a,s)))-Math.asin(R/r)-Math.asin(R/d);}
   const sun=sunVector(sc,utc(t)),d=Math.hypot(...sun),a=nodeRate*t,co=Math.cos(a),si=Math.sin(a);
   const s=[(co*sun[0]+si*sun[1])/d,(-si*sun[0]+co*sun[1])/d,sun[2]/d],u=u0+n*(t%orbit.period_s);
   const p=staticMode?sc.part_position_km.map(x=>-x/radius):b.p.map((x,k)=>-(x*Math.cos(u)+b.q[k]*Math.sin(u))),cos=clamp(dot(p,s));
@@ -70,7 +72,7 @@ function createScan(config,scene,duration,{include_static=false}={}){
   return Math.atan2(Math.hypot(...cross),cos)-cap0-Math.asin(R/d);
  }
  if(sc.sun_mode!=="date"&&staticMode){if(margin(0)<=0)append(0,duration);finish();return {step:()=>({done:true,progress:1,result})};}
- if(sc.sun_mode!=="date"&&nodeRate===0){
+ if(sc.sun_mode!=="date"&&nodeRate===0&&!c.j2){
   const metrics=orbitMetrics(c,sunVector(sc,c.epoch_utc)),half=metrics.half_angle_rad;
   if(half>0){
    const center=(metrics.center_angle_rad-u0)/n,width=half/n,period=orbit.period_s;
@@ -83,6 +85,8 @@ function createScan(config,scene,duration,{include_static=false}={}){
  const stack=[[0,duration]];let covered=0;
  return {step(budget=512){
   if(done)return {done,progress:1,result};
+  if(trajectory&&!trajectory.prepare(duration,budget))return {done:false,progress:0,phase:'J2 trajectory'};
+  if(trajectory&&!certified){const b=trajectory.bounds(),r=b.minimum_radius_km;bound=b.maximum_speed_km_s/r+b.maximum_radial_speed_km_s*R/(r*Math.sqrt(r*r-R*R))+1e-5;certified=true;}
   for(let count=0;count<budget&&stack.length;count++){
    const [a,z]=stack.pop(),mid=(a+z)/2,half=(z-a)/2,f=margin(mid);
    // Sun timestamps have millisecond precision. Include their angle quantization

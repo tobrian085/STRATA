@@ -14,6 +14,24 @@ from spacecad.sun import DEFAULT_SCENE, solar_scene, solar_scene_at_time
 
 
 class J2Tests(unittest.TestCase):
+    def test_independent_gmat_cartesian_year(self):
+        folder = Path(__file__).resolve().parents[1]/'spacecad/validation/j2-2026'
+        config = json.loads((folder/'protocol.json').read_text())['orbit']
+        count = 0
+        for line in (folder/'gmat-states.txt').read_text().splitlines():
+            try:
+                values = [float(v) for v in line.split()]
+            except ValueError:
+                continue
+            if len(values) != 7:
+                continue
+            t, *expected = values
+            state = state_at_time(config, t)
+            error = math.dist(state['position_km'], expected[:3])
+            self.assertLess(error, 1.0, f'GMAT sampled position at {t} s: {error} km')
+            count += 1
+        self.assertEqual(count, 15)
+
     def test_published_sun_synchronous_rate(self):
         # FreeFlyer worked example: a=7000 km, i=97.87377 deg. Its reference
         # R=6378.1363 and mu=398600.442 differ slightly from our WGS84 values.
@@ -29,13 +47,14 @@ class J2Tests(unittest.TestCase):
         self.assertEqual(nodal_rate(DEFAULT_ORBIT), 0)
         self.assertEqual(state_at_time(DEFAULT_ORBIT, 86400)["position_km"], state_at_time({**DEFAULT_ORBIT, "j2": False}, 86400)["position_km"])
 
-    def test_constant_radius_plane_and_velocity_derivative(self):
+    def test_variable_radius_osculating_plane_and_velocity_derivative(self):
         c = {**DEFAULT_ORBIT, "j2": True, "raan_deg": 351, "argument_of_latitude_deg": 29}
-        for t in (0, 12345, 366*86400):
+        for t in (0, 12345, 86400):
             state = state_at_time(c, t)
-            self.assertAlmostEqual(math.hypot(*state["position_km"]), R+500, places=8)
-            self.assertAlmostEqual(state["raan_drift_deg"], math.degrees(nodal_rate(c))*t, places=10)
-            inc, raan = math.radians(c["inclination_deg"]), math.radians(state["raan_deg"])
+            self.assertGreater(math.hypot(*state["position_km"]), R)
+            if t > 0:
+                self.assertGreater(abs(math.hypot(*state["position_km"])-(R+500)), .01)
+            inc, raan = math.radians(state["inclination_deg"]), math.radians(state["raan_deg"])
             normal = [math.sin(raan)*math.sin(inc), -math.cos(raan)*math.sin(inc), math.cos(inc)]
             self.assertAlmostEqual(sum(a*b for a,b in zip(normal,state["position_km"])), 0, places=8)
         t, dt = 12345, .01
@@ -69,7 +88,7 @@ class J2Tests(unittest.TestCase):
     def test_j2_scene_uses_precessed_plane(self):
         c={**DEFAULT_ORBIT,"j2":True};state=state_at_time(c,10*86400)
         actual=solar_scene_at_time(c,DEFAULT_SCENE,10*86400)
-        ref=solar_scene({**c,"argument_of_latitude_deg":state["argument_of_latitude_deg"],"raan_deg":state["raan_deg"]},DEFAULT_SCENE)
+        ref=solar_scene(c,DEFAULT_SCENE,position_km=state["position_km"])
         self.assertEqual(actual["part_position_km"],ref["part_position_km"])
         self.assertEqual(actual["earth_blocks_sun_center"],ref["earth_blocks_sun_center"])
 

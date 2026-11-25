@@ -45,8 +45,11 @@ function draw(canvas,orbit,light,view){
   const p=rotate(v);return [cx+pixels(p[0]),cy-pixels(p[1]),p[2]/range];
  }
  const c=orbit.orbit,i=c.inclination_deg*Math.PI/180,o=c.raan_deg*Math.PI/180,r=orbit.radius_km;
+ let ellipse=null;
+ if(c.j2){const p=orbit.initial_position_km,v=orbit.initial_velocity_km_s,mu=orbit.constants.earth_mu_km3_s2,cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],h=cross(p,v),hn=Math.hypot(...h),vxh=cross(v,h),ev=p.map((x,k)=>vxh[k]/mu-x/r),e=Math.hypot(...ev);if(e>1e-9&&e<1){const axis=ev.map(x=>x/e);ellipse={e,p:hn*hn/mu,axis,q:cross(h.map(x=>x/hn),axis)};}}
  const points=Array.from({length:241},(_,k)=>{
   const u=k*Math.PI*2/240,cu=Math.cos(u),su=Math.sin(u);
+  if(ellipse){const radius=ellipse.p/(1+ellipse.e*cu);return project(ellipse.axis.map((x,j)=>radius*(x*cu+ellipse.q[j]*su)));}
   return project([r*(Math.cos(o)*cu-Math.sin(o)*su*Math.cos(i)),
    r*(Math.sin(o)*cu+Math.cos(o)*su*Math.cos(i)),r*su*Math.sin(i)]);
  });

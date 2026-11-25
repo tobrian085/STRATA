@@ -5,7 +5,7 @@ const sc={part_mode:'orbit',part_position_km:[7000,0,0],sun_mode:'manual',sun:{r
 const original=JSON.stringify([c,sc]),r=P.analyze(c,sc,'2026-01-03T00:00:00Z'),duration=2*86400;
 assert.equal(r.duration_s,duration);assert.equal(r.samples[0].elapsed_s,0);assert.equal(r.samples.at(-1).elapsed_s,duration);assert.ok(r.sampling.sample_count<=P.MAX_SAMPLES);
 near(r.eclipse_summary.eclipse_duration_s+r.eclipse_summary.sunlight_duration_s,duration);near(r.time_mean_direct_irradiance_w_m2*duration,r.incident_beam_energy_j_m2,1e-6);
-near(r.orbit_summary.total_raan_drift_deg,O.circularOrbit(c).dynamics.raan_rate_deg_day*2);
+near(r.orbit_summary.total_raan_drift_deg,T.stateAtTime(c,duration).raan_drift_deg);
 assert.deepEqual(r.end_state.position_km,T.stateAtTime(c,duration).position_km);assert.ok(r.samples.every(s=>s.position_km.every(Number.isFinite)));
 assert.equal(JSON.stringify([c,sc]),original);
 const eclipses=E.analyze(c,sc,duration),reused=P.analyze(c,sc,'2026-01-03T00:00:00Z',{eclipses});near(reused.eclipse_summary.eclipse_duration_s,r.eclipse_summary.eclipse_duration_s);

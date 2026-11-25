@@ -29,3 +29,7 @@ https://creativecommons.org/licenses/by/4.0/
 spacecad/validation retains local NASA GMAT R2026a output, our input scripts/startup configurations and a copy of its NAIF planetary-constants kernel with explicit controlled Earth/Sun radius overrides for the matched comparison. The kernel's original header/attribution is retained. The GMAT executable and full data distribution are not redistributed in this repository. Official release: https://sourceforge.net/projects/gmat/files/GMAT/GMAT-R2026a/ . NASA catalog: https://software.nasa.gov/software/GSC-19468-1 . These references and measured comparisons do not imply NASA endorsement or hardware qualification.
 
 Accessed 2026-11-17. This project implements a bounded subset independently; the component tessellation directory/group profile was additionally inspected from the user's local Piston.SLDASM. The documentation has not been redistributed or modified here. No endorsement by the documentation authors is implied.
+
+## IAU 1980 nutation coefficients
+
+The numeric 106-term series in spacecad/iau1980.json and the matching JavaScript table come from NASA GMAT R2026a application/data/planetary_coeff/NUTATION.DAT. Copyright 2002–2026 United States Government as represented by NASA. Distributed under Apache License 2.0; see spacecad/GMAT-DATA-LICENSE.txt. The app uses these numbers in independently implemented pole calculations; the provenance file records the original file hash. GMAT executable binaries are not distributed.

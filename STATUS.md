@@ -272,3 +272,11 @@ Moved the optional end date directly below the start date/time, with its clear a
 2026-11-24 · Repository preparation and workspace cleanup
 
 Prepared the current source, tests, production pipeline and frozen GMAT evidence for the existing private GitHub repository toBrian085/Deep-Space-CAD. Original CAD and generated workspaces remain local. Preserved byte-for-byte evidence with Git attributes and retained standalone Sun-fixture and GMAT-comparison utilities before removing redundant staged copies. Project physics and UI are unchanged.
+
+2026-11-24 · Cartesian J2 and completed reference-year gate
+
+Replaced the plane-only approximation with deterministic Cartesian central-gravity/J2 propagation, short-period motion, evolving osculating elements and an Earth pole with precession/nutation. Initial velocity is the osculating circular value. Shared states drive eclipse scans, date-range reports, live Sun/thermal forcing and the osculating display guide. Preserved legacy two-body behavior, independent cameras, epoch-based seeking and explicit material requirements.
+
+Executed a fresh official NASA GMAT R2026a reference over all 2026: 5,337 matched eclipse intervals, no extras/misses; maximum entry 0.964874 s, exit 1.048808 s; maximum daily fraction difference 0.000127194. Passed the unchanged original 60-second / no-unmatched / one-percentage-point thresholds. Six additional seven-day cases and 15 annual state diagnostics are retained, with raw reports/scripts/console/provenance/hashes under validation/j2-2026. The earlier failed node-only result remains historical. Qualification is limited to recorded reference conditions; higher harmonics, drag, finite-disc eclipses and thermal hardware validation remain open.
+
+Verified: 115 Python tests, 29 JavaScript suites, actual-browser year scan and state comparison, date-range export, J2 thermal worker and playback, worker fallbacks and 60 rendered temperature-color samples. Original CAD and saved geometry hashes are unchanged. GitHub upload and temporary-runtime cleanup follow these checks.

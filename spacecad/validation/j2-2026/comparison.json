@@ -1,0 +1,2294 @@
+{
+  "schema_version": 1,
+  "kind": "j2-gmat-year-validation",
+  "passed": true,
+  "dynamics": "j2-cartesian",
+  "start_utc": "2026-01-01T00:00:00Z",
+  "end_utc": "2027-01-01T00:00:00Z",
+  "duration_s": 31536000,
+  "app_events": 5337,
+  "gmat_events": 5337,
+  "matched_events": 5337,
+  "unmatched_events": 0,
+  "max_entry_error_s": 0.9648732673376799,
+  "max_exit_error_s": 1.0488071013242006,
+  "max_daily_fraction_error": 0.00012719329750528197,
+  "tolerances": {
+    "event_seconds": 60,
+    "absolute_daily_eclipse_fraction": 0.01,
+    "unmatched_events": 0
+  },
+  "daily_fractions": [
+    {
+      "day": 1,
+      "app_fraction": 0.36576131265610456,
+      "gmat_fraction": 0.36576103009259275,
+      "absolute_error": 2.825635118108849e-07
+    },
+    {
+      "day": 2,
+      "app_fraction": 0.37382066110149026,
+      "gmat_fraction": 0.373820266203704,
+      "absolute_error": 3.948977862489045e-07
+    },
+    {
+      "day": 3,
+      "app_fraction": 0.3606616682372987,
+      "gmat_fraction": 0.36066155092592656,
+      "absolute_error": 1.1731137217196874e-07
+    },
+    {
+      "day": 4,
+      "app_fraction": 0.362800695002079,
+      "gmat_fraction": 0.3628004050925931,
+      "absolute_error": 2.8990948591767207e-07
+    },
+    {
+      "day": 5,
+      "app_fraction": 0.37021602503955364,
+      "gmat_fraction": 0.3702161226851846,
+      "absolute_error": 9.764563096981149e-08
+    },
+    {
+      "day": 6,
+      "app_fraction": 0.38271120889112353,
+      "gmat_fraction": 0.3827102546296306,
+      "absolute_error": 9.542614929358706e-07
+    },
+    {
+      "day": 7,
+      "app_fraction": 0.3727146526798606,
+      "gmat_fraction": 0.37271416666666957,
+      "absolute_error": 4.860131910255916e-07
+    },
+    {
+      "day": 8,
+      "app_fraction": 0.37059688242152333,
+      "gmat_fraction": 0.3705963425925896,
+      "absolute_error": 5.398289337210649e-07
+    },
+    {
+      "day": 9,
+      "app_fraction": 0.3741309242323041,
+      "gmat_fraction": 0.3741305439814823,
+      "absolute_error": 3.8025082177428615e-07
+    },
+    {
+      "day": 10,
+      "app_fraction": 0.3881798768416047,
+      "gmat_fraction": 0.38818028935185456,
+      "absolute_error": 4.125102498475641e-07
+    },
+    {
+      "day": 11,
+      "app_fraction": 0.3792933071963489,
+      "gmat_fraction": 0.37929342592592513,
+      "absolute_error": 1.1872957622616198e-07
+    },
+    {
+      "day": 12,
+      "app_fraction": 0.3721274295821786,
+      "gmat_fraction": 0.3721275000000026,
+      "absolute_error": 7.041782401628893e-08
+    },
+    {
+      "day": 13,
+      "app_fraction": 0.3710148297250271,
+      "gmat_fraction": 0.3710151273148114,
+      "absolute_error": 2.975897843149333e-07
+    },
+    {
+      "day": 14,
+      "app_fraction": 0.3846824737265706,
+      "gmat_fraction": 0.38468319444444204,
+      "absolute_error": 7.207178714385698e-07
+    },
+    {
+      "day": 15,
+      "app_fraction": 0.37531552044674754,
+      "gmat_fraction": 0.37531534722222004,
+      "absolute_error": 1.7322452749990447e-07
+    },
+    {
+      "day": 16,
+      "app_fraction": 0.36262104054912925,
+      "gmat_fraction": 0.36262215277777515,
+      "absolute_error": 1.1122286459053221e-06
+    },
+    {
+      "day": 17,
+      "app_fraction": 0.3578341077081859,
+      "gmat_fraction": 0.35783515046295955,
+      "absolute_error": 1.0427547736391318e-06
+    },
+    {
+      "day": 18,
+      "app_fraction": 0.3641194961965084,
+      "gmat_fraction": 0.3641205671296349,
+      "absolute_error": 1.0709331265124078e-06
+    },
+    {
+      "day": 19,
+      "app_fraction": 0.35424710530787706,
+      "gmat_fraction": 0.3542481365740699,
+      "absolute_error": 1.031266192830227e-06
+    },
+    {
+      "day": 20,
+      "app_fraction": 0.33361746929585934,
+      "gmat_fraction": 0.3336180208333314,
+      "absolute_error": 5.51537472082142e-07
+    },
+    {
+      "day": 21,
+      "app_fraction": 0.3212573449127376,
+      "gmat_fraction": 0.3212577893518432,
+      "absolute_error": 4.444391055735686e-07
+    },
+    {
+      "day": 22,
+      "app_fraction": 0.313148005399853,
+      "gmat_fraction": 0.3131479398148103,
+      "absolute_error": 6.558504267450971e-08
+    },
+    {
+      "day": 23,
+      "app_fraction": 0.2963984776288271,
+      "gmat_fraction": 0.2963977314814838,
+      "absolute_error": 7.461473433001409e-07
+    },
+    {
+      "day": 24,
+      "app_fraction": 0.25805501034483314,
+      "gmat_fraction": 0.2580531944444401,
+      "absolute_error": 1.8159003930540152e-06
+    },
+    {
+      "day": 25,
+      "app_fraction": 0.22387970238924026,
+      "gmat_fraction": 0.22387817129629656,
+      "absolute_error": 1.5310929437073462e-06
+    },
+    {
+      "day": 26,
+      "app_fraction": 0.17845907947048545,
+      "gmat_fraction": 0.17845732638890494,
+      "absolute_error": 1.7530815805133493e-06
+    },
+    {
+      "day": 27,
+      "app_fraction": 0.1200666232034564,
+      "gmat_fraction": 0.12006585648149161,
+      "absolute_error": 7.667219647927714e-07
+    },
+    {
+      "day": 28,
+      "app_fraction": 0.013570454902946949,
+      "gmat_fraction": 0.013569884259265598,
+      "absolute_error": 5.706436813513599e-07
+    },
+    {
+      "day": 29,
+      "app_fraction": 0,
+      "gmat_fraction": 0,
+      "absolute_error": 0
+    },
+    {
+      "day": 30,
+      "app_fraction": 0,
+      "gmat_fraction": 0,
+      "absolute_error": 0
+    },
+    {
+      "day": 31,
+      "app_fraction": 0.0837925705127418,
+      "gmat_fraction": 0.08375027777776942,
+      "absolute_error": 4.2292734972387835e-05
+    },
+    {
+      "day": 32,
+      "app_fraction": 0.17164495773613453,
+      "gmat_fraction": 0.17161673611111367,
+      "absolute_error": 2.822162502086334e-05
+    },
+    {
+      "day": 33,
+      "app_fraction": 0.21285160444676876,
+      "gmat_fraction": 0.21282886574073928,
+      "absolute_error": 2.273870602947925e-05
+    },
+    {
+      "day": 34,
+      "app_fraction": 0.25013695703819394,
+      "gmat_fraction": 0.2501169212962904,
+      "absolute_error": 2.003574190356794e-05
+    },
+    {
+      "day": 35,
+      "app_fraction": 0.2785347681492567,
+      "gmat_fraction": 0.2785175578703908,
+      "absolute_error": 1.721027886592008e-05
+    },
+    {
+      "day": 36,
+      "app_fraction": 0.3159087374806404,
+      "gmat_fraction": 0.31589388888889786,
+      "absolute_error": 1.4848591742555595e-05
+    },
+    {
+      "day": 37,
+      "app_fraction": 0.32379674818366766,
+      "gmat_fraction": 0.323783622685199,
+      "absolute_error": 1.3125498468657959e-05
+    },
+    {
+      "day": 38,
+      "app_fraction": 0.3318406408652663,
+      "gmat_fraction": 0.3318304629629657,
+      "absolute_error": 1.017790230062321e-05
+    },
+    {
+      "day": 39,
+      "app_fraction": 0.3423605393618345,
+      "gmat_fraction": 0.3423518171296315,
+      "absolute_error": 8.722232203051128e-06
+    },
+    {
+      "day": 40,
+      "app_fraction": 0.36481169518083334,
+      "gmat_fraction": 0.3648047685185156,
+      "absolute_error": 6.926662317718879e-06
+    },
+    {
+      "day": 41,
+      "app_fraction": 0.3672127239406109,
+      "gmat_fraction": 0.3672071759259335,
+      "absolute_error": 5.548014677392299e-06
+    },
+    {
+      "day": 42,
+      "app_fraction": 0.3627425665035844,
+      "gmat_fraction": 0.36273836805555254,
+      "absolute_error": 4.198448031844659e-06
+    },
+    {
+      "day": 43,
+      "app_fraction": 0.3665872057899833,
+      "gmat_fraction": 0.3665847453703841,
+      "absolute_error": 2.460419599170649e-06
+    },
+    {
+      "day": 44,
+      "app_fraction": 0.38178715016692877,
+      "gmat_fraction": 0.38178484953702774,
+      "absolute_error": 2.3006299010308595e-06
+    },
+    {
+      "day": 45,
+      "app_fraction": 0.38362971181049943,
+      "gmat_fraction": 0.38362863425925886,
+      "absolute_error": 1.0775512405691856e-06
+    },
+    {
+      "day": 46,
+      "app_fraction": 0.37228736793622375,
+      "gmat_fraction": 0.3722866666666717,
+      "absolute_error": 7.012695520391965e-07
+    },
+    {
+      "day": 47,
+      "app_fraction": 0.3724498557858169,
+      "gmat_fraction": 0.37244968749999924,
+      "absolute_error": 1.68285817669922e-07
+    },
+    {
+      "day": 48,
+      "app_fraction": 0.38202023785561323,
+      "gmat_fraction": 0.38202127314815665,
+      "absolute_error": 1.0352925434164995e-06
+    },
+    {
+      "day": 49,
+      "app_fraction": 0.3850079053081572,
+      "gmat_fraction": 0.38500849537037235,
+      "absolute_error": 5.900622151444601e-07
+    },
+    {
+      "day": 50,
+      "app_fraction": 0.3683261317200959,
+      "gmat_fraction": 0.36832752314815514,
+      "absolute_error": 1.3914280592719486e-06
+    },
+    {
+      "day": 51,
+      "app_fraction": 0.36552151665091515,
+      "gmat_fraction": 0.36552281250004415,
+      "absolute_error": 1.2958491290016028e-06
+    },
+    {
+      "day": 52,
+      "app_fraction": 0.3690341911278665,
+      "gmat_fraction": 0.36903586805554506,
+      "absolute_error": 1.676927678551099e-06
+    },
+    {
+      "day": 53,
+      "app_fraction": 0.3732626084238291,
+      "gmat_fraction": 0.37326416666666906,
+      "absolute_error": 1.5582428399829595e-06
+    },
+    {
+      "day": 54,
+      "app_fraction": 0.35394413443282247,
+      "gmat_fraction": 0.3539463888888713,
+      "absolute_error": 2.2544560488446663e-06
+    },
+    {
+      "day": 55,
+      "app_fraction": 0.34734939225018024,
+      "gmat_fraction": 0.3473517245370399,
+      "absolute_error": 2.3322868596409307e-06
+    },
+    {
+      "day": 56,
+      "app_fraction": 0.3441792228259146,
+      "gmat_fraction": 0.34418165509259174,
+      "absolute_error": 2.4322666771214863e-06
+    },
+    {
+      "day": 57,
+      "app_fraction": 0.35099004535004497,
+      "gmat_fraction": 0.35099328703700816,
+      "absolute_error": 3.2416869631957113e-06
+    },
+    {
+      "day": 58,
+      "app_fraction": 0.33479905873537064,
+      "gmat_fraction": 0.33480299768518845,
+      "absolute_error": 3.938949817816617e-06
+    },
+    {
+      "day": 59,
+      "app_fraction": 0.32559063751250505,
+      "gmat_fraction": 0.3255951273148444,
+      "absolute_error": 4.489802339358029e-06
+    },
+    {
+      "day": 60,
+      "app_fraction": 0.3223087568767369,
+      "gmat_fraction": 0.32231339120367514,
+      "absolute_error": 4.634326938257605e-06
+    },
+    {
+      "day": 61,
+      "app_fraction": 0.33250749949365854,
+      "gmat_fraction": 0.33251317129632096,
+      "absolute_error": 5.671802662421399e-06
+    },
+    {
+      "day": 62,
+      "app_fraction": 0.33073441917076707,
+      "gmat_fraction": 0.330738171296274,
+      "absolute_error": 3.7521255069061787e-06
+    },
+    {
+      "day": 63,
+      "app_fraction": 0.32344549195840955,
+      "gmat_fraction": 0.3234481828703752,
+      "absolute_error": 2.6909119656415292e-06
+    },
+    {
+      "day": 64,
+      "app_fraction": 0.32728384248912334,
+      "gmat_fraction": 0.32728563657406656,
+      "absolute_error": 1.7940849432185324e-06
+    },
+    {
+      "day": 65,
+      "app_fraction": 0.33915970707312226,
+      "gmat_fraction": 0.33916101851853053,
+      "absolute_error": 1.3114454082696625e-06
+    },
+    {
+      "day": 66,
+      "app_fraction": 0.35318159172311425,
+      "gmat_fraction": 0.353180891203735,
+      "absolute_error": 7.005193792264386e-07
+    },
+    {
+      "day": 67,
+      "app_fraction": 0.3441041065379977,
+      "gmat_fraction": 0.34410190972223603,
+      "absolute_error": 2.196815761690285e-06
+    },
+    {
+      "day": 68,
+      "app_fraction": 0.34930043620988727,
+      "gmat_fraction": 0.3492985995370179,
+      "absolute_error": 1.8366728693486323e-06
+    },
+    {
+      "day": 69,
+      "app_fraction": 0.3579847360961139,
+      "gmat_fraction": 0.3579838657407392,
+      "absolute_error": 8.703553747158033e-07
+    },
+    {
+      "day": 70,
+      "app_fraction": 0.37466194154694676,
+      "gmat_fraction": 0.3746600925925951,
+      "absolute_error": 1.8489543516797546e-06
+    },
+    {
+      "day": 71,
+      "app_fraction": 0.36792941857129335,
+      "gmat_fraction": 0.3679261805555412,
+      "absolute_error": 3.2380157521383346e-06
+    },
+    {
+      "day": 72,
+      "app_fraction": 0.3663728781975806,
+      "gmat_fraction": 0.3663716087962772,
+      "absolute_error": 1.2694013033498486e-06
+    },
+    {
+      "day": 73,
+      "app_fraction": 0.3698596702888608,
+      "gmat_fraction": 0.36985942129631033,
+      "absolute_error": 2.489925504667312e-07
+    },
+    {
+      "day": 74,
+      "app_fraction": 0.38661091728135943,
+      "gmat_fraction": 0.3866100347222312,
+      "absolute_error": 8.825591282235479e-07
+    },
+    {
+      "day": 75,
+      "app_fraction": 0.3802384892478585,
+      "gmat_fraction": 0.38023716435184557,
+      "absolute_error": 1.3248960129552678e-06
+    },
+    {
+      "day": 76,
+      "app_fraction": 0.37269154796376824,
+      "gmat_fraction": 0.3726918981481598,
+      "absolute_error": 3.5018439153988723e-07
+    },
+    {
+      "day": 77,
+      "app_fraction": 0.37258276948705316,
+      "gmat_fraction": 0.3725831249999896,
+      "absolute_error": 3.5551293642299697e-07
+    },
+    {
+      "day": 78,
+      "app_fraction": 0.38580561242997646,
+      "gmat_fraction": 0.3858065277777927,
+      "absolute_error": 9.153478162104989e-07
+    },
+    {
+      "day": 79,
+      "app_fraction": 0.38101670145988464,
+      "gmat_fraction": 0.38101700231480345,
+      "absolute_error": 3.008549188110443e-07
+    },
+    {
+      "day": 80,
+      "app_fraction": 0.36809956654906273,
+      "gmat_fraction": 0.36810072916666586,
+      "absolute_error": 1.1626176031342972e-06
+    },
+    {
+      "day": 81,
+      "app_fraction": 0.36523852264508605,
+      "gmat_fraction": 0.36523949074076006,
+      "absolute_error": 9.680956740143465e-07
+    },
+    {
+      "day": 82,
+      "app_fraction": 0.372318334877491,
+      "gmat_fraction": 0.3723195717592629,
+      "absolute_error": 1.2368817718932945e-06
+    },
+    {
+      "day": 83,
+      "app_fraction": 0.3703753831796348,
+      "gmat_fraction": 0.3703758333333772,
+      "absolute_error": 4.501537423928781e-07
+    },
+    {
+      "day": 84,
+      "app_fraction": 0.35203145584091544,
+      "gmat_fraction": 0.3520328124999974,
+      "absolute_error": 1.3566590819635849e-06
+    },
+    {
+      "day": 85,
+      "app_fraction": 0.3463720856234431,
+      "gmat_fraction": 0.34637305555554726,
+      "absolute_error": 9.699321041334308e-07
+    },
+    {
+      "day": 86,
+      "app_fraction": 0.3462858395650983,
+      "gmat_fraction": 0.34628721064814644,
+      "absolute_error": 1.3710830481517e-06
+    },
+    {
+      "day": 87,
+      "app_fraction": 0.3488258635625243,
+      "gmat_fraction": 0.3488264004629713,
+      "absolute_error": 5.369004469901739e-07
+    },
+    {
+      "day": 88,
+      "app_fraction": 0.32798250392079353,
+      "gmat_fraction": 0.32798128472222876,
+      "absolute_error": 1.2191985647724835e-06
+    },
+    {
+      "day": 89,
+      "app_fraction": 0.3213583049364388,
+      "gmat_fraction": 0.32135707175926115,
+      "absolute_error": 1.2331771776508127e-06
+    },
+    {
+      "day": 90,
+      "app_fraction": 0.31699984800070524,
+      "gmat_fraction": 0.31699719907406554,
+      "absolute_error": 2.6489266397033973e-06
+    },
+    {
+      "day": 91,
+      "app_fraction": 0.3289996264502406,
+      "gmat_fraction": 0.3289942708333385,
+      "absolute_error": 5.35561690212516e-06
+    },
+    {
+      "day": 92,
+      "app_fraction": 0.31937177386134863,
+      "gmat_fraction": 0.3193620833332749,
+      "absolute_error": 9.69052807370252e-06
+    },
+    {
+      "day": 93,
+      "app_fraction": 0.31532296910881996,
+      "gmat_fraction": 0.31531311342591867,
+      "absolute_error": 9.855682901294127e-06
+    },
+    {
+      "day": 94,
+      "app_fraction": 0.3191094798967242,
+      "gmat_fraction": 0.31909768518517484,
+      "absolute_error": 1.1794711549384385e-05
+    },
+    {
+      "day": 95,
+      "app_fraction": 0.3343439335003495,
+      "gmat_fraction": 0.3343318749999916,
+      "absolute_error": 1.2058500357903235e-05
+    },
+    {
+      "day": 96,
+      "app_fraction": 0.34290576353669167,
+      "gmat_fraction": 0.3428912962962554,
+      "absolute_error": 1.4467240436244477e-05
+    },
+    {
+      "day": 97,
+      "app_fraction": 0.33756595803424716,
+      "gmat_fraction": 0.3375537268518625,
+      "absolute_error": 1.2231182384636607e-05
+    },
+    {
+      "day": 98,
+      "app_fraction": 0.34400530392304063,
+      "gmat_fraction": 0.3439938773147986,
+      "absolute_error": 1.1426608242048886e-05
+    },
+    {
+      "day": 99,
+      "app_fraction": 0.3566119712777436,
+      "gmat_fraction": 0.356601701388847,
+      "absolute_error": 1.0269888896574653e-05
+    },
+    {
+      "day": 100,
+      "app_fraction": 0.37120652524754405,
+      "gmat_fraction": 0.3711981018518822,
+      "absolute_error": 8.42339566187178e-06
+    },
+    {
+      "day": 101,
+      "app_fraction": 0.3620587266050279,
+      "gmat_fraction": 0.3620511574073505,
+      "absolute_error": 7.5691976774150405e-06
+    },
+    {
+      "day": 102,
+      "app_fraction": 0.3644451196305454,
+      "gmat_fraction": 0.3644398842592663,
+      "absolute_error": 5.235371279055379e-06
+    },
+    {
+      "day": 103,
+      "app_fraction": 0.37175977788865566,
+      "gmat_fraction": 0.37175512731476273,
+      "absolute_error": 4.6505738929281115e-06
+    },
+    {
+      "day": 104,
+      "app_fraction": 0.3859157548286021,
+      "gmat_fraction": 0.3859128703704294,
+      "absolute_error": 2.884458172702775e-06
+    },
+    {
+      "day": 105,
+      "app_fraction": 0.37661033356562257,
+      "gmat_fraction": 0.3766083680556147,
+      "absolute_error": 1.965510007861937e-06
+    },
+    {
+      "day": 106,
+      "app_fraction": 0.3727224818430841,
+      "gmat_fraction": 0.3727217708333154,
+      "absolute_error": 7.110097686724437e-07
+    },
+    {
+      "day": 107,
+      "app_fraction": 0.3747388422489166,
+      "gmat_fraction": 0.3747394791666927,
+      "absolute_error": 6.369177760756628e-07
+    },
+    {
+      "day": 108,
+      "app_fraction": 0.387998862657696,
+      "gmat_fraction": 0.388000324074097,
+      "absolute_error": 1.4614164010051667e-06
+    },
+    {
+      "day": 109,
+      "app_fraction": 0.37760712252929807,
+      "gmat_fraction": 0.3776092939815458,
+      "absolute_error": 2.1714522477345177e-06
+    },
+    {
+      "day": 110,
+      "app_fraction": 0.3681033058091998,
+      "gmat_fraction": 0.3681057523148074,
+      "absolute_error": 2.446505607600624e-06
+    },
+    {
+      "day": 111,
+      "app_fraction": 0.3646541782654822,
+      "gmat_fraction": 0.3646570833333492,
+      "absolute_error": 2.9050678669872987e-06
+    },
+    {
+      "day": 112,
+      "app_fraction": 0.3750760927796364,
+      "gmat_fraction": 0.3750802662037313,
+      "absolute_error": 4.173424094922051e-06
+    },
+    {
+      "day": 113,
+      "app_fraction": 0.36253444105386734,
+      "gmat_fraction": 0.36253979166665684,
+      "absolute_error": 5.350612789500886e-06
+    },
+    {
+      "day": 114,
+      "app_fraction": 0.346150619443506,
+      "gmat_fraction": 0.34615641203708947,
+      "absolute_error": 5.7925935834646225e-06
+    },
+    {
+      "day": 115,
+      "app_fraction": 0.336647629737854,
+      "gmat_fraction": 0.33665562500004415,
+      "absolute_error": 7.99526219014135e-06
+    },
+    {
+      "day": 116,
+      "app_fraction": 0.335638009943068,
+      "gmat_fraction": 0.33564924768519294,
+      "absolute_error": 1.1237742124914352e-05
+    },
+    {
+      "day": 117,
+      "app_fraction": 0.31903114495798945,
+      "gmat_fraction": 0.3190459027776874,
+      "absolute_error": 1.4757819697952534e-05
+    },
+    {
+      "day": 118,
+      "app_fraction": 0.289736061822623,
+      "gmat_fraction": 0.2897562268518636,
+      "absolute_error": 2.0165029240570842e-05
+    },
+    {
+      "day": 119,
+      "app_fraction": 0.26573052164167166,
+      "gmat_fraction": 0.26575871527770584,
+      "absolute_error": 2.819363603417946e-05
+    },
+    {
+      "day": 120,
+      "app_fraction": 0.23815522203221917,
+      "gmat_fraction": 0.23819782407411064,
+      "absolute_error": 4.2602041891465214e-05
+    },
+    {
+      "day": 121,
+      "app_fraction": 0.2063195826485753,
+      "gmat_fraction": 0.20637952546298038,
+      "absolute_error": 5.9942814405078426e-05
+    },
+    {
+      "day": 122,
+      "app_fraction": 0.14817277202382684,
+      "gmat_fraction": 0.14825834490740414,
+      "absolute_error": 8.557288357730064e-05
+    },
+    {
+      "day": 123,
+      "app_fraction": 0.09778896113857627,
+      "gmat_fraction": 0.09790974537033537,
+      "absolute_error": 0.0001207842317590968
+    },
+    {
+      "day": 124,
+      "app_fraction": 0.06487293401733041,
+      "gmat_fraction": 0.06500012731483569,
+      "absolute_error": 0.00012719329750528197
+    },
+    {
+      "day": 125,
+      "app_fraction": 0.08918738458305597,
+      "gmat_fraction": 0.08923284722222619,
+      "absolute_error": 4.546263917021287e-05
+    },
+    {
+      "day": 126,
+      "app_fraction": 0.14065898722037673,
+      "gmat_fraction": 0.14064475694442755,
+      "absolute_error": 1.4230275949184135e-05
+    },
+    {
+      "day": 127,
+      "app_fraction": 0.18486324232071638,
+      "gmat_fraction": 0.18483780092587782,
+      "absolute_error": 2.5441394838565667e-05
+    },
+    {
+      "day": 128,
+      "app_fraction": 0.22472035605460405,
+      "gmat_fraction": 0.22469437499996275,
+      "absolute_error": 2.598105464129974e-05
+    },
+    {
+      "day": 129,
+      "app_fraction": 0.2590501387603581,
+      "gmat_fraction": 0.2590271296296312,
+      "absolute_error": 2.3009130726892035e-05
+    },
+    {
+      "day": 130,
+      "app_fraction": 0.2981551494449377,
+      "gmat_fraction": 0.2981346527777862,
+      "absolute_error": 2.0496667151481684e-05
+    },
+    {
+      "day": 131,
+      "app_fraction": 0.30463264556601644,
+      "gmat_fraction": 0.3046145370370639,
+      "absolute_error": 1.8108528952509584e-05
+    },
+    {
+      "day": 132,
+      "app_fraction": 0.319150781724602,
+      "gmat_fraction": 0.3191376273148193,
+      "absolute_error": 1.3154409782667464e-05
+    },
+    {
+      "day": 133,
+      "app_fraction": 0.33254808001220226,
+      "gmat_fraction": 0.33253800925923754,
+      "absolute_error": 1.0070752964719265e-05
+    },
+    {
+      "day": 134,
+      "app_fraction": 0.35781266540288925,
+      "gmat_fraction": 0.35780461805557867,
+      "absolute_error": 8.04734731058021e-06
+    },
+    {
+      "day": 135,
+      "app_fraction": 0.35665333876386285,
+      "gmat_fraction": 0.35664687499998965,
+      "absolute_error": 6.463763873199024e-06
+    },
+    {
+      "day": 136,
+      "app_fraction": 0.35673425532877445,
+      "gmat_fraction": 0.35673019675925993,
+      "absolute_error": 4.058569514520105e-06
+    },
+    {
+      "day": 137,
+      "app_fraction": 0.3617623704485595,
+      "gmat_fraction": 0.3617592824074112,
+      "absolute_error": 3.0880411483469317e-06
+    },
+    {
+      "day": 138,
+      "app_fraction": 0.3806817433796823,
+      "gmat_fraction": 0.38067994212966705,
+      "absolute_error": 1.8012500152542188e-06
+    },
+    {
+      "day": 139,
+      "app_fraction": 0.37824614252895117,
+      "gmat_fraction": 0.3782440740741893,
+      "absolute_error": 2.068454761861016e-06
+    },
+    {
+      "day": 140,
+      "app_fraction": 0.3708113799802959,
+      "gmat_fraction": 0.3708106944444201,
+      "absolute_error": 6.855358757884567e-07
+    },
+    {
+      "day": 141,
+      "app_fraction": 0.37211196264252067,
+      "gmat_fraction": 0.37211149305551466,
+      "absolute_error": 4.695870060023033e-07
+    },
+    {
+      "day": 142,
+      "app_fraction": 0.38549440493807197,
+      "gmat_fraction": 0.385494687500026,
+      "absolute_error": 2.8256195405695905e-07
+    },
+    {
+      "day": 143,
+      "app_fraction": 0.38487017806619406,
+      "gmat_fraction": 0.3848702893518903,
+      "absolute_error": 1.1128569626928098e-07
+    },
+    {
+      "day": 144,
+      "app_fraction": 0.37221496226266026,
+      "gmat_fraction": 0.3722154166666937,
+      "absolute_error": 4.5440403345642366e-07
+    },
+    {
+      "day": 145,
+      "app_fraction": 0.3711842861957848,
+      "gmat_fraction": 0.37118501157409306,
+      "absolute_error": 7.253783082528109e-07
+    },
+    {
+      "day": 146,
+      "app_fraction": 0.3795159016735852,
+      "gmat_fraction": 0.3795172453704247,
+      "absolute_error": 1.3436968395175164e-06
+    },
+    {
+      "day": 147,
+      "app_fraction": 0.3825947744771838,
+      "gmat_fraction": 0.3825954282407528,
+      "absolute_error": 6.537635690029298e-07
+    },
+    {
+      "day": 148,
+      "app_fraction": 0.3657044004648924,
+      "gmat_fraction": 0.36570537037037193,
+      "absolute_error": 9.699054795420103e-07
+    },
+    {
+      "day": 149,
+      "app_fraction": 0.36346169421449304,
+      "gmat_fraction": 0.3634621759259177,
+      "absolute_error": 4.817114246380427e-07
+    },
+    {
+      "day": 150,
+      "app_fraction": 0.36717334762215614,
+      "gmat_fraction": 0.3671746759258935,
+      "absolute_error": 1.3283037373357232e-06
+    },
+    {
+      "day": 151,
+      "app_fraction": 0.37438217690214515,
+      "gmat_fraction": 0.3743831944444294,
+      "absolute_error": 1.0175422842650939e-06
+    },
+    {
+      "day": 152,
+      "app_fraction": 0.35956820333376527,
+      "gmat_fraction": 0.35956819444446375,
+      "absolute_error": 8.88930151710099e-09
+    },
+    {
+      "day": 153,
+      "app_fraction": 0.35560397896915674,
+      "gmat_fraction": 0.3556038657407475,
+      "absolute_error": 1.1322840925975797e-07
+    },
+    {
+      "day": 154,
+      "app_fraction": 0.3563611707650125,
+      "gmat_fraction": 0.3563617245370686,
+      "absolute_error": 5.537720560999659e-07
+    },
+    {
+      "day": 155,
+      "app_fraction": 0.36981569044291973,
+      "gmat_fraction": 0.3698149074073795,
+      "absolute_error": 7.830355402416167e-07
+    },
+    {
+      "day": 156,
+      "app_fraction": 0.361617763992399,
+      "gmat_fraction": 0.3616157638888884,
+      "absolute_error": 2.0001035105909892e-06
+    },
+    {
+      "day": 157,
+      "app_fraction": 0.3560173371806741,
+      "gmat_fraction": 0.3560153240740463,
+      "absolute_error": 2.0131066277850884e-06
+    },
+    {
+      "day": 158,
+      "app_fraction": 0.3576022735796869,
+      "gmat_fraction": 0.3576001967592337,
+      "absolute_error": 2.0768204531673717e-06
+    },
+    {
+      "day": 159,
+      "app_fraction": 0.3726356578990817,
+      "gmat_fraction": 0.37263363425926027,
+      "absolute_error": 2.0236398214357187e-06
+    },
+    {
+      "day": 160,
+      "app_fraction": 0.372889359947294,
+      "gmat_fraction": 0.3728863310184614,
+      "absolute_error": 3.0289288325824337e-06
+    },
+    {
+      "day": 161,
+      "app_fraction": 0.3641760628670454,
+      "gmat_fraction": 0.36417398148147323,
+      "absolute_error": 2.0813855721724117e-06
+    },
+    {
+      "day": 162,
+      "app_fraction": 0.3663681191392243,
+      "gmat_fraction": 0.3663661921296174,
+      "absolute_error": 1.927009606883523e-06
+    },
+    {
+      "day": 163,
+      "app_fraction": 0.3783278954215348,
+      "gmat_fraction": 0.3783266087962504,
+      "absolute_error": 1.2866252843690695e-06
+    },
+    {
+      "day": 164,
+      "app_fraction": 0.3848326629959047,
+      "gmat_fraction": 0.3848311689814889,
+      "absolute_error": 1.494014415792666e-06
+    },
+    {
+      "day": 165,
+      "app_fraction": 0.3714745887555182,
+      "gmat_fraction": 0.3714735532407347,
+      "absolute_error": 1.035514783476188e-06
+    },
+    {
+      "day": 166,
+      "app_fraction": 0.3723276499658823,
+      "gmat_fraction": 0.37232778935180116,
+      "absolute_error": 1.3938591886253349e-07
+    },
+    {
+      "day": 167,
+      "app_fraction": 0.38005430763587356,
+      "gmat_fraction": 0.3800543287036621,
+      "absolute_error": 2.1067788569251178e-08
+    },
+    {
+      "day": 168,
+      "app_fraction": 0.3882386852055788,
+      "gmat_fraction": 0.3882395949074136,
+      "absolute_error": 9.097018348058761e-07
+    },
+    {
+      "day": 169,
+      "app_fraction": 0.37314981734380126,
+      "gmat_fraction": 0.37315079861109285,
+      "absolute_error": 9.81267291588761e-07
+    },
+    {
+      "day": 170,
+      "app_fraction": 0.3699061390943825,
+      "gmat_fraction": 0.36990665509262016,
+      "absolute_error": 5.159982376379268e-07
+    },
+    {
+      "day": 171,
+      "app_fraction": 0.3723747809417546,
+      "gmat_fraction": 0.37237489583335076,
+      "absolute_error": 1.1489159618127687e-07
+    },
+    {
+      "day": 172,
+      "app_fraction": 0.37989809550344944,
+      "gmat_fraction": 0.3798990972222398,
+      "absolute_error": 1.0017187903610392e-06
+    },
+    {
+      "day": 173,
+      "app_fraction": 0.36297233728691936,
+      "gmat_fraction": 0.36297370370369647,
+      "absolute_error": 1.3664167771154645e-06
+    },
+    {
+      "day": 174,
+      "app_fraction": 0.35367775009945035,
+      "gmat_fraction": 0.35367881944446167,
+      "absolute_error": 1.0693450113175018e-06
+    },
+    {
+      "day": 175,
+      "app_fraction": 0.3481631353497505,
+      "gmat_fraction": 0.34816436342593216,
+      "absolute_error": 1.2280761816363395e-06
+    },
+    {
+      "day": 176,
+      "app_fraction": 0.352459404617548,
+      "gmat_fraction": 0.35246145833328935,
+      "absolute_error": 2.053715741356932e-06
+    },
+    {
+      "day": 177,
+      "app_fraction": 0.32910154527053237,
+      "gmat_fraction": 0.329104606481463,
+      "absolute_error": 3.0612109306327184e-06
+    },
+    {
+      "day": 178,
+      "app_fraction": 0.3087811334989965,
+      "gmat_fraction": 0.3087860763888306,
+      "absolute_error": 4.94288983410307e-06
+    },
+    {
+      "day": 179,
+      "app_fraction": 0.2885002363473177,
+      "gmat_fraction": 0.288507442129625,
+      "absolute_error": 7.205782307284636e-06
+    },
+    {
+      "day": 180,
+      "app_fraction": 0.27227063896134496,
+      "gmat_fraction": 0.2722817939815448,
+      "absolute_error": 1.1155020199826726e-05
+    },
+    {
+      "day": 181,
+      "app_fraction": 0.22486705565825105,
+      "gmat_fraction": 0.22488641203700185,
+      "absolute_error": 1.9356378750806646e-05
+    },
+    {
+      "day": 182,
+      "app_fraction": 0.15804458875209093,
+      "gmat_fraction": 0.1580797685185206,
+      "absolute_error": 3.5179766429666026e-05
+    },
+    {
+      "day": 183,
+      "app_fraction": 0.0339155993424356,
+      "gmat_fraction": 0.03396925925928237,
+      "absolute_error": 5.3659916846769684e-05
+    },
+    {
+      "day": 184,
+      "app_fraction": 0,
+      "gmat_fraction": 0,
+      "absolute_error": 0
+    },
+    {
+      "day": 185,
+      "app_fraction": 0,
+      "gmat_fraction": 0,
+      "absolute_error": 0
+    },
+    {
+      "day": 186,
+      "app_fraction": 0,
+      "gmat_fraction": 0,
+      "absolute_error": 0
+    },
+    {
+      "day": 187,
+      "app_fraction": 0,
+      "gmat_fraction": 0,
+      "absolute_error": 0
+    },
+    {
+      "day": 188,
+      "app_fraction": 0,
+      "gmat_fraction": 0,
+      "absolute_error": 0
+    },
+    {
+      "day": 189,
+      "app_fraction": 0.03643679292872548,
+      "gmat_fraction": 0.03636491898147613,
+      "absolute_error": 7.187394724934848e-05
+    },
+    {
+      "day": 190,
+      "app_fraction": 0.17101752944290638,
+      "gmat_fraction": 0.1709686111111013,
+      "absolute_error": 4.891833180509231e-05
+    },
+    {
+      "day": 191,
+      "app_fraction": 0.2236220333725214,
+      "gmat_fraction": 0.22359837962959084,
+      "absolute_error": 2.365374293056277e-05
+    },
+    {
+      "day": 192,
+      "app_fraction": 0.2619081479497254,
+      "gmat_fraction": 0.2618943634259523,
+      "absolute_error": 1.3784523773097135e-05
+    },
+    {
+      "day": 193,
+      "app_fraction": 0.2919070185162127,
+      "gmat_fraction": 0.29189836805552694,
+      "absolute_error": 8.650460685766248e-06
+    },
+    {
+      "day": 194,
+      "app_fraction": 0.32563123293220997,
+      "gmat_fraction": 0.3256267476851914,
+      "absolute_error": 4.4852470185707816e-06
+    },
+    {
+      "day": 195,
+      "app_fraction": 0.32793792337179184,
+      "gmat_fraction": 0.3279362499999762,
+      "absolute_error": 1.6733718156136668e-06
+    },
+    {
+      "day": 196,
+      "app_fraction": 0.3375703771598637,
+      "gmat_fraction": 0.33756983796298434,
+      "absolute_error": 5.391968793677648e-07
+    },
+    {
+      "day": 197,
+      "app_fraction": 0.348726499825716,
+      "gmat_fraction": 0.34872662037037555,
+      "absolute_error": 1.205446595320403e-07
+    },
+    {
+      "day": 198,
+      "app_fraction": 0.3702256493270397,
+      "gmat_fraction": 0.3702264583333292,
+      "absolute_error": 8.090062894594574e-07
+    },
+    {
+      "day": 199,
+      "app_fraction": 0.36610329803079367,
+      "gmat_fraction": 0.36610490740742535,
+      "absolute_error": 1.609376631683812e-06
+    },
+    {
+      "day": 200,
+      "app_fraction": 0.36455355817452073,
+      "gmat_fraction": 0.364554143518563,
+      "absolute_error": 5.853440422920464e-07
+    },
+    {
+      "day": 201,
+      "app_fraction": 0.36813468346372247,
+      "gmat_fraction": 0.3681347916667194,
+      "absolute_error": 1.0820299695124547e-07
+    },
+    {
+      "day": 202,
+      "app_fraction": 0.38604339957237244,
+      "gmat_fraction": 0.3860436689814432,
+      "absolute_error": 2.694090707744401e-07
+    },
+    {
+      "day": 203,
+      "app_fraction": 0.38016217248514295,
+      "gmat_fraction": 0.38016296296289914,
+      "absolute_error": 7.904777561962284e-07
+    },
+    {
+      "day": 204,
+      "app_fraction": 0.372367762029171,
+      "gmat_fraction": 0.37236775462959754,
+      "absolute_error": 7.399573453970021e-09
+    },
+    {
+      "day": 205,
+      "app_fraction": 0.3723801695741713,
+      "gmat_fraction": 0.3723800115739599,
+      "absolute_error": 1.5800021141432197e-07
+    },
+    {
+      "day": 206,
+      "app_fraction": 0.38565519405528903,
+      "gmat_fraction": 0.38565410879626005,
+      "absolute_error": 1.085259028976715e-06
+    },
+    {
+      "day": 207,
+      "app_fraction": 0.3813282479532063,
+      "gmat_fraction": 0.3813286111112339,
+      "absolute_error": 3.6315802759423477e-07
+    },
+    {
+      "day": 208,
+      "app_fraction": 0.3687041369266808,
+      "gmat_fraction": 0.36870344907403235,
+      "absolute_error": 6.878526484510594e-07
+    },
+    {
+      "day": 209,
+      "app_fraction": 0.36645888118073344,
+      "gmat_fraction": 0.366458472222245,
+      "absolute_error": 4.08958488462563e-07
+    },
+    {
+      "day": 210,
+      "app_fraction": 0.37442337023094296,
+      "gmat_fraction": 0.37442258101849196,
+      "absolute_error": 7.892124510022747e-07
+    },
+    {
+      "day": 211,
+      "app_fraction": 0.3741525439545512,
+      "gmat_fraction": 0.37415275462967756,
+      "absolute_error": 2.1067512634420638e-07
+    },
+    {
+      "day": 212,
+      "app_fraction": 0.35744165536016226,
+      "gmat_fraction": 0.35744168981487207,
+      "absolute_error": 3.445470980745213e-08
+    },
+    {
+      "day": 213,
+      "app_fraction": 0.35423235036432743,
+      "gmat_fraction": 0.3542329861110732,
+      "absolute_error": 6.357467457474009e-07
+    },
+    {
+      "day": 214,
+      "app_fraction": 0.3575097406283021,
+      "gmat_fraction": 0.35750975694446996,
+      "absolute_error": 1.6316167861241127e-08
+    },
+    {
+      "day": 215,
+      "app_fraction": 0.36374993063509464,
+      "gmat_fraction": 0.36375056712957166,
+      "absolute_error": 6.364944770131942e-07
+    },
+    {
+      "day": 216,
+      "app_fraction": 0.347971566952765,
+      "gmat_fraction": 0.3479732175925919,
+      "absolute_error": 1.6506398269333644e-06
+    },
+    {
+      "day": 217,
+      "app_fraction": 0.3451546165160835,
+      "gmat_fraction": 0.3451560416666325,
+      "absolute_error": 1.4251505490170402e-06
+    },
+    {
+      "day": 218,
+      "app_fraction": 0.3464237479493022,
+      "gmat_fraction": 0.34642412037028136,
+      "absolute_error": 3.724209791666766e-07
+    },
+    {
+      "day": 219,
+      "app_fraction": 0.36083007836714387,
+      "gmat_fraction": 0.36083075231484446,
+      "absolute_error": 6.739477005912597e-07
+    },
+    {
+      "day": 220,
+      "app_fraction": 0.3534901412203908,
+      "gmat_fraction": 0.3534915509258604,
+      "absolute_error": 1.4097054695794142e-06
+    },
+    {
+      "day": 221,
+      "app_fraction": 0.34956524381414056,
+      "gmat_fraction": 0.3495660416666349,
+      "absolute_error": 7.978524943497156e-07
+    },
+    {
+      "day": 222,
+      "app_fraction": 0.3524036821909249,
+      "gmat_fraction": 0.35240458333334473,
+      "absolute_error": 9.011424198512863e-07
+    },
+    {
+      "day": 223,
+      "app_fraction": 0.3684420785866678,
+      "gmat_fraction": 0.36844189814809297,
+      "absolute_error": 1.8043857480387615e-07
+    },
+    {
+      "day": 224,
+      "app_fraction": 0.3698552893474698,
+      "gmat_fraction": 0.36985687499990927,
+      "absolute_error": 1.5856524394619598e-06
+    },
+    {
+      "day": 225,
+      "app_fraction": 0.362047404050827,
+      "gmat_fraction": 0.3620482986112539,
+      "absolute_error": 8.945604269006147e-07
+    },
+    {
+      "day": 226,
+      "app_fraction": 0.3648970602080226,
+      "gmat_fraction": 0.36489802083328227,
+      "absolute_error": 9.606252596716658e-07
+    },
+    {
+      "day": 227,
+      "app_fraction": 0.37725846795365214,
+      "gmat_fraction": 0.3772583912037037,
+      "absolute_error": 7.674994845219274e-08
+    },
+    {
+      "day": 228,
+      "app_fraction": 0.38428876968100667,
+      "gmat_fraction": 0.3842907407406838,
+      "absolute_error": 1.9710596771416178e-06
+    },
+    {
+      "day": 229,
+      "app_fraction": 0.37112785736098886,
+      "gmat_fraction": 0.3711286226852745,
+      "absolute_error": 7.653242856675568e-07
+    },
+    {
+      "day": 230,
+      "app_fraction": 0.3721413668245077,
+      "gmat_fraction": 0.372141655092645,
+      "absolute_error": 2.8826813730509215e-07
+    },
+    {
+      "day": 231,
+      "app_fraction": 0.37979782931506634,
+      "gmat_fraction": 0.379796990740708,
+      "absolute_error": 8.385743583416705e-07
+    },
+    {
+      "day": 232,
+      "app_fraction": 0.38816508976742625,
+      "gmat_fraction": 0.38816491898153566,
+      "absolute_error": 1.7078589059638105e-07
+    },
+    {
+      "day": 233,
+      "app_fraction": 0.37339405808597803,
+      "gmat_fraction": 0.3733942476851452,
+      "absolute_error": 1.8959916714411662e-07
+    },
+    {
+      "day": 234,
+      "app_fraction": 0.3699962212704122,
+      "gmat_fraction": 0.36999578703695013,
+      "absolute_error": 4.342334620766053e-07
+    },
+    {
+      "day": 235,
+      "app_fraction": 0.37211949238553643,
+      "gmat_fraction": 0.37211673611098106,
+      "absolute_error": 2.7562745553710855e-06
+    },
+    {
+      "day": 236,
+      "app_fraction": 0.3801948567852378,
+      "gmat_fraction": 0.380192847222314,
+      "absolute_error": 2.0095629237881774e-06
+    },
+    {
+      "day": 237,
+      "app_fraction": 0.3643830572254956,
+      "gmat_fraction": 0.36438200231482,
+      "absolute_error": 1.0549106755908255e-06
+    },
+    {
+      "day": 238,
+      "app_fraction": 0.35511872498318553,
+      "gmat_fraction": 0.355115717592675,
+      "absolute_error": 3.0073905105121312e-06
+    },
+    {
+      "day": 239,
+      "app_fraction": 0.34964694269001484,
+      "gmat_fraction": 0.34964267361115803,
+      "absolute_error": 4.269078856811159e-06
+    },
+    {
+      "day": 240,
+      "app_fraction": 0.35652992920950055,
+      "gmat_fraction": 0.3565267361110697,
+      "absolute_error": 3.193098430831487e-06
+    },
+    {
+      "day": 241,
+      "app_fraction": 0.3379729390144348,
+      "gmat_fraction": 0.33797084490747054,
+      "absolute_error": 2.094106964278808e-06
+    },
+    {
+      "day": 242,
+      "app_fraction": 0.32094137743115425,
+      "gmat_fraction": 0.32093733796302265,
+      "absolute_error": 4.039468131600277e-06
+    },
+    {
+      "day": 243,
+      "app_fraction": 0.30872929375618696,
+      "gmat_fraction": 0.3087250578703566,
+      "absolute_error": 4.235885830372599e-06
+    },
+    {
+      "day": 244,
+      "app_fraction": 0.30505069391801953,
+      "gmat_fraction": 0.3050450578704476,
+      "absolute_error": 5.636047571921932e-06
+    },
+    {
+      "day": 245,
+      "app_fraction": 0.2892702016979456,
+      "gmat_fraction": 0.28926745370371026,
+      "absolute_error": 2.747994235330342e-06
+    },
+    {
+      "day": 246,
+      "app_fraction": 0.2663310128264129,
+      "gmat_fraction": 0.2663278472221336,
+      "absolute_error": 3.165604279320444e-06
+    },
+    {
+      "day": 247,
+      "app_fraction": 0.25532569037750363,
+      "gmat_fraction": 0.2553239467591306,
+      "absolute_error": 1.7436183730179522e-06
+    },
+    {
+      "day": 248,
+      "app_fraction": 0.2508671786636114,
+      "gmat_fraction": 0.25086635416671116,
+      "absolute_error": 8.244969002535463e-07
+    },
+    {
+      "day": 249,
+      "app_fraction": 0.26431841449812055,
+      "gmat_fraction": 0.26432179398157774,
+      "absolute_error": 3.3794834571887478e-06
+    },
+    {
+      "day": 250,
+      "app_fraction": 0.2576808948069811,
+      "gmat_fraction": 0.25768853009264503,
+      "absolute_error": 7.635285663942781e-06
+    },
+    {
+      "day": 251,
+      "app_fraction": 0.2689875871874392,
+      "gmat_fraction": 0.2689963078704076,
+      "absolute_error": 8.720682968421656e-06
+    },
+    {
+      "day": 252,
+      "app_fraction": 0.28311570174992085,
+      "gmat_fraction": 0.2831262037038579,
+      "absolute_error": 1.0501953937036568e-05
+    },
+    {
+      "day": 253,
+      "app_fraction": 0.3093930957838893,
+      "gmat_fraction": 0.30940365740744813,
+      "absolute_error": 1.056162355883572e-05
+    },
+    {
+      "day": 254,
+      "app_fraction": 0.3207436231896281,
+      "gmat_fraction": 0.3207557523147962,
+      "absolute_error": 1.2129125168069965e-05
+    },
+    {
+      "day": 255,
+      "app_fraction": 0.3243408747948706,
+      "gmat_fraction": 0.3243511689813911,
+      "absolute_error": 1.0294186520487525e-05
+    },
+    {
+      "day": 256,
+      "app_fraction": 0.3348993556573987,
+      "gmat_fraction": 0.3349089236110794,
+      "absolute_error": 9.567953680678087e-06
+    },
+    {
+      "day": 257,
+      "app_fraction": 0.35315983975306153,
+      "gmat_fraction": 0.35316797453707466,
+      "absolute_error": 8.134784013125174e-06
+    },
+    {
+      "day": 258,
+      "app_fraction": 0.36574759474024177,
+      "gmat_fraction": 0.36575656250007105,
+      "absolute_error": 8.967759829281441e-06
+    },
+    {
+      "day": 259,
+      "app_fraction": 0.35791552159935236,
+      "gmat_fraction": 0.35792170138887336,
+      "absolute_error": 6.179789520999179e-06
+    },
+    {
+      "day": 260,
+      "app_fraction": 0.36281718173995614,
+      "gmat_fraction": 0.36282189814817956,
+      "absolute_error": 4.716408223415236e-06
+    },
+    {
+      "day": 261,
+      "app_fraction": 0.3739394820295274,
+      "gmat_fraction": 0.37394291666659735,
+      "absolute_error": 3.434637069921198e-06
+    },
+    {
+      "day": 262,
+      "app_fraction": 0.385411124676466,
+      "gmat_fraction": 0.38541386574084213,
+      "absolute_error": 2.7410643761438536e-06
+    },
+    {
+      "day": 263,
+      "app_fraction": 0.37308313604444265,
+      "gmat_fraction": 0.37308592592590245,
+      "absolute_error": 2.7898814597970834e-06
+    },
+    {
+      "day": 264,
+      "app_fraction": 0.372613703366369,
+      "gmat_fraction": 0.3726143287036878,
+      "absolute_error": 6.253373188158662e-07
+    },
+    {
+      "day": 265,
+      "app_fraction": 0.37803199607878923,
+      "gmat_fraction": 0.3780312962962866,
+      "absolute_error": 6.99782502611157e-07
+    },
+    {
+      "day": 266,
+      "app_fraction": 0.3880637898109853,
+      "gmat_fraction": 0.3880624768518222,
+      "absolute_error": 1.3129591631133586e-06
+    },
+    {
+      "day": 267,
+      "app_fraction": 0.37448053574189544,
+      "gmat_fraction": 0.3744796296296624,
+      "absolute_error": 9.061122330233928e-07
+    },
+    {
+      "day": 268,
+      "app_fraction": 0.3683648840524256,
+      "gmat_fraction": 0.36836280092592694,
+      "absolute_error": 2.0831264986864717e-06
+    },
+    {
+      "day": 269,
+      "app_fraction": 0.36762586887925863,
+      "gmat_fraction": 0.36762177083317915,
+      "absolute_error": 4.098046079481499e-06
+    },
+    {
+      "day": 270,
+      "app_fraction": 0.3764042668044567,
+      "gmat_fraction": 0.37640067129628735,
+      "absolute_error": 3.5955081693628266e-06
+    },
+    {
+      "day": 271,
+      "app_fraction": 0.3608114365488291,
+      "gmat_fraction": 0.3608084143519712,
+      "absolute_error": 3.02219685788252e-06
+    },
+    {
+      "day": 272,
+      "app_fraction": 0.3483525337651372,
+      "gmat_fraction": 0.348348078703663,
+      "absolute_error": 4.455061474173405e-06
+    },
+    {
+      "day": 273,
+      "app_fraction": 0.3402949380688369,
+      "gmat_fraction": 0.340290300925909,
+      "absolute_error": 4.637142927921278e-06
+    },
+    {
+      "day": 274,
+      "app_fraction": 0.34442991577088833,
+      "gmat_fraction": 0.34442290509257606,
+      "absolute_error": 7.010678312269203e-06
+    },
+    {
+      "day": 275,
+      "app_fraction": 0.3268614402040839,
+      "gmat_fraction": 0.3268572106480564,
+      "absolute_error": 4.229556027524062e-06
+    },
+    {
+      "day": 276,
+      "app_fraction": 0.30620750272646546,
+      "gmat_fraction": 0.30620082175923957,
+      "absolute_error": 6.680967225891621e-06
+    },
+    {
+      "day": 277,
+      "app_fraction": 0.29246011283248663,
+      "gmat_fraction": 0.2924530208333723,
+      "absolute_error": 7.0919991143059136e-06
+    },
+    {
+      "day": 278,
+      "app_fraction": 0.2850578371435404,
+      "gmat_fraction": 0.2850486689814608,
+      "absolute_error": 9.168162079575826e-06
+    },
+    {
+      "day": 279,
+      "app_fraction": 0.27655880944803357,
+      "gmat_fraction": 0.27655111111114145,
+      "absolute_error": 7.698336892125734e-06
+    },
+    {
+      "day": 280,
+      "app_fraction": 0.25601898320019245,
+      "gmat_fraction": 0.25601009259241875,
+      "absolute_error": 8.890607773703874e-06
+    },
+    {
+      "day": 281,
+      "app_fraction": 0.25250679813325405,
+      "gmat_fraction": 0.2525004629629526,
+      "absolute_error": 6.335170301463577e-06
+    },
+    {
+      "day": 282,
+      "app_fraction": 0.2553935069590807,
+      "gmat_fraction": 0.2553901851851562,
+      "absolute_error": 3.321773924480631e-06
+    },
+    {
+      "day": 283,
+      "app_fraction": 0.27778076427057385,
+      "gmat_fraction": 0.2777781250001,
+      "absolute_error": 2.639270473836497e-06
+    },
+    {
+      "day": 284,
+      "app_fraction": 0.28105574240908027,
+      "gmat_fraction": 0.2810599999999869,
+      "absolute_error": 4.257590906608932e-06
+    },
+    {
+      "day": 285,
+      "app_fraction": 0.29068787349388003,
+      "gmat_fraction": 0.29069263888889474,
+      "absolute_error": 4.765395014705298e-06
+    },
+    {
+      "day": 286,
+      "app_fraction": 0.3043060889467597,
+      "gmat_fraction": 0.3043116898148717,
+      "absolute_error": 5.600868112021207e-06
+    },
+    {
+      "day": 287,
+      "app_fraction": 0.3271462004631758,
+      "gmat_fraction": 0.32715098379636876,
+      "absolute_error": 4.783333192981409e-06
+    },
+    {
+      "day": 288,
+      "app_fraction": 0.3400751408189535,
+      "gmat_fraction": 0.3400829166668484,
+      "absolute_error": 7.775847894908594e-06
+    },
+    {
+      "day": 289,
+      "app_fraction": 0.33833947498351336,
+      "gmat_fraction": 0.3383449305554731,
+      "absolute_error": 5.455571959744887e-06
+    },
+    {
+      "day": 290,
+      "app_fraction": 0.34644483122974634,
+      "gmat_fraction": 0.3464498958333516,
+      "absolute_error": 5.064603605275941e-06
+    },
+    {
+      "day": 291,
+      "app_fraction": 0.3610547250136733,
+      "gmat_fraction": 0.3610573611110966,
+      "absolute_error": 2.636097423291961e-06
+    },
+    {
+      "day": 292,
+      "app_fraction": 0.3746252288110554,
+      "gmat_fraction": 0.37462858796305093,
+      "absolute_error": 3.3591519955078475e-06
+    },
+    {
+      "day": 293,
+      "app_fraction": 0.3639249545522034,
+      "gmat_fraction": 0.36392925925923647,
+      "absolute_error": 4.304707033053745e-06
+    },
+    {
+      "day": 294,
+      "app_fraction": 0.36699155578389764,
+      "gmat_fraction": 0.3669937152777264,
+      "absolute_error": 2.159493828757242e-06
+    },
+    {
+      "day": 295,
+      "app_fraction": 0.3751886822283268,
+      "gmat_fraction": 0.3751887962963277,
+      "absolute_error": 1.1406800087820912e-07
+    },
+    {
+      "day": 296,
+      "app_fraction": 0.387216167524457,
+      "gmat_fraction": 0.3872168402777364,
+      "absolute_error": 6.727532794181812e-07
+    },
+    {
+      "day": 297,
+      "app_fraction": 0.37596122920513153,
+      "gmat_fraction": 0.3759631018519091,
+      "absolute_error": 1.8726467775898037e-06
+    },
+    {
+      "day": 298,
+      "app_fraction": 0.37293239030987024,
+      "gmat_fraction": 0.37293233796303094,
+      "absolute_error": 5.234683930765982e-08
+    },
+    {
+      "day": 299,
+      "app_fraction": 0.3756967755034566,
+      "gmat_fraction": 0.37569500000000483,
+      "absolute_error": 1.7755034517619173e-06
+    },
+    {
+      "day": 300,
+      "app_fraction": 0.3875025608576834,
+      "gmat_fraction": 0.3875022453703504,
+      "absolute_error": 3.154873330357688e-07
+    },
+    {
+      "day": 301,
+      "app_fraction": 0.3763949195854366,
+      "gmat_fraction": 0.3763958101851124,
+      "absolute_error": 8.905996758401535e-07
+    },
+    {
+      "day": 302,
+      "app_fraction": 0.36837729159742594,
+      "gmat_fraction": 0.3683766203703514,
+      "absolute_error": 6.71227074533487e-07
+    },
+    {
+      "day": 303,
+      "app_fraction": 0.36596478894352913,
+      "gmat_fraction": 0.3659639351852066,
+      "absolute_error": 8.537583225387557e-07
+    },
+    {
+      "day": 304,
+      "app_fraction": 0.3783136149868369,
+      "gmat_fraction": 0.37831194444425853,
+      "absolute_error": 1.6705425783802852e-06
+    },
+    {
+      "day": 305,
+      "app_fraction": 0.3687951494939625,
+      "gmat_fraction": 0.36879525462963136,
+      "absolute_error": 1.0513566883751935e-07
+    },
+    {
+      "day": 306,
+      "app_fraction": 0.35657669650390744,
+      "gmat_fraction": 0.356576134259252,
+      "absolute_error": 5.622446554442995e-07
+    },
+    {
+      "day": 307,
+      "app_fraction": 0.3533262596465647,
+      "gmat_fraction": 0.35332574074083284,
+      "absolute_error": 5.189057318832901e-07
+    },
+    {
+      "day": 308,
+      "app_fraction": 0.3609716701321304,
+      "gmat_fraction": 0.3609703009259991,
+      "absolute_error": 1.369206131307532e-06
+    },
+    {
+      "day": 309,
+      "app_fraction": 0.36017031222581863,
+      "gmat_fraction": 0.3601713310185975,
+      "absolute_error": 1.0187927788618545e-06
+    },
+    {
+      "day": 310,
+      "app_fraction": 0.3457491588778794,
+      "gmat_fraction": 0.34574937500003555,
+      "absolute_error": 2.161221561713944e-07
+    },
+    {
+      "day": 311,
+      "app_fraction": 0.34478901885449886,
+      "gmat_fraction": 0.3447895370371191,
+      "absolute_error": 5.181826202571571e-07
+    },
+    {
+      "day": 312,
+      "app_fraction": 0.35063760867342353,
+      "gmat_fraction": 0.35063711805562314,
+      "absolute_error": 4.906178003860617e-07
+    },
+    {
+      "day": 313,
+      "app_fraction": 0.361084857955575,
+      "gmat_fraction": 0.3610864699075292,
+      "absolute_error": 1.6119519541946126e-06
+    },
+    {
+      "day": 314,
+      "app_fraction": 0.34980079671368003,
+      "gmat_fraction": 0.34980415509250534,
+      "absolute_error": 3.358378825313313e-06
+    },
+    {
+      "day": 315,
+      "app_fraction": 0.35040589747950435,
+      "gmat_fraction": 0.3504092939814587,
+      "absolute_error": 3.396501954355813e-06
+    },
+    {
+      "day": 316,
+      "app_fraction": 0.3552009295672178,
+      "gmat_fraction": 0.3552027199074143,
+      "absolute_error": 1.7903401964836085e-06
+    },
+    {
+      "day": 317,
+      "app_fraction": 0.3722783331759274,
+      "gmat_fraction": 0.37228133101844124,
+      "absolute_error": 2.9978425138410536e-06
+    },
+    {
+      "day": 318,
+      "app_fraction": 0.3668131767772138,
+      "gmat_fraction": 0.3668175462963646,
+      "absolute_error": 4.369519150781986e-06
+    },
+    {
+      "day": 319,
+      "app_fraction": 0.3633202821947634,
+      "gmat_fraction": 0.36332259259247046,
+      "absolute_error": 2.3103977070393356e-06
+    },
+    {
+      "day": 320,
+      "app_fraction": 0.3661167388781905,
+      "gmat_fraction": 0.36611884259273886,
+      "absolute_error": 2.103714548340463e-06
+    },
+    {
+      "day": 321,
+      "app_fraction": 0.3829287705011666,
+      "gmat_fraction": 0.3829295717591972,
+      "absolute_error": 8.012580305916117e-07
+    },
+    {
+      "day": 322,
+      "app_fraction": 0.38074440648779273,
+      "gmat_fraction": 0.38074706018522936,
+      "absolute_error": 2.653697436627578e-06
+    },
+    {
+      "day": 323,
+      "app_fraction": 0.3718600724823773,
+      "gmat_fraction": 0.37186054398154805,
+      "absolute_error": 4.714991707621685e-07
+    },
+    {
+      "day": 324,
+      "app_fraction": 0.3726043552160263,
+      "gmat_fraction": 0.3726046990742476,
+      "absolute_error": 3.4385822128557564e-07
+    },
+    {
+      "day": 325,
+      "app_fraction": 0.3847058326937258,
+      "gmat_fraction": 0.38470508101840367,
+      "absolute_error": 7.516753221525896e-07
+    },
+    {
+      "day": 326,
+      "app_fraction": 0.3849122580140829,
+      "gmat_fraction": 0.38491248842583176,
+      "absolute_error": 2.304117488471924e-07
+    },
+    {
+      "day": 327,
+      "app_fraction": 0.37068781442940235,
+      "gmat_fraction": 0.3706872106482344,
+      "absolute_error": 6.03781167951567e-07
+    },
+    {
+      "day": 328,
+      "app_fraction": 0.3684670338407159,
+      "gmat_fraction": 0.36846651620382476,
+      "absolute_error": 5.176368911286033e-07
+    },
+    {
+      "day": 329,
+      "app_fraction": 0.3747961772605777,
+      "gmat_fraction": 0.37479464120373857,
+      "absolute_error": 1.5360568391131757e-06
+    },
+    {
+      "day": 330,
+      "app_fraction": 0.37542059225961566,
+      "gmat_fraction": 0.3754209837963787,
+      "absolute_error": 3.915367630669131e-07
+    },
+    {
+      "day": 331,
+      "app_fraction": 0.35504427971318364,
+      "gmat_fraction": 0.3550440856481954,
+      "absolute_error": 1.9406498824592333e-07
+    },
+    {
+      "day": 332,
+      "app_fraction": 0.34778569592162967,
+      "gmat_fraction": 0.34778603009254394,
+      "absolute_error": 3.3417091427345724e-07
+    },
+    {
+      "day": 333,
+      "app_fraction": 0.3447297001257539,
+      "gmat_fraction": 0.344729097222185,
+      "absolute_error": 6.029035689025797e-07
+    },
+    {
+      "day": 334,
+      "app_fraction": 0.3417821442708373,
+      "gmat_fraction": 0.3417843402776419,
+      "absolute_error": 2.1960068045667747e-06
+    },
+    {
+      "day": 335,
+      "app_fraction": 0.3102781972847879,
+      "gmat_fraction": 0.31027999999989,
+      "absolute_error": 1.8027151020838517e-06
+    },
+    {
+      "day": 336,
+      "app_fraction": 0.28989294078201056,
+      "gmat_fraction": 0.28989480324063654,
+      "absolute_error": 1.8624586259896603e-06
+    },
+    {
+      "day": 337,
+      "app_fraction": 0.2623699465766549,
+      "gmat_fraction": 0.2623721759259287,
+      "absolute_error": 2.22934927379681e-06
+    },
+    {
+      "day": 338,
+      "app_fraction": 0.23653896758332849,
+      "gmat_fraction": 0.2365409722222291,
+      "absolute_error": 2.004638900626743e-06
+    },
+    {
+      "day": 339,
+      "app_fraction": 0.15714087756350636,
+      "gmat_fraction": 0.1571408449074564,
+      "absolute_error": 3.2656049975265944e-08
+    },
+    {
+      "day": 340,
+      "app_fraction": 0.030478029511868954,
+      "gmat_fraction": 0.030475277777812962,
+      "absolute_error": 2.751734055991828e-06
+    },
+    {
+      "day": 341,
+      "app_fraction": 0,
+      "gmat_fraction": 0,
+      "absolute_error": 0
+    },
+    {
+      "day": 342,
+      "app_fraction": 0,
+      "gmat_fraction": 0,
+      "absolute_error": 0
+    },
+    {
+      "day": 343,
+      "app_fraction": 0,
+      "gmat_fraction": 0,
+      "absolute_error": 0
+    },
+    {
+      "day": 344,
+      "app_fraction": 0,
+      "gmat_fraction": 0,
+      "absolute_error": 0
+    },
+    {
+      "day": 345,
+      "app_fraction": 0,
+      "gmat_fraction": 0,
+      "absolute_error": 0
+    },
+    {
+      "day": 346,
+      "app_fraction": 0.041740851011127234,
+      "gmat_fraction": 0.041790486111184924,
+      "absolute_error": 4.963510005769056e-05
+    },
+    {
+      "day": 347,
+      "app_fraction": 0.171978909522295,
+      "gmat_fraction": 0.1720105092592658,
+      "absolute_error": 3.1599736970810977e-05
+    },
+    {
+      "day": 348,
+      "app_fraction": 0.23288081353530288,
+      "gmat_fraction": 0.23290384259260327,
+      "absolute_error": 2.3029057300394395e-05
+    },
+    {
+      "day": 349,
+      "app_fraction": 0.26448466815054417,
+      "gmat_fraction": 0.26449935185179735,
+      "absolute_error": 1.4683701253181969e-05
+    },
+    {
+      "day": 350,
+      "app_fraction": 0.29110497096553445,
+      "gmat_fraction": 0.29111549768514966,
+      "absolute_error": 1.0526719615211455e-05
+    },
+    {
+      "day": 351,
+      "app_fraction": 0.31868153624236584,
+      "gmat_fraction": 0.31868853009262776,
+      "absolute_error": 6.993850261927115e-06
+    },
+    {
+      "day": 352,
+      "app_fraction": 0.3404077640734613,
+      "gmat_fraction": 0.34041575231481586,
+      "absolute_error": 7.988241354561776e-06
+    },
+    {
+      "day": 353,
+      "app_fraction": 0.3384317667223513,
+      "gmat_fraction": 0.33843614583343473,
+      "absolute_error": 4.3791110834190405e-06
+    },
+    {
+      "day": 354,
+      "app_fraction": 0.3474860452115536,
+      "gmat_fraction": 0.34748906249999656,
+      "absolute_error": 3.017288442985766e-06
+    },
+    {
+      "day": 355,
+      "app_fraction": 0.36122877150774,
+      "gmat_fraction": 0.36122980324068554,
+      "absolute_error": 1.031732945522279e-06
+    },
+    {
+      "day": 356,
+      "app_fraction": 0.3761792313307524,
+      "gmat_fraction": 0.37618043981475274,
+      "absolute_error": 1.2084840003701025e-06
+    },
+    {
+      "day": 357,
+      "app_fraction": 0.3662497536279261,
+      "gmat_fraction": 0.3662511689813928,
+      "absolute_error": 1.4153534667049605e-06
+    },
+    {
+      "day": 358,
+      "app_fraction": 0.36786756245419383,
+      "gmat_fraction": 0.3678676504630561,
+      "absolute_error": 8.80088622534636e-08
+    },
+    {
+      "day": 359,
+      "app_fraction": 0.3749529398046434,
+      "gmat_fraction": 0.3749520601851745,
+      "absolute_error": 8.796194688742709e-07
+    },
+    {
+      "day": 360,
+      "app_fraction": 0.3874226766638458,
+      "gmat_fraction": 0.38742277777771017,
+      "absolute_error": 1.0111386439248804e-07
+    },
+    {
+      "day": 361,
+      "app_fraction": 0.37645498057827353,
+      "gmat_fraction": 0.37645523148149046,
+      "absolute_error": 2.509032169251135e-07
+    },
+    {
+      "day": 362,
+      "app_fraction": 0.3724099136888981,
+      "gmat_fraction": 0.37240975694446304,
+      "absolute_error": 1.5674443504254398e-07
+    },
+    {
+      "day": 363,
+      "app_fraction": 0.37426633946597576,
+      "gmat_fraction": 0.3742659837962559,
+      "absolute_error": 3.5566971984257734e-07
+    },
+    {
+      "day": 364,
+      "app_fraction": 0.3865612871013582,
+      "gmat_fraction": 0.38656157407409475,
+      "absolute_error": 2.8697273657396494e-07
+    },
+    {
+      "day": 365,
+      "app_fraction": 0.3760126642882824,
+      "gmat_fraction": 0.3760141435184913,
+      "absolute_error": 1.4792302088784126e-06
+    }
+  ],
+  "state_diagnostics": [
+    {
+      "elapsed_s": 0,
+      "position_error_km": 0,
+      "velocity_error_km_s": 2.8647522329538478e-09
+    },
+    {
+      "elapsed_s": 86399.99999968568,
+      "position_error_km": 0.001486734415701367,
+      "velocity_error_km_s": 1.6348502289979311e-06
+    },
+    {
+      "elapsed_s": 604799.9999996857,
+      "position_error_km": 0.010331080736806228,
+      "velocity_error_km_s": 1.1461804750724888e-05
+    },
+    {
+      "elapsed_s": 2592000.000000314,
+      "position_error_km": 0.04454905401439448,
+      "velocity_error_km_s": 4.933704185756217e-05
+    },
+    {
+      "elapsed_s": 5184000.000000629,
+      "position_error_km": 0.09196994553045286,
+      "velocity_error_km_s": 0.0001019902041993367
+    },
+    {
+      "elapsed_s": 7776000.000000315,
+      "position_error_km": 0.13607318708681684,
+      "velocity_error_km_s": 0.00015084283866609313
+    },
+    {
+      "elapsed_s": 10368000,
+      "position_error_km": 0.18343513208344994,
+      "velocity_error_km_s": 0.00020314965270475804
+    },
+    {
+      "elapsed_s": 12960000.00000031,
+      "position_error_km": 0.22718615786163554,
+      "velocity_error_km_s": 0.00025158504612861354
+    },
+    {
+      "elapsed_s": 15552000.00000031,
+      "position_error_km": 0.2749345163720202,
+      "velocity_error_km_s": 0.0003048025341417697
+    },
+    {
+      "elapsed_s": 18144000.00000094,
+      "position_error_km": 0.31877584942916803,
+      "velocity_error_km_s": 0.00035363605188626595
+    },
+    {
+      "elapsed_s": 20736000.00000063,
+      "position_error_km": 0.3657603161507489,
+      "velocity_error_km_s": 0.00040545944186569545
+    },
+    {
+      "elapsed_s": 23328000.00000094,
+      "position_error_km": 0.4092774429867604,
+      "velocity_error_km_s": 0.00045339066909439867
+    },
+    {
+      "elapsed_s": 25920000.00000126,
+      "position_error_km": 0.45630697853137053,
+      "velocity_error_km_s": 0.0005057560879542409
+    },
+    {
+      "elapsed_s": 28512000.00000094,
+      "position_error_km": 0.5007161579534966,
+      "velocity_error_km_s": 0.0005556218233706421
+    },
+    {
+      "elapsed_s": 31536000.00000126,
+      "position_error_km": 0.5552545648619426,
+      "velocity_error_km_s": 0.0006150072834961724
+    }
+  ],
+  "max_sampled_position_error_km": 0.5552545648619426,
+  "max_sampled_velocity_error_km_s": 0.0006150072834961724,
+  "scope": "Central gravity plus degree-2/order-0 JGM2 force, spherical Earth and controlled point Sun. No drag, SRP, third-body gravity, relativity, finite solar disc, or hardware/thermal qualification.",
+  "orientation_limits": "IAU 1976 / 106-term IAU 1980 pole with UTC proxy and hourly pole interpolation. GMAT includes additional Earth orientation corrections; their residuals remain in the measured comparison."
+}

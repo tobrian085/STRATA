@@ -1,6 +1,6 @@
 "use strict";
 const revision=new URL(self.location.href).searchParams.get('v')||'dev';
-importScripts(...['orbit_math.js','scene_math.js','solar_math.js','time_math.js','eclipse_math.js','file_io.js','thermal_math.js'].map(name=>name+'?v='+revision));
+importScripts(...['orbit_math.js','scene_math.js','solar_math.js','j2_math.js','time_math.js','eclipse_math.js','file_io.js','thermal_math.js'].map(name=>name+'?v='+revision));
 self.onmessage=event=>{
  const value=event.data;
  try{

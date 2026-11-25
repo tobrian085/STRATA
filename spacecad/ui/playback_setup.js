@@ -81,7 +81,7 @@ function stop(){
 }
 function playbackFor(orbit,scene,config){
  const p=SpaceTime.validatePlayback(config,orbit);
- SpaceSolar.validateRange(scene,orbit.epoch_utc,SpaceTime.stateAtTime(orbit,p.duration_s).time_utc);return p;
+ SpaceSolar.validateRange(scene,orbit.epoch_utc,SpaceTime.utcAtTime(orbit,p.duration_s));return p;
 }
 function readEnd(orbit){
  const input=byId("end-date"),value=input.value.trim();input.removeAttribute("aria-invalid");if(!value){if(input.validity.badInput)throw Error("Complete the end date or clear it.");return null;}
@@ -127,7 +127,7 @@ function render(s,updateWarnings=false,syncTimeline=true){
  if(!reference||!sceneConfig)return;
  const sample=SpaceThermal.sceneAtTime(reference.orbit,sceneConfig,s.elapsed_s);timeState=sample.state;current=sample.current;illumination=sample.light;
  const custom=sceneConfig.part_mode==="cartesian";
- byId("period-label").textContent=custom?"Reference orbit period":"Circular period";
+ byId("period-label").textContent=custom?"Reference orbit period":reference.orbit.j2?"Kepler reference period":"Circular period";
  byId("speed-label").textContent=custom?"Reference orbit speed":reference.orbit.j2?"Modeled speed":"Circular speed";
  byId("period").textContent=(reference.period_s/60).toFixed(2);byId("speed").textContent=(custom?reference.circular_speed_km_s:Math.hypot(...timeState.velocity_km_s)).toFixed(4);
  byId("current-raan").textContent=timeState.raan_deg.toFixed(6)+"°";byId("node-rate").textContent=reference.dynamics.raan_rate_deg_day.toFixed(6)+" °/day";byId("node-drift").textContent=timeState.raan_drift_deg.toFixed(6)+"°";
@@ -150,13 +150,13 @@ function render(s,updateWarnings=false,syncTimeline=true){
  byId("time-slider").setAttribute("aria-valuetext",durationLabel(s.elapsed_s)+" of "+durationLabel(s.duration_s));
  if(updateWarnings||document.activeElement!==byId("time-elapsed"))byId("time-elapsed").value=Number(s.elapsed_s.toFixed(3));
  byId("time-elapsed-label").textContent=durationLabel(s.elapsed_s);
- byId("time-span-label").textContent=(selectedEndUtc?"Start → end":orbitSpan?"One full orbit":"Date range")+" · "+durationLabel(s.duration_s);
+ byId("time-span-label").textContent=(selectedEndUtc?"Start → end":orbitSpan?(reference.orbit.j2?"One reference orbit":"One full orbit"):"Date range")+" · "+durationLabel(s.duration_s);
  byId("time-span-help").textContent=selectedEndUtc?"The selected end date sets the exact timeline endpoint. Clear it under Edit → Orbit & part to use hours or one orbit.":"Up to 24 hours uses one complete orbit from the chosen starting position. Longer ranges use the full requested duration.";
  byId("time-utc").textContent=timeState.time_utc;
  byId("time-angle").textContent=custom?"Not applicable":timeState.argument_of_latitude_deg.toFixed(3)+"°";
  if(updateWarnings){
   const list=byId("assumptions");list.replaceChildren();
-  const warnings=[reference.orbit.j2?"First-order secular J2 node drift from the fixed epoch; no short-period, apsidal or mean-motion J2 corrections.":"Analytic two-body circular motion from the fixed epoch. J2 is disabled.",
+  const warnings=[reference.orbit.j2?"Cartesian J2 gravity from the fixed epoch, including short-period motion. The displayed mean node rate is an estimate; actual node drift comes from the propagated state.":"Analytic two-body circular motion from the fixed epoch. J2 is disabled.",
    "UTC display uses calendar arithmetic; leap seconds and astronomical time-scale conversions are not modeled.",
    ...reference.warnings.filter(w=>!w.startsWith("Circular orbit definition only")),
    ...illumination.warnings];
@@ -164,7 +164,7 @@ function render(s,updateWarnings=false,syncTimeline=true){
  }
  eclipseResults.update(reference.orbit,sceneConfig,s.duration_s,s.elapsed_s,illumination);updatePeriodReport();
  thermal.checkContext({orbit:reference.orbit,scene:sceneConfig,duration_s:s.duration_s});thermal.updateLive(s.elapsed_s,illumination,{running:s.running,enabled:sceneValid&&controlsValid&&sceneConfig.part_mode==='orbit',valid:sceneValid&&controlsValid});
- byId('validation-current').textContent=reference.orbit.j2?'Current setup: J2 node approximation. The full-force GMAT comparison exceeds the gate; precision J2 timing is not validated.':'Current setup: two-body. The recorded year-long gate covers the reference orbit below, not every possible setup.';
+ byId('validation-current').textContent=reference.orbit.j2?'Current setup: Cartesian J2. The year-long GMAT gate passed for the recorded reference orbit; other setups are not independently qualified.':'Current setup: two-body. The recorded year-long gate covers the reference orbit below, not every possible setup.';
  draw();lastRenderedElapsed=s.elapsed_s;clockControls(s);
 }
 function update(options={}){
@@ -335,6 +335,7 @@ function applySetup(packet){
   message(Math.abs(stored.elapsed_s-p.elapsed_s)>1e-6?"Saved short run adjusted to one full orbit; elapsed time was limited to its endpoint.":
    Math.abs(stored.duration_s-p.duration_s)>1e-6?"Saved run adjusted to one full orbit; elapsed time was kept.":
    value.playback?"Playback setup loaded and recalculated; playback is paused.":"Older setup loaded at time zero; playback is paused.");
+  if(c.j2&&value.dynamics?.model==='j2-node-drift')message('Older J2 setup loaded with the improved Cartesian J2 model. Previous plane-only results are recalculated; playback is paused.');
 
 }
 byId("file").addEventListener("change",async event=>{
