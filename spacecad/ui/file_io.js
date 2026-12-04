@@ -36,7 +36,7 @@ function geometry(model){
  return {triangles,groups,dimensions_mm};
 }
 function decodeJson(value){
- if(value?.format==="spacecad-project"){
+ if(["strata-project","spacecad-project"].includes(value?.format)){
   if(value.version!==1||!value.setup)throw Error("Unsupported project file version or missing simulation setup.");
   validateModel(value.model);return {kind:"project",model:value.model,inspection:value.inspection||null,setup:value.setup};
  }
@@ -46,7 +46,7 @@ function decodeJson(value){
 async function readFile(file,fetcher=root.fetch){
  if(!file||file.size<=0||file.size>MAX_BYTES)throw Error("Choose a nonempty file no larger than 64 MiB.");
  if(/\.json$/i.test(file.name))return decodeJson(JSON.parse((await file.text()).replace(/^\uFEFF/,"")));
- if(!/\.(sldprt|sldasm)$/i.test(file.name))throw Error("Choose a SolidWorks part/assembly, decoded model JSON or Space CAD project.");
+ if(!/\.(sldprt|sldasm)$/i.test(file.name))throw Error("Choose a SolidWorks part/assembly, decoded model JSON or STRATA project.");
  let response;
  try{response=await fetcher("/api/import",{method:"POST",headers:{"Content-Type":"application/octet-stream","X-CAD-Filename":encodeURIComponent(file.name)},body:file});}
  catch{throw Error("Open the local workspace application to import SolidWorks files.");}
@@ -57,7 +57,7 @@ async function readFile(file,fetcher=root.fetch){
 }
 function project(model,inspection,setup){
  validateModel(model);if(!setup)throw Error("A valid simulation setup is needed before exporting a project.");
- return {format:"spacecad-project",version:1,model,inspection:inspection||null,setup};
+ return {format:"strata-project",version:1,model,inspection:inspection||null,setup};
 }
 function reportHtml(model,inspection){
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -66,7 +66,7 @@ function reportHtml(model,inspection){
  const rows=qualityFields.filter(([,key])=>Number.isInteger(mesh?.[key])&&mesh[key]>=0).map(([label,key])=>'<tr><th>'+label+'</th><td>'+mesh[key]+'</td></tr>').join("");
  const quality=rows?'<h2>Saved mesh quality</h2><table>'+rows+'</table>':"";
 
- return '<!doctype html><html><meta charset="utf-8"><title>Model report</title><style>body{font:14px system-ui;max-width:1000px;margin:32px auto;padding:0 24px}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #aaa;text-align:left}li{margin:8px 0}</style><h1>'+esc(name)+'</h1><p>'+g.triangles.length.toLocaleString()+' triangles · '+model.components.length+' components · units: meters</p><p>Bounds: '+g.dimensions_mm.map(v=>v.toFixed(3)).join(' × ')+' mm</p><p>Source SHA-256: '+esc(model.source?.sha256||"Not provided")+'</p><table><tr><th>Component</th><th>Triangles</th><th>Material</th><th>Appearance RGB</th></tr>'+model.components.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+c.triangles.length+'</td><td>'+esc(c.material.name||"Unassigned")+'</td><td>'+esc(c.appearance?.color_rgb?.map(v=>Math.round(v*255)).join(", ")||"Unassigned")+'</td></tr>').join("")+'</table>'+quality+'<h2>Import notes</h2><ul>'+(model.import_warnings||inspection?.warnings||["Imported decoded geometry; independent CAD comparison remains pending."]).map(v=>'<li>'+esc(v)+'</li>').join("")+'</ul><p>Display colors do not assign material or optical properties. Saved tessellation is not editable CAD feature geometry.</p></html>';
+ return '<!doctype html><html><meta charset="utf-8"><title>STRATA · Model report</title><style>body{font:14px system-ui;max-width:1000px;margin:32px auto;padding:0 24px}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #aaa;text-align:left}li{margin:8px 0}</style><header><strong>STRATA</strong><p>Spacecraft Thermal, Radiation, &amp; Attitude Testing Architecture</p></header><h1>'+esc(name)+'</h1><p>'+g.triangles.length.toLocaleString()+' triangles · '+model.components.length+' components · units: meters</p><p>Bounds: '+g.dimensions_mm.map(v=>v.toFixed(3)).join(' × ')+' mm</p><p>Source SHA-256: '+esc(model.source?.sha256||"Not provided")+'</p><table><tr><th>Component</th><th>Triangles</th><th>Material</th><th>Appearance RGB</th></tr>'+model.components.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+c.triangles.length+'</td><td>'+esc(c.material.name||"Unassigned")+'</td><td>'+esc(c.appearance?.color_rgb?.map(v=>Math.round(v*255)).join(", ")||"Unassigned")+'</td></tr>').join("")+'</table>'+quality+'<h2>Import notes</h2><ul>'+(model.import_warnings||inspection?.warnings||["Imported decoded geometry; independent CAD comparison remains pending."]).map(v=>'<li>'+esc(v)+'</li>').join("")+'</ul><p>Display colors do not assign material or optical properties. Saved tessellation is not editable CAD feature geometry.</p></html>';
 }
 function download(doc,value,name,type="application/json"){
  const blob=new root.Blob([typeof value==="string"?value:JSON.stringify(value)],{type});

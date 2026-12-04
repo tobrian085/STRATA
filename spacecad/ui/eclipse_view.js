@@ -84,7 +84,7 @@ function createController(doc,host,{seek,onComplete=()=>{}}){
   for(const id of ["eclipse-current","eclipse-beta","eclipse-critical","eclipse-orbit-fraction","eclipse-orbit-dark","eclipse-orbit-light"])set(id,"—");
  }
  get("eclipse-prev").addEventListener("click",()=>{page--;table();});get("eclipse-next").addEventListener("click",()=>{page++;table();});
- get("export-eclipse").addEventListener("click",()=>{if(valid&&result?.applicable)files.download(doc,result,"eclipse-results.json");});
+ get("export-eclipse").addEventListener("click",()=>{if(valid&&result?.applicable)files.download(doc,result,"STRATA-eclipse-results.json");});
  return {update,invalidate,draw,getResult:()=>result};
 }
 const api={createController};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.SpaceEclipseView=api;

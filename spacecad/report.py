@@ -33,7 +33,7 @@ def write_report(model, result, folder):
     payload = json.dumps({"model": model, "result": result}, allow_nan=False).replace("<", "\\u003c")
     page = """<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Space CAD · Exposure report</title>
+<title>STRATA · Exposure report</title>
 <style>
 :root{font:16px system-ui;color:#dfe9f5;background:#101923}body{max-width:1120px;margin:auto;padding:32px}
 header{border-bottom:1px solid #3b5064;padding-bottom:20px}h1{font-size:32px;margin:8px 0}h2{font-size:20px}
@@ -46,7 +46,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:14px;text
 .scroll{overflow:auto}.metric{font-size:36px;color:#66dbc4;margin:12px 0}small{color:#b6c8da}
 @media(max-width:760px){body{padding:16px}.grid{grid-template-columns:1fr}}
 </style>
-<header><div class="eyebrow">DEEP SPACE AND ORBIT ANALYSIS TOOL</div><h1>Surface exposure</h1>
+<header><div class="eyebrow">STRATA</div><p>Spacecraft Thermal, Radiation, &amp; Attitude Testing Architecture</p><h1>Surface exposure</h1>
 <p>First development milestone · static sunlight and material review</p></header>
 <div class="notice"><strong>Analysis scope</strong><ul>WARNINGS</ul></div>
 <div class="grid"><section class="card"><h2>Geometry and illumination</h2>

@@ -1,4 +1,6 @@
-# Project status
+# STRATA — project status
+
+## Project status
 
 Updated: 2026-11-17
 
@@ -280,3 +282,7 @@ Replaced the plane-only approximation with deterministic Cartesian central-gravi
 Executed a fresh official NASA GMAT R2026a reference over all 2026: 5,337 matched eclipse intervals, no extras/misses; maximum entry 0.964874 s, exit 1.048808 s; maximum daily fraction difference 0.000127194. Passed the unchanged original 60-second / no-unmatched / one-percentage-point thresholds. Six additional seven-day cases and 15 annual state diagnostics are retained, with raw reports/scripts/console/provenance/hashes under validation/j2-2026. The earlier failed node-only result remains historical. Qualification is limited to recorded reference conditions; higher harmonics, drag, finite-disc eclipses and thermal hardware validation remain open.
 
 Verified: 115 Python tests, 29 JavaScript suites, actual-browser year scan and state comparison, date-range export, J2 thermal worker and playback, worker fallbacks and 60 rendered temperature-color samples. Original CAD and saved geometry hashes are unchanged. GitHub upload and temporary-runtime cleanup follow these checks.
+
+2026-12-03 · Official STRATA identity
+
+Renamed the product to STRATA — Spacecraft Thermal, Radiation, & Attitude Testing Architecture. Updated the application, report generators, exports, command-line entry point, launchers and current documentation; retained legacy commands, files and browser preferences. The local project folder and planning-PDF filename use STRATA. Original CAD and frozen validation inputs remain unchanged.

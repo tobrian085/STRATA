@@ -1,6 +1,8 @@
-# Deep Space and Orbit Analysis Tool
+# STRATA
 
-An open source tool for testing feasibility of CAD files and Assemblies in deep space, or simply in orbit
+**Spacecraft Thermal, Radiation, & Attitude Testing Architecture**
+
+Space-environment analysis for CAD parts and assemblies.
 
 Space-environment analysis for imported CAD parts and assemblies. CubeSats are one use case; the model may represent a bracket, panel, instrument housing, or another exposed component.
 
@@ -16,8 +18,8 @@ Tested on Rocket (Model 1).SLDPRT: 748 triangles, 368 welded vertices, one close
 
 Native assembly import now reads Piston.SLDASM: four placed components, 16,496 triangles, 200 face tables and 43 verified blocks. Saved appearances are blue Clamp, red Piston Head, yellow Piston Pin and green Piston Rod. The pin can be occluded by the head in the assembled view. Component transforms are applied in meters; normals are smoothed within components only. CAD colors are display properties and do not assign thermal or optical coefficients.
 
-    python -m spacecad workspace "CAD Files FOR DEVELOPMENT ONLY/Piston.SLDASM" --output work/piston-app
-    python -m spacecad import-cad "CAD Files FOR DEVELOPMENT ONLY/Piston.SLDASM" --output work/piston-import
+    python -m strata workspace "CAD Files FOR DEVELOPMENT ONLY/Piston.SLDASM" --output work/piston-app
+    python -m strata import-cad "CAD Files FOR DEVELOPMENT ONLY/Piston.SLDASM" --output work/piston-import
 
 Import limits: exact B-rep surfaces and editable features are not reconstructed. Assembly support covers the observed complete, visible flat-assembly cache profile and a single saved display state. Nested, flexible, virtual, hidden, suppressed, stale, simplified or assembly-feature profiles are rejected. Solid component overrides and a conservative validated single-body appearance profile are supported; unresolved color mapping stays gray with a warning. Textures and general face/body appearance mapping remain pending. No historical external reference paths are opened. Independent dimensional/material comparison in SolidWorks remains pending.
 
@@ -27,7 +29,7 @@ The application includes circular two-body time propagation and approximate date
 
 Requires Python 3.11 or newer. The Python standard library and vendored reader are sufficient; no pip installation is needed.
 
-    python -m spacecad demo --output work/demo
+    python -m strata demo --output work/demo
 
 Open work/demo/report.html. The synthetic example is a 1 m² plate with an opaque 0.25 m² blocker in front of it. Its illustrative surface properties are explicitly labeled; they are not material recommendations.
 
@@ -35,7 +37,7 @@ Open work/demo/report.html. The synthetic example is a 1 m² plate with an opaqu
 
 From Codex on this machine you can also use:
 
-    .\Start-Demo.ps1
+    .\Start-STRATA-Demo.ps1
 
 That launcher locates Python, including the bundled Codex runtime, and opens the report. Windows script policy may prevent PowerShell launchers from running; use the Python commands through Codex in that case. This project does not change system execution policy.
 
@@ -43,11 +45,11 @@ That launcher locates Python, including the bundled Codex runtime, and opens the
 
 Create the application workspace from a supported native part:
 
-    python -m spacecad workspace "CAD Files FOR DEVELOPMENT ONLY/Rocket (Model 1).SLDPRT" --output work/application
+    python -m strata workspace "CAD Files FOR DEVELOPMENT ONLY/Rocket (Model 1).SLDPRT" --output work/application
 
-Open work/application/Start-Workspace.cmd to start the local application and open it in your browser. Keep its console window open while working. Alternatively, run:
+Open work/application/Start-STRATA.cmd to start the local application and open it in your browser. Keep its console window open while working. Alternatively, run:
 
-    python -m spacecad serve --workspace work/application --port 8773 --open-browser
+    python -m strata serve --workspace work/application --port 8773 --open-browser
 
 The service listens only on this computer and uses the existing native reader; SolidWorks and an internet connection are not required. Opening index.html directly still supports the embedded model and JSON exchange, but importing native CAD requires the local service. Decoded geometry is embedded beside the orbit preview with independent rotate, pan, zoom, edges and reset controls. File → Current model report opens details for the active model.
 
@@ -67,7 +69,7 @@ Every workspace includes time playback, File / Edit / View menus and date-based/
 
 Create the application in a new output folder:
 
-    python -m spacecad workspace "CAD Files FOR DEVELOPMENT ONLY/Rocket (Model 1).SLDPRT" --output work/playback
+    python -m strata workspace "CAD Files FOR DEVELOPMENT ONLY/Rocket (Model 1).SLDPRT" --output work/playback
 
 Open work/playback/index.html locally. Play/pause, reset, replay, the timeline and exact elapsed-seconds entry control motion. Speed ranges from 0.1 to 10,000 times real time; run length is limited to 366 days and valid calendar years 1..9999. Use one orbit chooses the reference period. Runs stop at the endpoint. The starting-position slider changes the epoch state; the timeline inspects the evolving state without changing that starting angle.
 
@@ -139,7 +141,7 @@ For analysis, body axes remain parallel to J2000 inertial axes. Preview camera m
 
 Saved scene settings can drive the Python mesh exposure engine, which does perform sampled mesh self-shadowing:
 
-    python -m spacecad analyze work/application/geometry/model.json --scene work/application/example-scene.json --samples 4 --output work/scene-exposure
+    python -m strata analyze work/application/geometry/model.json --scene work/application/example-scene.json --samples 4 --output work/scene-exposure
 
 The scene option supplies the Sun direction and irradiance instead of the standalone --sun and --irradiance inputs. Body material/coating mapping and optical coefficients still need review before absorbed-power interpretation.
 
@@ -165,13 +167,13 @@ Solar references: [NASA irradiance](https://earth.gsfc.nasa.gov/climate/projects
 
 The user keeps test parts in the CAD Files FOR DEVELOPMENT ONLY folder. Check it for new and previous test files.
 
-    python -m spacecad import-sldprt "CAD Files FOR DEVELOPMENT ONLY/Rocket (Model 1).SLDPRT" --output work/rocket-native
+    python -m strata import-sldprt "CAD Files FOR DEVELOPMENT ONLY/Rocket (Model 1).SLDPRT" --output work/rocket-native
 
 Open work/rocket-native/report.html. The folder also contains model.json, import.json, and the extracted preview.png when available. The importer refuses to overwrite existing import outputs; choose a new folder for another run.
 
 The native import command reviews geometry and metadata only. To run a single-direction sunlight calculation separately:
 
-    python -m spacecad analyze work/rocket-native/model.json --sun 0 0 1 --samples 4 --output work/rocket-exposure
+    python -m strata analyze work/rocket-native/model.json --sun 0 0 1 --samples 4 --output work/rocket-exposure
 
 The analyze command also accepts a supported SLDPRT directly. Ray casting is currently brute force, so it can be slow for real CAD meshes. Imported surfaces have no assumed absorptance or emissivity; absorbed power remains unavailable until reviewed values and their sources are assigned.
 
@@ -188,7 +190,7 @@ SolidWorks is not installed on the development computer. The original PowerShell
 4. Review the JSON. Every component has a material name, database reference, triangle geometry in meters, and a separate surface record. Supply solar absorptance and a source only if known; unknown values stay null.
 5. Run a single-direction exposure calculation:
 
-       python -m spacecad analyze work/my-part.json --sun 0 0 1 --samples 8 --output work/my-part
+       python -m strata analyze work/my-part.json --sun 0 0 1 --samples 8 --output work/my-part
 
 The Sun vector points **from the part toward the Sun** in model coordinates. Output includes a JSON result and an HTML report. The exporter does not change or save the CAD document. It refuses assemblies and surface bodies for now rather than producing an incomplete model. Treat native export as experimental until geometry and material assignments have been checked on your model.
 
@@ -335,3 +337,9 @@ A fresh official NASA GMAT R2026a run of the 2026 reference year passes the inhe
 This comparison uses GMAT degree 2/order 0 JGM2, a spherical Earth and a controlled point Sun. It is not arbitrary-mission, finite-disc eclipse or hardware/thermal qualification. Constants, remaining Earth-orientation approximations and the unchanged inherited thresholds are recorded in spacecad/validation/j2-2026/protocol.json. The raw script, console output, 5,337-event report, sampled states, hashes, all daily comparisons and a human report are retained there. The historical failed plane-only J2 comparison remains unchanged in the earlier validation files. Data → Validation opens the current report.
 
 Reproduce with `node tools/validate_j2_gmat.cjs`; generated comparisons go to work, never into frozen inputs. Regression includes 1,000 Python/browser Cartesian states, force checks against an independently differentiated potential, year-long step halving, deterministic seeking/dense velocity, the original two-body gate and the fresh full-year GMAT gate. Temporary GMAT binaries/downloads are excluded from Git and removed after verification.
+
+## Product identity and compatibility
+
+STRATA stands for **Spacecraft Thermal, Radiation, & Attitude Testing Architecture**. The local project folder is `Documents/Codex/STRATA`. Start the retained app with `Start-STRATA.cmd`, or use `python -m strata` for command-line tasks. [Production pipeline](<STRATA Production Pipeline.pdf>) retains the original planning document unchanged.
+
+New project exports use `.strata.json` and the `strata-project` identifier. Existing `spacecad-project` files, simulation setups, the `python -m spacecad` command, old launcher names, and saved window/theme preferences remain supported. The internal `spacecad` module and existing scientific report identifiers are retained for compatibility; the official product name is STRATA.

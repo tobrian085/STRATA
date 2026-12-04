@@ -187,7 +187,7 @@ function createController(doc,host,{getContext,onComputed,onImport,onTogglePlayb
  });
  get('thermal-run').addEventListener('click',run);get('thermal-cancel').addEventListener('click',()=>invalidate('Thermal calculation cancelled.','cancelled'));get('thermal-play-orbit').addEventListener('click',()=>onTogglePlayback?.());
  get('thermal-reset').addEventListener('click',()=>loadSetup(null));
- get('thermal-export').addEventListener('click',()=>{if(result)root.SpaceFiles.download(doc,result,'thermal-screening-results.json');});
+ get('thermal-export').addEventListener('click',()=>{if(result)root.SpaceFiles.download(doc,result,'STRATA-thermal-results.json');});
  function draw(){viewer?.draw();}
  selectPage('material');syncLibrary();return {setModel,getSetup,loadSetup,setImportState,setPlaybackState,run,checkContext,updateLive,invalidate,draw,selectPage,getResult:()=>result};
 }

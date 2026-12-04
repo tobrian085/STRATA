@@ -171,7 +171,7 @@ async function run(){
  assert.equal(get('geometry-view').style.opacity,undefined,'Simulation errors must not dim the inspection preview');
  // Full project export/import preserves geometry, appearance and saved simulation time.
  get('export-project').fire('click');const project=JSON.parse(await savedBlob.text());
- assert.equal(project.format,'spacecad-project');assert.deepEqual(project.model,testModel);
+ assert.equal(project.format,'strata-project');assert.deepEqual(project.model,testModel);
  const replacement=JSON.parse(JSON.stringify(testModel));replacement.source.name='replacement.SLDASM';replacement.source.sha256='new';replacement.components[0].appearance={color_rgb:[0,1,0],source:'test'};
  const imported={...project,model:replacement};
  get('import-file').files=[{name:'test.spacecad.json',size:1000,text:async()=>JSON.stringify(imported)}];await get('import-file').fire('change');

@@ -66,11 +66,12 @@ def _write_ui(model, inspection, folder):
         import shutil
         shutil.copytree(validation, folder / "validation", dirs_exist_ok=True)
     project_root = Path(__file__).resolve().parent.parent
-    launcher = (f'@echo off\ncd /d "{project_root}"\n'
+    launcher = (f'@echo off\ntitle STRATA\ncd /d "{project_root}"\n'
                 'echo Keep this window open while using the workspace.\n'
-                f'"{sys.executable}" -m spacecad serve --workspace "%~dp0." --port 0 --open-browser\n'
+                f'"{sys.executable}" -m strata serve --workspace "%~dp0." --port 0 --open-browser\n'
                 'if errorlevel 1 pause\n')
-    (folder/"Start-Workspace.cmd").write_text(launcher, encoding="utf-8")
+    for name in ("Start-STRATA.cmd", "Start-Workspace.cmd"):
+        (folder/name).write_text(launcher, encoding="utf-8")
     (folder/"workspace.json").write_text(json.dumps({"format_version": 1, "variant": "orbit-playback"}), encoding="utf-8")
     example = folder / "example-scene.json"
     if not example.exists():

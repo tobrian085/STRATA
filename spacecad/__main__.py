@@ -6,10 +6,11 @@ from pathlib import Path
 from .core import analyze
 from .demo import make_demo
 from .report import write_report
+from .branding import NAME, FULL_NAME
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Space CAD: single-direction solar exposure")
+    parser = argparse.ArgumentParser(prog="strata", description=f"{NAME} — {FULL_NAME}")
     commands = parser.add_subparsers(dest="command", required=True)
     importer = commands.add_parser("import-sldprt", help="Read saved SolidWorks geometry and metadata locally")
     importer.add_argument("model", type=Path)

@@ -15,7 +15,7 @@ controller.update(c,scene,period,0,light);const first=controller.getResult();ass
 get('eclipse-events').children[0].children[3].children[0].click();assert.equal(seeks[0],first.intervals[0].start_s);
 controller.update(c,scene,period,period/2,light);assert.equal(controller.getResult(),first,'Playback reuses intervals');assert.equal(get('eclipse-next-entry').textContent,'Already in eclipse');
 controller.draw();assert.equal(controller.getResult(),first,'Camera/window/theme redraw never recalculates results');
-get('export-eclipse').click();assert.equal(downloads[0].value,first);assert.equal(downloads[0].name,'eclipse-results.json');
+get('export-eclipse').click();assert.equal(downloads[0].value,first);assert.equal(downloads[0].name,'STRATA-eclipse-results.json');
 controller.update(c,scene,period,period,light);assert.equal(get('eclipse-next-entry').textContent,'None in remaining run');
 controller.update({...c,argument_of_latitude_deg:180},scene,10,10,light);assert.equal(get('eclipse-next-exit').textContent,'Beyond selected run','A clipped endpoint is not an eclipse exit');
 controller.update(c,scene,366*86400,0,light);assert.equal(get('eclipse-events').children.length,50);const firstEntry=get('eclipse-events').children[0].children[0].textContent;get('eclipse-next').click();assert.notEqual(get('eclipse-events').children[0].children[0].textContent,firstEntry);get('eclipse-prev').click();assert.equal(get('eclipse-events').children[0].children[0].textContent,firstEntry);

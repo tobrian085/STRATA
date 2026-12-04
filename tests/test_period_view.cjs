@@ -11,7 +11,7 @@ function drain(){while(timers.size){const [id,fn]=timers.entries().next().value;
 api.update(c,sc,null,{name:'A'});assert.equal(api.getResult(),null);assert.equal(get('range-export-json').disabled,true);
 api.update(c,sc,'2026-01-03T00:00:00Z',{name:'A'});assert.ok(timers.size);const stale=timers.values().next().value;
 api.update(c,sc,'2026-01-01T00:00:01Z',{name:'B'});drain();const current=api.getResult();assert.equal(current.duration_s,1);assert.equal(current.model_reference.name,'B');stale();assert.equal(api.getResult(),current);
-get('range-export-json').click();get('range-export-csv').click();assert.equal(downloads[0].name,'date-range-report.json');assert.equal(downloads[1].name,'date-range-samples.csv');assert.ok(downloads[1].value.startsWith('time_utc,'));
+get('range-export-json').click();get('range-export-csv').click();assert.equal(downloads[0].name,'STRATA-date-range-report.json');assert.equal(downloads[1].name,'STRATA-date-range-samples.csv');assert.ok(downloads[1].value.startsWith('time_utc,'));
 api.update(c,sc,'2026-01-01T00:00:01Z',{name:'B'});assert.equal(api.getResult(),current,'Same physical range reuses data');api.draw();assert.equal(api.getResult(),current);
 api.update(c,sc,'2026-01-03T00:00:00Z',{name:'A'});assert.equal(get('range-export-json').disabled,true);assert.equal(get('range-summary').children.length,0);api.invalidate();assert.equal(timers.size,0);assert.equal(api.getResult(),null);
 api.update(c,sc,'2025-01-01T00:00:00Z',{name:'A'});assert.ok(get('range-report-status').textContent.includes('Could not calculate'));assert.equal(get('range-export-csv').disabled,true);

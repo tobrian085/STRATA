@@ -12,7 +12,7 @@ for(const change of [m=>m.units='mm',m=>m.components.push(copy(m.components[0]))
  const invalid=copy(model);change(invalid);assert.throws(()=>files.validateModel(invalid));
 }
 const setup={kind:'circular-earth-orbit',schema_version:1},project=files.project(model,null,setup);
-assert.equal(files.decodeJson(copy(project)).kind,'project');assert.deepEqual(files.decodeJson(copy(project)).model,model);
+assert.equal(project.format,'strata-project');assert.equal(files.decodeJson({...copy(project),format:'spacecad-project'}).kind,'project');assert.equal(files.decodeJson(copy(project)).kind,'project');assert.deepEqual(files.decodeJson(copy(project)).model,model);
 assert.equal(files.decodeJson(model).kind,'model');assert.equal(files.decodeJson(setup).kind,'setup');
 assert.throws(()=>files.decodeJson({...project,version:2}));
 const html=files.reportHtml(model,null);assert.ok(html.includes('&lt;script&gt;'));assert.ok(html.includes('&lt;img'));assert.ok(!html.includes('<script>'));

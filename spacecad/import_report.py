@@ -35,7 +35,7 @@ def write_import_report(model, inspection, preview, folder, simulation_href=None
     payload = json.dumps(model, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
     page = """<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Native CAD import · Space CAD</title><style>
+<title>Native CAD import · STRATA</title><style>
 :root{font:16px system-ui;color:#e5edf6;background:#0e1721}*{box-sizing:border-box}
 body{max-width:1220px;padding:32px;margin:auto}header{padding-bottom:20px;border-bottom:1px solid #304457}
 .eyebrow{font-size:12px;letter-spacing:.15em;color:#76d5ca}h1{font-size:32px;margin:12px 0}
@@ -53,7 +53,7 @@ td:last-child{text-align:right}.notice{margin:24px 0;padding:18px 22px;border-le
 .material p,li{overflow-wrap:anywhere}.foot{font-size:13px}a{color:#76d5ca}
 @media(max-width:820px){body{padding:16px}.grid,.metrics{grid-template-columns:1fr}h1{font-size:26px}}
 </style>
-<header><div class="eyebrow">DEEP SPACE AND ORBIT ANALYSIS TOOL</div><h1>NATIVE_FILE</h1>
+<header><div class="eyebrow">STRATA</div><p>Spacecraft Thermal, Radiation, &amp; Attitude Testing Architecture</p><h1>NATIVE_FILE</h1>
 <p class="status">Native CAD read locally · SolidWorks not required</p>
 <p>Saved display geometry and embedded metadata. Independent CAD comparison is pending.</p>SIMULATION_LINK</header>
 <div class="metrics"><div class="card"><small>Decoded mesh</small><div class="metric">TRIANGLES triangles</div><small>VERTICES welded vertices</small></div>

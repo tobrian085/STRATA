@@ -300,7 +300,7 @@ function savedSetup(){
   model_reference:{name:modelName,sha256:modelHash},thermal_setup:thermal.getSetup()};
 }
 byId("save").addEventListener("click",()=>{
- try{SpaceFiles.download(document,savedSetup(),"playback-setup.json");message("Simulation setup exported. It reopens paused at the saved time.");}
+ try{SpaceFiles.download(document,savedSetup(),"STRATA-simulation-setup.json");message("Simulation setup exported. It reopens paused at the saved time.");}
  catch(error){message(error.message,true);}
 });
 byId("load").addEventListener("click",()=>{if(sceneValid)render(stop());byId("file").click();});
@@ -396,13 +396,13 @@ function recoverPickerSelection(){if(pickerRequested)setTimeout(()=>{const input
 window.addEventListener('focus',recoverPickerSelection);
 byId("export-project").addEventListener("click",()=>{
  try{if(!activeModel)throw Error("No decoded model is available for export.");
-  SpaceFiles.download(document,SpaceFiles.project(activeModel,activeInspection,savedSetup()),"spacecad-project.spacecad.json");
+  SpaceFiles.download(document,SpaceFiles.project(activeModel,activeInspection,savedSetup()),"STRATA-project.strata.json");
   byId("file-status").textContent="Project exported";message("Project exported with decoded geometry, component colors and simulation settings.");
  }catch(error){message(error.message,true);}
 });
 byId("export-model").addEventListener("click",()=>{
  try{if(!activeModel)throw Error("No decoded model is available for export.");
-  SpaceFiles.download(document,activeModel,"decoded-model.json");byId("file-status").textContent="Model exported";
+  SpaceFiles.download(document,activeModel,"STRATA-decoded-model.json");byId("file-status").textContent="Model exported";
  }catch(error){message(error.message,true);}
 });
 window.addEventListener("resize",draw);

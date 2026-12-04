@@ -51,8 +51,8 @@ function createController(doc,host){
   }catch(error){clear("Could not calculate the range: "+error.message);}
  }
  function invalidate(text="Check the simulation dates and inputs to calculate range data."){if(key===null&&result===null&&pending===null&&get("range-report-status").textContent===text)return;stop();key=null;clear(text);}
- get("range-export-json").addEventListener("click",()=>{if(result)root.SpaceFiles.download(doc,result,"date-range-report.json");});
- get("range-export-csv").addEventListener("click",()=>{if(result)root.SpaceFiles.download(doc,root.SpacePeriod.csv(result),"date-range-samples.csv","text/csv;charset=utf-8");});
+ get("range-export-json").addEventListener("click",()=>{if(result)root.SpaceFiles.download(doc,result,"STRATA-date-range-report.json");});
+ get("range-export-csv").addEventListener("click",()=>{if(result)root.SpaceFiles.download(doc,root.SpacePeriod.csv(result),"STRATA-date-range-samples.csv","text/csv;charset=utf-8");});
  return {update,invalidate,draw,getResult:()=>result};
 }
 const api={createController};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.SpacePeriodView=api;
