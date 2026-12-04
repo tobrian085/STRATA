@@ -286,3 +286,5 @@ Verified: 115 Python tests, 29 JavaScript suites, actual-browser year scan and s
 2026-12-03 · Official STRATA identity
 
 Renamed the product to STRATA — Spacecraft Thermal, Radiation, & Attitude Testing Architecture. Updated the application, report generators, exports, command-line entry point, launchers and current documentation; retained legacy commands, files and browser preferences. The local project folder and planning-PDF filename use STRATA. Original CAD and frozen validation inputs remain unchanged.
+
+Renamed the existing private GitHub repository to tobrian085/STRATA, updated its description and the local origin, and refreshed current repository links. Repository history and access remain intact. Branding verification passed all 115 Python tests and 29 JavaScript suites, actual project export and legacy-project compatibility checks. Temporary verification builds were removed.

@@ -2,8 +2,6 @@
 
 **Spacecraft Thermal, Radiation, & Attitude Testing Architecture**
 
-Space-environment analysis for CAD parts and assemblies.
-
 Space-environment analysis for imported CAD parts and assemblies. CubeSats are one use case; the model may represent a bracket, panel, instrument housing, or another exposed component.
 
 ## Current milestone
@@ -326,7 +324,7 @@ After a successful thermal run, changing the physical orbit, custom position, Su
 
 ## Repository and local files
 
-The source repository is https://github.com/tobrian085/Deep-Space-CAD. Source, tests, the production pipeline and frozen independent validation evidence are versioned. Original CAD models remain local in CAD Files FOR DEVELOPMENT ONLY and are not distributed. Generated workspaces, temporary project copies, caches and portable third-party installations are not source files. Private-CAD tests skip when their fixtures are absent.
+The source repository is https://github.com/tobrian085/STRATA. Source, tests, the production pipeline and frozen independent validation evidence are versioned. Original CAD models remain local in CAD Files FOR DEVELOPMENT ONLY and are not distributed. Generated workspaces, temporary project copies, caches and portable third-party installations are not source files. Private-CAD tests skip when their fixtures are absent.
 
 The saved GMAT evidence and reproduction instructions remain in spacecad/validation. tools/compare_gmat_year.cjs recomputes a comparison into work/gmat-comparison.json without changing frozen evidence; tools/fetch_horizons_sun.py can explicitly refresh the independent Sun fixtures. No project license has been selected.
 
