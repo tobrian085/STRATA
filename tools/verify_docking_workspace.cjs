@@ -78,10 +78,36 @@ let chromium;try{({chromium}=require('playwright'));}catch{({chromium}=require(p
   assert.deepEqual(Object.entries(await state()).filter(([,pane])=>pane.state==='open').map(([id])=>id),['thermal']);
   assert.ok(await page.locator('#thermal-window').isVisible());
   assert.ok(await importCad.isHidden());
+  // Close the active file with multiple panes open, minimized and maximized.
+  const openedAt=await page.evaluate(()=>performance.timeOrigin);
+  await api('show','geometry');
+  await api('show','playback');
+  await page.locator('#time-play').click();
+  await api('minimize','annual');
+  await api('maximize','thermal');
+  await page.locator('#file-menu summary').click();
+  await page.getByRole('button',{name:'Close Model',exact:true}).click();
+  assert.ok(Object.values(await state()).every(pane=>pane.state==='closed'&&!pane.maximized));
+  assert.ok(await page.locator('#window-tray').isHidden());
+  assert.ok(await page.locator('#model-strip').isHidden());
+  assert.equal(await page.locator('#model-name').textContent(),'');
+  assert.equal(await page.locator('#thermal-target-name').textContent(),'');
+  assert.ok(await page.locator('#thermal-run').isDisabled());
+  assert.ok(await page.locator('#export-project').isDisabled());
+  assert.equal(await page.locator('#geometry-link').getAttribute('href'),null);
+  assert.equal(await page.locator('#time-play').textContent(),'Play');
+  assert.ok(await importCad.isVisible());
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'workspace-import');
+  assert.deepEqual(await physical(),before);
+  await chooseCAD(path.resolve(__dirname,'../CAD Files FOR DEVELOPMENT ONLY/Piston.SLDASM'));
+  await page.waitForFunction(()=>document.getElementById('model-name').textContent==='Piston.SLDASM');
+  assert.ok(await page.locator('#model-strip').isVisible());
+  assert.ok(await page.locator('#thermal-window').isVisible());
+  assert.equal(await page.evaluate(()=>performance.timeOrigin),openedAt,'Closing and reopening must not reload');
   // Version-1 visibility migration switches only the previous default inspector.
   await page.evaluate(()=>{localStorage.removeItem('spacecad-workspace-layout-v2');localStorage.setItem('spacecad-workspace-windows-v1',JSON.stringify({geometry:'open',thermal:'closed',annual:'minimized'}));});await page.reload();await page.waitForFunction(()=>typeof SpaceWindows!=='undefined');assert.equal((await state()).geometry.state,'closed');assert.equal((await state()).thermal.state,'open');assert.equal((await state()).annual.state,'minimized');
   // Compact viewport remains usable and every placement is available without dragging.
   await page.setViewportSize({width:650,height:800});await api('show','geometry');await page.locator('#geometry-window .pane-placement').selectOption('right');const small=await page.locator('#geometry-view').boundingBox();assert.ok(small.width>0&&small.height>0);await api('resetLayout');
-  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'docking-e2e-results.json'),JSON.stringify({passed:true,pageErrors:errors,checks:['empty first launch, View menu, reload and restore preset','mouse and keyboard grouped tabs','actual drag to float and all four edge snaps','Escape restores docking','placement selector','reload persistence and active tabs','drag during playback preserves physical inputs and clock','repeated GL moves and maximize lifecycle','all-closed grid accepts docking','empty-workspace CAD picker, failure recovery and simulated pane','legacy layout migration','compact screen layout']},null,2));console.log('PASS: Empty first launch, View menu, restore preset, real dock/float gestures, grouped tabs, keyboard/cancel, persistence, playback independence, native import and compact layout.');
+  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'docking-e2e-results.json'),JSON.stringify({passed:true,pageErrors:errors,checks:['empty first launch, View menu, reload and restore preset','mouse and keyboard grouped tabs','actual drag to float and all four edge snaps','Escape restores docking','placement selector','reload persistence and active tabs','drag during playback preserves physical inputs and clock','repeated GL moves and maximize lifecycle','all-closed grid accepts docking','empty-workspace CAD picker, failure recovery and simulated pane','close model clears panes and metadata, pauses playback and reopens CAD without reload','legacy layout migration','compact screen layout']},null,2));console.log('PASS: Empty first launch, View menu, restore preset, real dock/float gestures, grouped tabs, keyboard/cancel, persistence, playback independence, model close/reopen, native import and compact layout.');
  }catch(error){console.error('PAGE ERRORS',errors);await page.screenshot({path:path.join(out,'docking-test-failure.png'),fullPage:true});console.error('STATE',await state().catch(()=>null));throw error;}finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -5,6 +5,7 @@
 <nav class="application-menus" aria-label="Application menus">
 <details class="application-menu" id="file-menu"><summary>File</summary><div class="menu-popup">
 <button type="button" id="import-open">Import file… <span>CAD / project / JSON</span></button>
+<button type="button" id="close-model" disabled>Close Model</button>
 <button type="button" id="export-project" disabled>Export project… <span>Model + simulation</span></button>
 <button type="button" id="export-model" disabled>Export decoded model… <span>JSON</span></button>
 <hr><button type="button" id="save">Save simulation setup…</button><button type="button" id="load">Load simulation setup…</button><a href="geometry/report.html" target="_blank" rel="noopener" id="geometry-link" hidden>Model report ↗</a></div></details>
@@ -74,12 +75,12 @@
   <div class="thermal-setup-header">
    <div class="thermal-component-row"><div><span class="thermal-article-label">Test article</span><strong id="thermal-target-name"></strong></div><button type="button" id="thermal-import-model" class="secondary" title="Load a SolidWorks part, assembly or saved project">Load CAD…</button></div><p id="thermal-import-status" class="thermal-caption" role="status" aria-live="polite"></p><div id="thermal-component-picker" hidden><label for="thermal-component">Part · advanced treatment</label><select id="thermal-component"></select></div>
    <p id="thermal-component-info" class="thermal-caption"></p><p id="thermal-treatment-note" class="thermal-caption"></p>
-   <div id="thermal-run-notice" class="thermal-run-notice" data-state="idle" role="status" aria-live="polite"><strong id="thermal-run-heading">Thermal results follow the timeline</strong><p id="thermal-run-message">Enter reviewed properties and run the analysis.</p></div><div class="thermal-setup-tabs" role="tablist" aria-label="Thermal setup sections">
+   <div id="thermal-run-notice" class="thermal-run-notice" data-state="idle" role="status" aria-live="polite"><strong id="thermal-run-heading">Thermal results follow the timeline</strong><p id="thermal-run-message">Enter reviewed properties and run the analysis.</p></div><div class="thermal-setup-tabs" id="thermal-profile-tabs" role="tablist" aria-label="Thermal setup sections">
     <button type="button" id="thermal-tab-material" role="tab" data-thermal-page="material" aria-controls="thermal-page-material" aria-selected="true">Material &amp; surface</button>
     <button type="button" id="thermal-tab-conditions" role="tab" data-thermal-page="conditions" aria-controls="thermal-page-conditions" aria-selected="false" tabindex="-1">Conditions</button>
    </div>
   </div>
-  <div class="thermal-page-scroll">
+  <div class="thermal-page-scroll" id="thermal-profile-pages">
    <section id="thermal-page-material" data-thermal-panel="material" role="tabpanel" aria-labelledby="thermal-tab-material">
     <fieldset class="thermal-form-group" id="thermal-cad-material-section"><legend>Material</legend>
      <label for="thermal-material-search">Material</label><div id="thermal-material-library" class="thermal-picker"><div class="thermal-picker-entry"><input id="thermal-material-search" type="text" role="combobox" aria-label="Search material library" aria-autocomplete="list" aria-expanded="false" aria-controls="thermal-material-options" autocomplete="off" spellcheck="false" placeholder="Search or choose a material…"><button id="thermal-material-open" type="button" class="secondary" aria-label="Show material choices" tabindex="-1">▾</button></div><div id="thermal-material-options" class="thermal-picker-options" role="listbox" aria-label="Material choices" hidden></div></div><label class="checkbox-line thermal-manual-toggle"><input id="thermal-material-manual" type="checkbox" aria-controls="thermal-manual-material-fields"> Enter manually</label><p id="thermal-material-library-info" class="thermal-caption" role="status"></p><a id="thermal-material-library-source" class="thermal-library-source" target="_blank" rel="noopener noreferrer" hidden>Material data source ↗</a>

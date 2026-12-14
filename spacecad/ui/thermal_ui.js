@@ -28,7 +28,7 @@ function createController(doc,host,{getContext,onComputed,onImport,onTogglePlayb
  function status(text){get('thermal-status').textContent=text;get('thermal-live-status').textContent=text;}
  function notice(state,text){
   get('thermal-run-notice').dataset.state=state;get('thermal-run-heading').textContent=({idle:'Thermal results follow the timeline',running:'Calculating thermal history…',ready:'Thermal analysis ready',blocked:'Thermal analysis did not start',error:'Thermal calculation failed',cancelled:'Thermal calculation cancelled'})[state];get('thermal-run-message').textContent=text;
-  get('thermal-run').disabled=state==='running';get('thermal-run').textContent=state==='running'?'Calculating…':state==='ready'?'Update thermal analysis':'Run thermal analysis';get('thermal-cancel').disabled=state!=='running';get('thermal-progress').hidden=!['running','ready'].includes(state);get('thermal-progress').value=state==='ready'?1:0;get('thermal-settings').setAttribute('aria-busy',String(state==='running'));
+  get('thermal-run').disabled=!model||state==='running';get('thermal-run').textContent=state==='running'?'Calculating…':state==='ready'?'Update thermal analysis':'Run thermal analysis';get('thermal-cancel').disabled=state!=='running';get('thermal-progress').hidden=!['running','ready'].includes(state);get('thermal-progress').value=state==='ready'?1:0;get('thermal-settings').setAttribute('aria-busy',String(state==='running'));
  }
  function clearInputErrors(){for(const input of Object.values(fields).map(get).concat(get('thermal-background'),get('thermal-samples'))){input.removeAttribute('aria-invalid');}for(const node of doc.querySelectorAll('.thermal-field-error'))node.remove();}
  function inputFailure(error){
@@ -73,10 +73,23 @@ function createController(doc,host,{getContext,onComputed,onImport,onTogglePlayb
   syncLibrary();
  }
  function setModel(next){
-  invalidate();viewer?.dispose();viewer=null;model=next;selected=0;scopeDrafts={};
+  model=next;
+  invalidate(model?undefined:'Import a CAD model to configure thermal properties.');
+  viewer?.dispose();viewer=null;selected=0;scopeDrafts={};
   pickers.material.close();pickers.surface.close();
   get('thermal-material-search').value='';get('thermal-surface-search').value='';
-  if(!model){draft=null;status('Import a decoded model to configure thermal properties.');return;}
+  for(const id of ['thermal-view','thermal-profile-tabs','thermal-profile-pages'])get(id).hidden=!model;
+  get('thermal-view-reset').disabled=!model;
+  if(!model){
+   draft=null;targetModel=null;massRecords=[];materialSelections=[];manualModes={material:[],surface:[]};
+   for(const id of Object.values(fields))get(id).value='';
+   for(const id of ['thermal-target-name','thermal-component-info','thermal-treatment-note','thermal-cad-import-status','thermal-cad-mass-info'])get(id).textContent='';
+   for(const id of ['thermal-component','thermal-cad-mass-record'])get(id).replaceChildren();
+   get('thermal-component-picker').hidden=true;
+   get('thermal-view').removeAttribute('data-renderer');
+   syncLibrary();
+   return;
+  }
   get('thermal-target-name').textContent=model.source?.name||'Imported test article';
   configureTarget(math.defaults(model));
   try{viewer=root.SpaceThermalMesh.createViewer(get('thermal-view'),get('thermal-view-reset'),model);}catch(error){status('Simulated geometry preview unavailable: '+error.message);}

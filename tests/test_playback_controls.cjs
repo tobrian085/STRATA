@@ -8,7 +8,7 @@ class Element{
  set disabled(v){this._disabled=v;this.disabledWrites=(this.disabledWrites||0)+1;}get disabled(){return this._disabled||false;}
  addEventListener(t,cb){this.events[t]=cb;}fire(t){return this.events[t]({target:this,preventDefault(){}});}
  setAttribute(n,v){this[n]=v;}removeAttribute(n){delete this[n];}
- replaceChildren(...v){this.children=v;}append(...v){this.children.push(...v);}click(){}remove(){}
+ focus(){document.activeElement=this;}replaceChildren(...v){this.children=v;}append(...v){this.children.push(...v);}click(){}remove(){}
 }
 const orbit={altitude_km:500,inclination_deg:51.6,raan_deg:0,argument_of_latitude_deg:0,epoch_utc:'2026-11-16T00:00:00Z'};
 const testModel={schema_version:1,units:'m',source:{name:'part.sldprt',sha256:'abc'},components:[{id:'a',name:'test part',material:{name:null},surface:{solar_absorptance:null,infrared_emittance:null},triangles:[[[0,0,0],[1,0,0],[0,1,0]]]}]};
@@ -16,12 +16,12 @@ const elements={},get=id=>elements[id]||(elements[id]=new Element());
 get('bootstrap').textContent=JSON.stringify({model:testModel,model_name:'part.sldprt',model_sha256:'abc',triangles:1,
  geometry:{dimensions_mm:[1,2,3],triangles:[[[0,0,0],[1,0,0],[0,1,0]]]},
  initial_setup:SpaceOrbit.circularOrbit(orbit),initial_scene:SpaceScene.DEFAULT_SCENE});
-let ms=0,sequence=0,lastScene,lastDraw,savedBlob,geometryCreations=0,geometryDisposals=0;const shownPanes=[];const frames=new Map(),documentEvents={},windowEvents={};
+let ms=0,sequence=0,lastScene,lastDraw,savedBlob,geometryCreations=0,geometryDisposals=0,closedWorkspaces=0;const shownPanes=[];const frames=new Map(),documentEvents={},windowEvents={};
 for(const [name,value] of Object.entries({yaw:71,pitch:32,zoom:140}))get('geometry-'+name).value=value;
 const geometryCamera=['yaw','pitch','zoom'].map(name=>get('geometry-'+name).value);
 const document={getElementById:get,createElement:()=>new Element(),body:new Element(),hidden:false,
  addEventListener:(t,cb)=>documentEvents[t]=cb};
-const window={SpaceWindows:{show:id=>shownPanes.push(id)},addEventListener:(t,cb)=>windowEvents[t]=cb,
+const window={SpaceWindows:{show:id=>shownPanes.push(id),closeAll:()=>closedWorkspaces++},addEventListener:(t,cb)=>windowEvents[t]=cb,
  requestAnimationFrame:cb=>{const id=++sequence;frames.set(id,cb);return id;},cancelAnimationFrame:id=>frames.delete(id)};
 const sandbox={
  document,window,performance:{now:()=>ms},SpaceOrbit,SpaceScene,SpaceTime,SpaceSolar,
@@ -193,6 +193,25 @@ async function run(){
  edit('end-date','2026-11-18T00:00');near(Number(get('time-elapsed').max),172800);edit('time-slider',172800);assert.ok(Math.abs(Number(get('node-drift').textContent.replace('°','')))>1);near(Number(get('altitude').value),500);
  get('time-reset').fire('click');get('time-slider').value=250000;get('time-slider').fire('input');near(lastScene.elapsed_s,43200);
  reset();assert.equal(get('j2-enabled').checked,false,'Legacy boot fixtures preserve disabled J2');assert.equal(get('data-range-report').disabled,true);
+ // Closing a model invalidates an import whose file read has not finished.
+ let finishRead;
+ const delayedRead=new Promise(resolve=>{finishRead=resolve;});
+ get('import-file').files=[{name:'late.strata.json',size:1000,text:()=>delayedRead}];
+ const pendingImport=get('import-file').fire('change');
+ assert.equal(get('workspace-import').disabled,true);
+ get('close-model').fire('click');
+ assert.equal(closedWorkspaces,1);
+ assert.equal(geometryDisposals,2);
+ assert.equal(get('model-strip').hidden,true);
+ assert.equal(get('workspace-import').disabled,false);
+ assert.equal(document.activeElement,get('workspace-import'));
+ finishRead(JSON.stringify(imported));
+ await pendingImport;
+ assert.equal(get('model-name').textContent,'');
+ assert.equal(geometryCreations,creationsBefore);
+ get('save').fire('click');
+ const unloadedSetup=JSON.parse(await savedBlob.text());
+ assert.ok(!('model_reference' in unloadedSetup),'Setup-only export must not reference a closed model');
  console.log('Playback controls: clock/timeline regressions, J2 toggle and state, exact short/long end dates, Data gating, transactional end-date save/load, clearing/reset, custom locks and legacy/calendar behavior passed.');
 }
 run().catch(error=>{console.error(error);process.exitCode=1;});

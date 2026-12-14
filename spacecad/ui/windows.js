@@ -93,6 +93,12 @@ function createManager(doc,host){
  function show(id){const e=entry(id);e.state="open";if(e.dock)active[e.dock]=id;dismissMenus();bring(e);render();e.panel.focus?.({preventScroll:true});}
  function minimize(id){const e=entry(id);if(drag?.id===id||sizing?.id===id)stopDrag();e.state="minimized";render();get("tab-"+id).querySelector("button").focus();}
  function close(id){const e=entry(id);if(drag?.id===id||sizing?.id===id)stopDrag();e.state="closed";render();get(e.menu||"view-menu").querySelector("summary").focus();}
+ function closeAll(){
+  stopDrag();
+  for(const pane of Object.values(entries)){pane.state="closed";pane.maximized=false;}
+  dismissMenus();
+  render();
+ }
  function maximize(id){const e=entry(id);if(drag?.id===id||sizing?.id===id)stopDrag();e.maximized=!e.maximized;if(e.dock)active[e.dock]=id;bring(e);render();}
  function dock(id,slot){if(!slots.includes(slot))throw Error("Unknown dock position.");const e=entry(id);
   if(sizing?.id===id)stopDrag();
@@ -172,7 +178,7 @@ function createManager(doc,host){
  doc.addEventListener("click",event=>{if(!menus.some(menu=>menu.contains(event.target)))dismissMenus();});
  doc.addEventListener("keydown",event=>{if(event.key!=="Escape")return;if(sizing){event.preventDefault();endSize({pointerId:sizing.pointer},true);return;}if(drag){event.preventDefault();release({pointerId:drag.pointer},true);return;}const menu=menus.find(m=>m.open);if(menu){event.preventDefault();dismissMenus();menu.querySelector("summary").focus();}});
  host.addEventListener("resize",()=>{if(sizing)endSize({pointerId:sizing.pointer},true);for(const e of Object.values(entries))if(!e.dock&&e.state==="open"&&!e.maximized)placeFloat(e,e.panel.getBoundingClientRect());persist();notify();});
- render();return {show,minimize,close,maximize,dock,float,resetLayout,getState:()=>Object.fromEntries(Object.values(entries).map(e=>[e.id,{state:e.state,dock:e.dock,maximized:e.maximized}]))};
+ render();return {show,minimize,close,closeAll,maximize,dock,float,resetLayout,getState:()=>Object.fromEntries(Object.values(entries).map(e=>[e.id,{state:e.state,dock:e.dock,maximized:e.maximized}]))};
 }
 if(typeof module!=="undefined"&&module.exports)module.exports={createManager,definitions};else root.SpaceWindows=createManager(document,root);
 })(typeof globalThis!=="undefined"?globalThis:this);

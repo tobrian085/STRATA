@@ -26,11 +26,15 @@ let geometryViewer=activeModel?createGeometryViewer(boot.geometry.triangles||act
 function updateModelDisplay(dimensions,triangleCount){
  byId("model-strip").hidden=!activeModel;
  byId("geometry-link").hidden=!activeModel;
+ byId("close-model").disabled=!activeModel;
+ byId("geometry-view").hidden=!activeModel;
  byId("export-project").disabled=!activeModel;
  byId("export-model").disabled=!activeModel;
  byId("geometry-wire").disabled=!activeModel;
  byId("geometry-reset").disabled=!activeModel;
  if(!activeModel){
+  for(const id of ["model-name","model-mesh","geometry-dimensions"])byId(id).textContent="";
+  byId("geometry-view").removeAttribute("data-renderer");
   byId("geometry-render-status").textContent="Import a CAD model to inspect its geometry.";
   return;
  }
@@ -386,6 +390,41 @@ function applyModel(model,inspection,fileName){
 }
 function importNotice(phase,text){byId('file-status').textContent=text;thermal.setImportState?.({phase,message:text});}
 const importButtons=[byId("import-open"),byId("workspace-import")];
+function clearImportSelection(){
+ pickerRequested=false;
+ pendingImportSelection=null;
+ byId("import-file").value="";
+ for(const button of importButtons)button.disabled=false;
+}
+function closeModel(){
+ if(!activeModel)return;
+ const paused=stop();
+ importGeneration++;
+ clearImportSelection();
+ geometryViewer?.dispose?.();
+ geometryViewer=null;
+ if(reportUrl)URL.revokeObjectURL(reportUrl);
+ reportUrl=null;
+ activeModel=null;
+ activeInspection=null;
+ modelName=null;
+ modelHash=null;
+ byId("geometry-link").removeAttribute("href");
+ const emptyNote=document.createElement("p");
+ emptyNote.className="subtle";
+ emptyNote.textContent="Import a CAD model to see its components.";
+ byId("model-components").replaceChildren(emptyNote);
+ updateModelDisplay();
+ thermal.setModel(null);
+ periodReport.invalidate();
+ thermal.setImportState?.({phase:"ready",message:"Import a CAD model to get started."});
+ window.SpaceWindows.closeAll();
+ if(sceneValid&&controlsValid)render(paused);
+ message("Model closed.");
+ byId("file-status").textContent="";
+ byId("workspace-import").focus();
+}
+byId("close-model").addEventListener("click",closeModel);
 function beginImport(){
  if(pendingImportSelection!==null)return;if(sceneValid)render(stop());const input=byId('import-file');input.value='';pickerRequested=true;importNotice('choosing','Choose a CAD part, assembly or saved project…');
  try{if(typeof input.showPicker==='function')input.showPicker();else input.click();}
@@ -413,7 +452,7 @@ async function acceptImport(event){
    message(detail,true);
   }
  }
- finally{if(token===importGeneration){for(const button of importButtons)button.disabled=false;pendingImportSelection=null;event.target.value="";}}
+ finally{if(token===importGeneration)clearImportSelection();}
 }
 byId('import-file').addEventListener('input',acceptImport);byId('import-file').addEventListener('change',acceptImport);
 byId('import-file').addEventListener('cancel',()=>{pickerRequested=false;if(!pendingImportSelection)importNotice('cancelled','Selection cancelled.');});
