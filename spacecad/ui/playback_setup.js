@@ -369,17 +369,19 @@ function applyModel(model,inspection){
  thermal.setModel(model);window.SpaceWindows.show("thermal");updatePeriodReport();
 }
 function importNotice(phase,text){byId('file-status').textContent=text;thermal.setImportState?.({phase,message:text});}
+const importButtons=[byId("import-open"),byId("workspace-import")];
 function beginImport(){
- if(byId('import-open').disabled)return;if(sceneValid)render(stop());const input=byId('import-file');input.value='';pickerRequested=true;importNotice('choosing','Choose a CAD part, assembly or saved project…');
+ if(pendingImportSelection!==null)return;if(sceneValid)render(stop());const input=byId('import-file');input.value='';pickerRequested=true;importNotice('choosing','Choose a CAD part, assembly or saved project…');
  try{if(typeof input.showPicker==='function')input.showPicker();else input.click();}
- catch(error){try{input.click();}catch{pickerRequested=false;importNotice('error','The file picker could not open. Try File → Import file.');}}
+ catch(error){try{input.click();}catch{pickerRequested=false;importNotice('error','The file picker could not open. Try again.');}}
 }
-byId("import-open").addEventListener("click",beginImport);
+for(const button of importButtons)button.addEventListener("click",beginImport);
 async function acceptImport(event){
  const file=event.target.files[0];if(!file)return;
  pickerRequested=false;
  const signature=[file.name,file.size,file.lastModified||0].join('|');if(signature===pendingImportSelection)return;pendingImportSelection=signature;
- const token=++importGeneration;byId("import-open").disabled=true;importNotice('loading',"Loading "+file.name+"…");
+ const token=++importGeneration;for(const button of importButtons)button.disabled=true;
+ importNotice('loading',"Loading "+file.name+"…");
  try{
   const packet=await SpaceFiles.readFile(file);if(token!==importGeneration)return;
   const setup=packet.setup?preparedSetup(packet.setup,packet.model||activeModel):null;
@@ -388,7 +390,7 @@ async function acceptImport(event){
   importNotice('loaded',"Imported "+file.name);
   message(packet.model?"Model imported. Use File → Export project to keep it with your setup.":"Simulation setup imported and recalculated.");
  }catch(error){if(token===importGeneration){byId("file-status").textContent="Import failed";thermal.setImportState?.({phase:'error',message:error.message+' The current model was kept.'});message(error.message+" The current model was kept.",true);}}
- finally{if(token===importGeneration){byId("import-open").disabled=false;pendingImportSelection=null;event.target.value="";}}
+ finally{if(token===importGeneration){for(const button of importButtons)button.disabled=false;pendingImportSelection=null;event.target.value="";}}
 }
 byId('import-file').addEventListener('input',acceptImport);byId('import-file').addEventListener('change',acceptImport);
 byId('import-file').addEventListener('cancel',()=>{pickerRequested=false;if(!pendingImportSelection)importNotice('cancelled','Selection cancelled. The current test article is unchanged.');});

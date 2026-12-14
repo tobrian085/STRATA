@@ -12,12 +12,15 @@ let chromium;try{({chromium}=require('playwright'));}catch{({chromium}=require(p
   await page.goto(base);await page.waitForFunction(()=>typeof SpaceWindows!=='undefined'&&!!document.getElementById('thermal-view').dataset.renderer);
   assert.ok(Object.values(await state()).every(pane=>pane.state==='closed'));
   assert.ok(await page.locator('#workspace-empty').isVisible());
+  const importCad=page.getByRole('button',{name:'Import CAD',exact:true});
+  assert.ok(await importCad.isVisible());
   assert.ok(await page.locator('#viewport-grid').isHidden());
   assert.ok(await page.locator('#window-tray').isHidden());
   await page.locator('#view-menu summary').click();
   await page.locator('#view-thermal').click();
   assert.ok(await page.locator('#thermal-window').isVisible());
   assert.ok(await page.locator('#workspace-empty').isHidden());
+  assert.ok(await importCad.isHidden());
   await page.reload();
   await page.waitForFunction(()=>typeof SpaceWindows!=='undefined');
   assert.deepEqual(Object.entries(await state()).filter(([,pane])=>pane.state==='open').map(([id])=>id),['thermal']);
@@ -56,14 +59,29 @@ let chromium;try{({chromium}=require('playwright'));}catch{({chromium}=require(p
   await api('float','thermal');await page.locator('#thermal-window').evaluate(e=>e.style.width='650px');await page.waitForFunction(()=>{const c=document.getElementById('thermal-view');return c.width===Math.round(c.clientWidth*devicePixelRatio);});
   await api('maximize','thermal');await page.locator('#thermal-window [data-settings-target="thermal-settings"]').click();assert.ok(await page.locator('#settings-window').isVisible());await page.locator('#settings-window [data-window-action="close"]').click();await api('resetLayout');await api('close','annual');
   await page.screenshot({path:path.join(out,'snapping-workspace.png'),fullPage:true});
-  // Native import from the empty workspace reveals the simulated part.
+  // The empty-workspace button opens the real picker without using the File menu.
   for(const id of Object.keys(await state()))await api('close',id);
-  assert.ok(await page.locator('#workspace-empty').isVisible());
-  await page.locator('#import-file').setInputFiles(path.resolve(__dirname,'../CAD Files FOR DEVELOPMENT ONLY/Rocket (Model 1).SLDPRT'));await page.waitForFunction(()=>document.getElementById('file-status').textContent==='Imported Rocket (Model 1).SLDPRT');assert.equal((await state()).geometry.state,'closed');assert.ok(await page.locator('#thermal-window').isVisible());
+  const modelBeforeImport=await page.locator('#model-name').textContent();
+  async function chooseCAD(file){
+   const chooser=page.waitForEvent('filechooser');
+   await importCad.click();
+   assert.equal(await page.locator('#file-menu').getAttribute('open'),null);
+   await (await chooser).setFiles(file);
+  }
+  await chooseCAD({name:'invalid.SLDPRT',mimeType:'application/octet-stream',buffer:Buffer.from('invalid CAD')});
+  await page.waitForFunction(()=>document.getElementById('file-status').textContent==='Import failed');
+  assert.equal(await page.locator('#model-name').textContent(),modelBeforeImport);
+  assert.ok(await importCad.isEnabled());
+  await chooseCAD(path.resolve(__dirname,'../CAD Files FOR DEVELOPMENT ONLY/Rocket (Model 1).SLDPRT'));
+  await page.waitForFunction(()=>document.getElementById('file-status').textContent==='Imported Rocket (Model 1).SLDPRT');
+  assert.equal(await page.locator('#model-name').textContent(),'Rocket (Model 1).SLDPRT');
+  assert.deepEqual(Object.entries(await state()).filter(([,pane])=>pane.state==='open').map(([id])=>id),['thermal']);
+  assert.ok(await page.locator('#thermal-window').isVisible());
+  assert.ok(await importCad.isHidden());
   // Version-1 visibility migration switches only the previous default inspector.
   await page.evaluate(()=>{localStorage.removeItem('spacecad-workspace-layout-v2');localStorage.setItem('spacecad-workspace-windows-v1',JSON.stringify({geometry:'open',thermal:'closed',annual:'minimized'}));});await page.reload();await page.waitForFunction(()=>typeof SpaceWindows!=='undefined');assert.equal((await state()).geometry.state,'closed');assert.equal((await state()).thermal.state,'open');assert.equal((await state()).annual.state,'minimized');
   // Compact viewport remains usable and every placement is available without dragging.
   await page.setViewportSize({width:650,height:800});await api('show','geometry');await page.locator('#geometry-window .pane-placement').selectOption('right');const small=await page.locator('#geometry-view').boundingBox();assert.ok(small.width>0&&small.height>0);await api('resetLayout');
-  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'docking-e2e-results.json'),JSON.stringify({passed:true,pageErrors:errors,checks:['empty first launch, View menu, reload and restore preset','mouse and keyboard grouped tabs','actual drag to float and all four edge snaps','Escape restores docking','placement selector','reload persistence and active tabs','drag during playback preserves physical inputs and clock','repeated GL moves and maximize lifecycle','all-closed grid accepts docking','native import reveals simulated pane','legacy layout migration','compact screen layout']},null,2));console.log('PASS: Empty first launch, View menu, restore preset, real dock/float gestures, grouped tabs, keyboard/cancel, persistence, playback independence, native import and compact layout.');
+  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'docking-e2e-results.json'),JSON.stringify({passed:true,pageErrors:errors,checks:['empty first launch, View menu, reload and restore preset','mouse and keyboard grouped tabs','actual drag to float and all four edge snaps','Escape restores docking','placement selector','reload persistence and active tabs','drag during playback preserves physical inputs and clock','repeated GL moves and maximize lifecycle','all-closed grid accepts docking','empty-workspace CAD picker, failure recovery and simulated pane','legacy layout migration','compact screen layout']},null,2));console.log('PASS: Empty first launch, View menu, restore preset, real dock/float gestures, grouped tabs, keyboard/cancel, persistence, playback independence, native import and compact layout.');
  }catch(error){console.error('PAGE ERRORS',errors);await page.screenshot({path:path.join(out,'docking-test-failure.png'),fullPage:true});console.error('STATE',await state().catch(()=>null));throw error;}finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
