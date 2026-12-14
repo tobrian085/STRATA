@@ -340,6 +340,6 @@ Reproduce with `node tools/validate_j2_gmat.cjs`; generated comparisons go to wo
 
 ## Product identity and compatibility
 
-STRATA stands for **Spacecraft Thermal, Radiation, & Attitude Testing Architecture**. The local project folder is `Documents/Codex/STRATA`. Start the retained app with `Start-STRATA.cmd`, or use `python -m strata` for command-line tasks. [Production pipeline](<STRATA Production Pipeline.pdf>) retains the original planning document unchanged.
+STRATA stands for **Spacecraft Thermal, Radiation, & Attitude Testing Architecture**. The local project folder is `Documents/Codex/STRATA`. Start the retained app with `outputs/strata-workspace/Start-STRATA.cmd`. Model-specific workspaces and local validation results are also kept under the project's ignored `outputs/` folder. Use `python -m strata` for command-line tasks. [Production pipeline](<STRATA Production Pipeline.pdf>) retains the original planning document unchanged.
 
 New project exports use `.strata.json` and the `strata-project` identifier. Existing `spacecad-project` files, simulation setups, the `python -m spacecad` command, old launcher names, and saved window/theme preferences remain supported. The internal `spacecad` module and existing scientific report identifiers are retained for compatibility; the official product name is STRATA.
