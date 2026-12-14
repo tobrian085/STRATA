@@ -19,7 +19,7 @@ def main():
     cad_importer.add_argument("model", type=Path)
     cad_importer.add_argument("--output", type=Path, default=Path("work/native-import"))
     workspace = commands.add_parser("workspace", help="Create the integrated CAD and scene workspace")
-    workspace.add_argument("model", type=Path)
+    workspace.add_argument("model", type=Path, nargs="?", help="Optional SolidWorks part or assembly to open at startup")
     workspace.add_argument("--output", type=Path, default=Path("work/application"))
     workspace.add_argument("--time", action="store_true", help=argparse.SUPPRESS)  # Compatibility with earlier commands.
     server = commands.add_parser("serve", help="Open the local workspace with native CAD file import")
@@ -45,9 +45,11 @@ def main():
                 serve(args.workspace, args.port)
             return 0
         if args.command == "workspace":
-            from .native import import_solidworks
             from .workspace import write_workspace
-            model, inspection, preview = import_solidworks(args.model)
+            model = inspection = preview = None
+            if args.model is not None:
+                from .native import import_solidworks
+                model, inspection, preview = import_solidworks(args.model)
             entry = write_workspace(model, inspection, preview, args.output)
             print(f"Application: {entry.resolve()}")
             return 0

@@ -41,9 +41,11 @@ That launcher locates Python, including the bundled Codex runtime, and opens the
 
 ## Orbit setup application
 
-Create the application workspace from a supported native part:
+Create the application workspace without an active model:
 
-    python -m strata workspace "CAD Files FOR DEVELOPMENT ONLY/Rocket (Model 1).SLDPRT" --output work/application
+    python -m strata workspace --output work/application
+
+Use **Import CAD** to open a part, assembly or project. The **Active model** bar appears after a successful model load and updates each time another model opens. To build a workspace with a specific part already open, pass its CAD path to the workspace command.
 
 Open work/application/Start-STRATA.cmd to start the local application and open it in your browser. Keep its console window open while working. Alternatively, run:
 

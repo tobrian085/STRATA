@@ -62,6 +62,22 @@ class WorkspaceTests(unittest.TestCase):
                 self.assertIn('id="time-play"', page)
                 self.assertIn('id="settings-window"', page)
 
+    def test_workspace_command_can_start_without_a_model(self):
+        from spacecad.__main__ import main
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            args = ["strata", "workspace", "--output", str(root)]
+            with patch("sys.argv", args), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main(), 0)
+            page = refresh_workspace(root).read_text(encoding="utf-8")
+            boot = json.loads(re.search(r'id="bootstrap">(.*?)</script>', page, re.S)[1])
+            self.assertIsNone(boot["model"])
+            self.assertNotIn("model_name", boot)
+            self.assertNotIn("geometry", boot)
+            self.assertFalse((root / "geometry").exists())
+            self.assertIn('id="model-strip" hidden', page)
+
     def test_embedded_geometry_and_simulation_assets(self):
         model, inspection, preview = fixtures.NativeTests().read(
             fixtures.container(fixtures.block("Contents/DisplayLists", fixtures.mesh_data())))

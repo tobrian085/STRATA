@@ -12,20 +12,37 @@ const clock=SpaceTime.createClock({duration_s:initial.period_s,rate:60,now});
 let reference=null,sceneConfig=null,current=null,illumination=null,timeState=null;
 let sceneValid=false,controlsValid=false,retainedPosition=[...boot.initial_scene.part_position_km];
 let retainedManualSun={...boot.initial_scene.sun};
-let activeModel=boot.model||null,activeInspection=boot.inspection||null,modelName=boot.model_name,modelHash=boot.model_sha256,reportUrl=null,importGeneration=0,pendingImportSelection=null,pickerRequested=false;
+let activeModel=boot.model||null,activeInspection=boot.inspection||null,modelName=boot.model_name??null,modelHash=boot.model_sha256??null,reportUrl=null,importGeneration=0,pendingImportSelection=null,pickerRequested=false;
 let selectedEndUtc=null;
 let orbitSpan=true; // Follow the full period until an explicit range exceeds one day.
 let pendingFrame=null,generation=0,lastFrameStamp=0,lastRenderedElapsed=0;
 byId("time-duration").value=initial.period_s/3600;byId("time-rate").value=60;
-byId("model-name").textContent=boot.model_name;byId("model-mesh").textContent=boot.triangles.toLocaleString()+" decoded triangles"+
- (boot.geometry.groups&&boot.geometry.groups.length>1?" · "+boot.geometry.groups.length+" components":"");
-byId("geometry-dimensions").textContent=boot.geometry.dimensions_mm.map(x=>x.toFixed(2)).join(" × ")+" mm";
-let geometryViewer=SpaceGeometry.createViewer(byId("geometry-view"),boot.geometry.triangles||boot.model.components.flatMap(c=>c.triangles),{
- wire:byId("geometry-wire"),reset:byId("geometry-reset")
-},boot.geometry.groups);
-byId("geometry-render-status").textContent=geometryViewer.renderer==="webgl"?
- "Neutral preview lighting with smooth surfaces and preserved sharp edges. Analysis mesh is unchanged.":
- "Neutral preview lighting in compatibility mode; some faceting may remain. Analysis mesh is unchanged.";
+function createGeometryViewer(triangles,groups){
+ return SpaceGeometry.createViewer(byId("geometry-view"),triangles,{
+  wire:byId("geometry-wire"),reset:byId("geometry-reset")
+ },groups);
+}
+let geometryViewer=activeModel?createGeometryViewer(boot.geometry.triangles||activeModel.components.flatMap(c=>c.triangles),boot.geometry.groups):null;
+function updateModelDisplay(dimensions,triangleCount){
+ byId("model-strip").hidden=!activeModel;
+ byId("geometry-link").hidden=!activeModel;
+ byId("export-project").disabled=!activeModel;
+ byId("export-model").disabled=!activeModel;
+ byId("geometry-wire").disabled=!activeModel;
+ byId("geometry-reset").disabled=!activeModel;
+ if(!activeModel){
+  byId("geometry-render-status").textContent="Import a CAD model to inspect its geometry.";
+  return;
+ }
+ const count=activeModel.components.length;
+ byId("model-name").textContent=modelName;
+ byId("model-mesh").textContent=triangleCount.toLocaleString()+" decoded triangles · "+count+(count===1?" component":" components");
+ byId("geometry-dimensions").textContent=dimensions.map(x=>x.toFixed(2)).join(" × ")+" mm";
+ byId("geometry-render-status").textContent=geometryViewer.renderer==="webgl"?
+  "Neutral preview lighting with smooth surfaces and preserved sharp edges. Analysis mesh is unchanged.":
+  "Neutral preview lighting in compatibility mode; some faceting may remain. Analysis mesh is unchanged.";
+}
+updateModelDisplay(boot.geometry?.dimensions_mm,boot.triangles);
 const environmentCamera=SpaceSceneCamera.createController(canvas,byId("environment-reset"),draw);
 const periodReport=SpacePeriodView.createController(document,window);
 const eclipseResults=SpaceEclipseView.createController(document,window,{seek:value=>{if(sceneValid&&controlsValid)seek(value);},onComplete:()=>updatePeriodReport()});
@@ -121,7 +138,7 @@ function durationLabel(seconds){
  const s=Math.floor(ms/1000)%60;
  return (days?days+"d ":"")+[h,m,s].map(v=>String(v).padStart(2,"0")).join(":")+"."+String(ms%1000).padStart(3,"0");
 }
-function updatePeriodReport(){if(reference&&sceneConfig&&sceneValid&&controlsValid)periodReport.update(reference.orbit,sceneConfig,selectedEndUtc,{name:modelName,sha256:modelHash,triangles:activeModel?.components.reduce((sum,c)=>sum+c.triangles.length,0)||boot.triangles},eclipseResults.getResult?.());}
+function updatePeriodReport(){if(reference&&sceneConfig&&sceneValid&&controlsValid)periodReport.update(reference.orbit,sceneConfig,selectedEndUtc,activeModel?{name:modelName,sha256:modelHash,triangles:activeModel.components.reduce((sum,c)=>sum+c.triangles.length,0)}:null,eclipseResults.getResult?.());}
 function draw(){periodReport.draw();thermal.draw();if(current&&illumination){SpaceSceneView.draw(canvas,current,illumination,environmentCamera.getView());SpaceSceneView.drawSeason(byId("season-view"),illumination);}eclipseResults.draw();}
 function render(s,updateWarnings=false,syncTimeline=true){
  if(!reference||!sceneConfig)return;
@@ -297,7 +314,7 @@ function savedSetup(){
  const playback=playbackFor(reference.orbit,sceneConfig,{elapsed_s:s.elapsed_s,duration_s:s.duration_s,rate:s.rate});
  return {...reference,scene:sceneConfig,playback,timeline_span:selectedEndUtc?"end-date":orbitSpan?"orbit":"date-range",...(selectedEndUtc?{end_date_utc:selectedEndUtc}:{}),
   requested_range_hours:selectedEndUtc?playback.duration_s/3600:check(byId("time-duration"),"date range length"),illumination,state_at_time:timeState,
-  model_reference:{name:modelName,sha256:modelHash},thermal_setup:thermal.getSetup()};
+  ...(activeModel?{model_reference:{name:modelName,sha256:modelHash}}:{}),thermal_setup:thermal.getSetup()};
 }
 byId("save").addEventListener("click",()=>{
  try{SpaceFiles.download(document,savedSetup(),"STRATA-simulation-setup.json");message("Simulation setup exported. It reopens paused at the saved time.");}
@@ -354,16 +371,15 @@ function modelComponents(model){
  }
  return nodes;
 }
-function applyModel(model,inspection){
+function applyModel(model,inspection,fileName){
  const geometry=SpaceFiles.geometry(model),rows=modelComponents(model);
  const nextReport=URL.createObjectURL(new Blob([SpaceFiles.reportHtml(model,inspection)],{type:"text/html"}));
  let nextViewer;
- try{nextViewer=SpaceGeometry.createViewer(byId("geometry-view"),geometry.triangles,{wire:byId("geometry-wire"),reset:byId("geometry-reset")},geometry.groups);}
- catch(error){URL.revokeObjectURL(nextReport);geometryViewer.draw?.();throw error;}
- geometryViewer.dispose?.();geometryViewer=nextViewer;activeModel=model;activeInspection=inspection;
- modelName=model.source?.name||"Imported model";modelHash=model.source?.sha256||null;
- byId("model-name").textContent=modelName;byId("model-mesh").textContent=geometry.triangles.length.toLocaleString()+" decoded triangles · "+model.components.length+" components";
- byId("geometry-dimensions").textContent=geometry.dimensions_mm.map(x=>x.toFixed(2)).join(" × ")+" mm";
+ try{nextViewer=createGeometryViewer(geometry.triangles,geometry.groups);}
+ catch(error){URL.revokeObjectURL(nextReport);geometryViewer?.draw?.();throw error;}
+ geometryViewer?.dispose?.();geometryViewer=nextViewer;activeModel=model;activeInspection=inspection;
+ modelName=model.source?.name||fileName;modelHash=model.source?.sha256||null;
+ updateModelDisplay(geometry.dimensions_mm,geometry.triangles.length);
  byId("model-components").replaceChildren(...rows);byId("geometry-link").href=nextReport;
  if(reportUrl)URL.revokeObjectURL(reportUrl);reportUrl=nextReport;
  thermal.setModel(model);window.SpaceWindows.show("thermal");updatePeriodReport();
@@ -385,15 +401,22 @@ async function acceptImport(event){
  try{
   const packet=await SpaceFiles.readFile(file);if(token!==importGeneration)return;
   const setup=packet.setup?preparedSetup(packet.setup,packet.model||activeModel):null;
-  if(packet.model)applyModel(packet.model,packet.inspection);
+  if(packet.model)applyModel(packet.model,packet.inspection,file.name);
   if(setup)applySetup(setup);
   importNotice('loaded',"Imported "+file.name);
   message(packet.model?"Model imported. Use File → Export project to keep it with your setup.":"Simulation setup imported and recalculated.");
- }catch(error){if(token===importGeneration){byId("file-status").textContent="Import failed";thermal.setImportState?.({phase:'error',message:error.message+' The current model was kept.'});message(error.message+" The current model was kept.",true);}}
+ }catch(error){
+  if(token===importGeneration){
+   const detail=error.message+(activeModel?" The current model was kept.":"");
+   byId("file-status").textContent="Import failed";
+   thermal.setImportState?.({phase:"error",message:detail});
+   message(detail,true);
+  }
+ }
  finally{if(token===importGeneration){for(const button of importButtons)button.disabled=false;pendingImportSelection=null;event.target.value="";}}
 }
 byId('import-file').addEventListener('input',acceptImport);byId('import-file').addEventListener('change',acceptImport);
-byId('import-file').addEventListener('cancel',()=>{pickerRequested=false;if(!pendingImportSelection)importNotice('cancelled','Selection cancelled. The current test article is unchanged.');});
+byId('import-file').addEventListener('cancel',()=>{pickerRequested=false;if(!pendingImportSelection)importNotice('cancelled','Selection cancelled.');});
 function recoverPickerSelection(){if(pickerRequested)setTimeout(()=>{const input=byId('import-file');if(pickerRequested&&input.files?.length)acceptImport({target:input});},100);}
 window.addEventListener('focus',recoverPickerSelection);
 byId("export-project").addEventListener("click",()=>{
@@ -412,6 +435,6 @@ window.addEventListener("spacecad:themechange",draw);
 window.addEventListener("spacecad:windowschange",draw);
 if(window.ResizeObserver){const observer=new window.ResizeObserver(draw);observer.observe(canvas);observer.observe(byId("season-view"));}
 thermal.setModel(activeModel);fill(boot.initial_setup.orbit);fillScene(boot.initial_scene);update();
-thermal.setImportState?.({phase:'ready',message:'Loaded '+modelName});
+thermal.setImportState?.({phase:'ready',message:activeModel?'Loaded '+modelName:'Import a CAD model to get started.'});
 if(window.location?.hash==="#thermal-settings")window.SpaceSettings?.select("thermal-settings");
 })();
