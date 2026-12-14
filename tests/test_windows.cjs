@@ -28,7 +28,14 @@ function harness({storage=new Map(),blocked=false}={}){
  const host={events:{},innerWidth:1280,innerHeight:900,Event:class{constructor(type){this.type=type;}},setTimeout:cb=>cb(),dispatchEvent:e=>{assert.equal(e.type,'spacecad:windowschange');notifications++;},addEventListener(t,f){this.events[t]=f;},localStorage:{getItem:k=>{if(blocked)throw Error('blocked');return storage.get(k);},setItem:(k,v)=>{if(blocked)throw Error('blocked');storage.set(k,v);}}};
  const api=createManager(doc,host);return {api,get,menus,doc,host,proxy,storage,focused:()=>focused,notifications:()=>notifications};
 }
-const h=harness();assert.equal(h.api.getState().geometry.state,'closed');assert.equal(h.api.getState().thermal.dock,'left');assert.equal(h.get('thermal-window').hidden,false);
+const h=harness();
+assert.ok(Object.values(h.api.getState()).every(pane=>pane.state==='closed'));
+assert.ok(definitions.every(d=>h.get(d.id+'-window').hidden));
+assert.equal(h.get('viewport-grid').hidden,true);
+assert.equal(h.get('window-tray').hidden,true);
+assert.equal(h.get('workspace-empty').hidden,false);
+assert.deepEqual(harness({storage:h.storage}).api.getState(),h.api.getState());
+h.api.resetLayout();
 for(const d of definitions){h.api.minimize(d.id);assert.equal(h.get('tab-'+d.id).hidden,false);assert.equal(h.get(d.id+'-window').hidden,true);assert.equal(h.get('workspace-empty').hidden,true);h.api.show(d.id);assert.equal(h.get(d.id+'-window').hidden,false);}
 h.api.show('thermal');assert.equal(h.get('geometry-window').hidden,true);assert.equal(h.api.getState().geometry.state,'open','An inactive grouped tab remains open');
 h.api.dock('geometry','right');assert.equal(h.get('environment-window').hidden,true);h.api.show('environment');assert.equal(h.get('geometry-window').hidden,true);
@@ -46,8 +53,8 @@ assert.ok(h.notifications()>3000);for(const d of definitions)assert.ok((Number(h
 h.api.dock('thermal','right');h.api.dock('geometry','right');h.api.close('geometry');h.api.minimize('environment');const next=harness({storage:h.storage});assert.equal(next.api.getState().geometry.state,'closed');assert.equal(next.api.getState().environment.state,'minimized');assert.equal(next.api.getState().thermal.dock,'right');
 const migration=harness({storage:new Map([['spacecad-workspace-windows-v1',JSON.stringify({geometry:'open',thermal:'closed',annual:'minimized'})]])});assert.equal(migration.api.getState().geometry.state,'closed');assert.equal(migration.api.getState().thermal.state,'open');assert.equal(migration.api.getState().annual.state,'minimized');
 const closed=Object.fromEntries(definitions.map(d=>[d.id,'closed']));const allClosed=harness({storage:new Map([['spacecad-workspace-windows-v1',JSON.stringify(closed)]])});assert.equal(allClosed.get('workspace-empty').hidden,false);
-for(const data of ['{','null','[]','{"version":2,"panes":{},"active":{"left":"bogus"}}']){const bad=harness({storage:new Map([['spacecad-workspace-layout-v2',data]])});assert.equal(bad.api.getState().thermal.state,'open');}
-const privateWindow=harness({blocked:true});privateWindow.api.close('thermal');privateWindow.api.show('thermal');assert.equal(privateWindow.api.getState().thermal.state,'open');
+for(const data of ['{','null','[]','{"version":2,"panes":{},"active":{"left":"bogus"}}']){const bad=harness({storage:new Map([['spacecad-workspace-layout-v2',data]])});assert.equal(bad.get('workspace-empty').hidden,false);}
+const privateWindow=harness({blocked:true});assert.equal(privateWindow.get('workspace-empty').hidden,false);privateWindow.api.show('thermal');assert.equal(privateWindow.api.getState().thermal.state,'open');
 assert.throws(()=>h.api.show('unknown'));assert.throws(()=>h.api.dock('thermal','bad'));
 // Resize every edge/corner from a fixed rectangle; the opposite edge stays anchored.
 const sized=harness(),start={left:400,top:180,width:500,height:400};
@@ -64,5 +71,5 @@ grip.fire('keydown',{key:'ArrowRight'});grip.fire('keydown',{key:'ArrowDown',shi
 const restoredSize=harness({storage:sized.storage});assert.equal(restoredSize.get('annual-window').style.width,'250px');assert.equal(restoredSize.get('annual-window').style.height,'200px');
 sized.api.maximize('annual');grip.fire('pointerdown',{button:0,pointerId:74,clientX:900,clientY:580});sized.doc.fire('pointermove',{pointerId:74,clientX:1000,clientY:650});assert.equal(sized.get('annual-window').style.width,'250px');sized.api.maximize('annual');
 sized.api.dock('annual','left');grip.fire('pointerdown',{button:0,pointerId:75,clientX:900,clientY:580});sized.doc.fire('pointermove',{pointerId:75,clientX:1000,clientY:650});assert.equal(sized.api.getState().annual.dock,'left');
-console.log('Docking: default/migrated simulated pane, grouped tabs, four snap zones, cancel/restore, seven-pane lifecycle, 700 placement cycles, persistence, blocked/corrupt storage and bounded stacking passed.');
+console.log('Docking: empty first launch, restored preset, legacy migration, grouped tabs, four snap zones, cancel/restore, seven-pane lifecycle, 700 placement cycles, persistence, blocked/corrupt storage and bounded stacking passed.');
 console.log('Floating resize: all eight directions, anchored opposite edges, minimum bounds, keyboard increments, exact Escape/pointer cancellation, persisted dimensions and docked/maximized guards passed.');

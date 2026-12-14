@@ -10,7 +10,22 @@ let chromium;try{({chromium}=require('playwright'));}catch{({chromium}=require(p
  async function grid(){return page.locator('#workspace-root').boundingBox();}
  try{
   await page.goto(base);await page.waitForFunction(()=>typeof SpaceWindows!=='undefined'&&!!document.getElementById('thermal-view').dataset.renderer);
-  assert.equal((await state()).geometry.state,'closed');assert.equal((await state()).thermal.dock,'left');assert.ok(await page.locator('#thermal-window').isVisible());assert.ok(await page.locator('#geometry-window').isHidden());assert.equal(await page.locator('#view-menu #view-thermal').count(),1);
+  assert.ok(Object.values(await state()).every(pane=>pane.state==='closed'));
+  assert.ok(await page.locator('#workspace-empty').isVisible());
+  assert.ok(await page.locator('#viewport-grid').isHidden());
+  assert.ok(await page.locator('#window-tray').isHidden());
+  await page.locator('#view-menu summary').click();
+  await page.locator('#view-thermal').click();
+  assert.ok(await page.locator('#thermal-window').isVisible());
+  assert.ok(await page.locator('#workspace-empty').isHidden());
+  await page.reload();
+  await page.waitForFunction(()=>typeof SpaceWindows!=='undefined');
+  assert.deepEqual(Object.entries(await state()).filter(([,pane])=>pane.state==='open').map(([id])=>id),['thermal']);
+  await page.locator('#view-menu summary').click();
+  await page.locator('#window-layout-reset').click();
+  assert.equal((await state()).thermal.dock,'left');
+  assert.ok(await page.locator('#environment-window').isVisible());
+  assert.ok(await page.locator('#playback-window').isVisible());
   await api('close','annual');const before=await physical();
   // Ordinary mouse and keyboard tab selection must work without starting a drag.
   await api('show','geometry');assert.ok(await page.locator('#geometry-window').isVisible());await page.locator('#dock-tab-thermal').click();assert.ok(await page.locator('#thermal-window').isVisible());await page.locator('#dock-tab-geometry').click();assert.ok(await page.locator('#geometry-window').isVisible());
@@ -41,12 +56,14 @@ let chromium;try{({chromium}=require('playwright'));}catch{({chromium}=require(p
   await api('float','thermal');await page.locator('#thermal-window').evaluate(e=>e.style.width='650px');await page.waitForFunction(()=>{const c=document.getElementById('thermal-view');return c.width===Math.round(c.clientWidth*devicePixelRatio);});
   await api('maximize','thermal');await page.locator('#thermal-window [data-settings-target="thermal-settings"]').click();assert.ok(await page.locator('#settings-window').isVisible());await page.locator('#settings-window [data-window-action="close"]').click();await api('resetLayout');await api('close','annual');
   await page.screenshot({path:path.join(out,'snapping-workspace.png'),fullPage:true});
-  // Native import now reveals the simulated part, keeping decoded inspection closed.
+  // Native import from the empty workspace reveals the simulated part.
+  for(const id of Object.keys(await state()))await api('close',id);
+  assert.ok(await page.locator('#workspace-empty').isVisible());
   await page.locator('#import-file').setInputFiles(path.resolve(__dirname,'../CAD Files FOR DEVELOPMENT ONLY/Rocket (Model 1).SLDPRT'));await page.waitForFunction(()=>document.getElementById('file-status').textContent==='Imported Rocket (Model 1).SLDPRT');assert.equal((await state()).geometry.state,'closed');assert.ok(await page.locator('#thermal-window').isVisible());
   // Version-1 visibility migration switches only the previous default inspector.
   await page.evaluate(()=>{localStorage.removeItem('spacecad-workspace-layout-v2');localStorage.setItem('spacecad-workspace-windows-v1',JSON.stringify({geometry:'open',thermal:'closed',annual:'minimized'}));});await page.reload();await page.waitForFunction(()=>typeof SpaceWindows!=='undefined');assert.equal((await state()).geometry.state,'closed');assert.equal((await state()).thermal.state,'open');assert.equal((await state()).annual.state,'minimized');
   // Compact viewport remains usable and every placement is available without dragging.
   await page.setViewportSize({width:650,height:800});await api('show','geometry');await page.locator('#geometry-window .pane-placement').selectOption('right');const small=await page.locator('#geometry-view').boundingBox();assert.ok(small.width>0&&small.height>0);await api('resetLayout');
-  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'docking-e2e-results.json'),JSON.stringify({passed:true,pageErrors:errors,checks:['simulated default and decoded opt-in','mouse and keyboard grouped tabs','actual drag to float and all four edge snaps','Escape restores docking','placement selector','reload persistence and active tabs','drag during playback preserves physical inputs and clock','repeated GL moves and maximize lifecycle','all-closed grid accepts docking','native import reveals simulated pane','legacy layout migration','compact screen layout']},null,2));console.log('PASS: Default simulated view, real dock/float gestures, grouped tabs, keyboard/cancel, persistence, playback independence, native import and compact layout.');
+  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'docking-e2e-results.json'),JSON.stringify({passed:true,pageErrors:errors,checks:['empty first launch, View menu, reload and restore preset','mouse and keyboard grouped tabs','actual drag to float and all four edge snaps','Escape restores docking','placement selector','reload persistence and active tabs','drag during playback preserves physical inputs and clock','repeated GL moves and maximize lifecycle','all-closed grid accepts docking','native import reveals simulated pane','legacy layout migration','compact screen layout']},null,2));console.log('PASS: Empty first launch, View menu, restore preset, real dock/float gestures, grouped tabs, keyboard/cancel, persistence, playback independence, native import and compact layout.');
  }catch(error){console.error('PAGE ERRORS',errors);await page.screenshot({path:path.join(out,'docking-test-failure.png'),fullPage:true});console.error('STATE',await state().catch(()=>null));throw error;}finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

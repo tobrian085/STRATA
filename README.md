@@ -249,7 +249,7 @@ Simulated geometry is now the default left pane, beside Earth, part & Sun, with 
 
 Drag a tab or window title to the left, right, top or bottom edge of the workspace, then release on the snap preview. Dropping on another tab row groups the windows; drag into the middle of the workspace to float. Use the pane's position selector for the same actions without dragging. Arrow keys, Home and End switch grouped tabs. Escape cancels a drag. Minimize, close and maximize keep their previous meaning; layout operations preserve simulation time, physics, material results and cameras.
 
-Dock positions, selected tabs, visibility and floating bounds are remembered locally. **View → Restore workspace layout** restores the default simulated view. Old visibility settings migrate once, replacing the previous default decoded view with the simulated view while preserving intentionally closed layouts. Layout storage is separate from exported physical project data.
+Dock positions, selected tabs, visibility and floating bounds are remembered locally. STRATA starts with all panes closed when no layout has been saved. Open individual panes from **View**, or choose **View → Restore workspace layout** to open the standard simulation layout. Old visibility settings migrate once, replacing the previous default decoded view with the simulated view while preserving intentionally closed layouts. Layout storage is separate from exported physical project data.
 
 Reproduce the real-browser docking check with `node tools/verify_docking_workspace.cjs http://127.0.0.1:8773/` while the workspace service is running. It uses Playwright and Chrome, and the development Rocket CAD fixture; output goes to the ignored work/docking-browser-checks folder.
 

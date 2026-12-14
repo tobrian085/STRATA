@@ -2,13 +2,13 @@
 (function(root){
 "use strict";
 const definitions=[
- {id:"thermal",label:"Simulated geometry",initial:"open",dock:"left"},
- {id:"geometry",label:"Decoded geometry",initial:"closed",dock:"left"},
- {id:"environment",label:"Earth, part & Sun",initial:"open",dock:"right"},
- {id:"playback",label:"Playback & timeline",initial:"open",dock:"bottom"},
- {id:"annual",label:"Annual context",initial:"open",dock:null},
- {id:"eclipse",label:"Eclipse results",initial:"closed",dock:null,menu:"analysis-menu"},
- {id:"settings",label:"Properties",initial:"closed",dock:null}];
+ {id:"thermal",label:"Simulated geometry",presetState:"open",dock:"left"},
+ {id:"geometry",label:"Decoded geometry",presetState:"closed",dock:"left"},
+ {id:"environment",label:"Earth, part & Sun",presetState:"open",dock:"right"},
+ {id:"playback",label:"Playback & timeline",presetState:"open",dock:"bottom"},
+ {id:"annual",label:"Annual context",presetState:"open",dock:null},
+ {id:"eclipse",label:"Eclipse results",presetState:"closed",dock:null,menu:"analysis-menu"},
+ {id:"settings",label:"Properties",presetState:"closed",dock:null}];
 const slots=["left","right","top","bottom"],key="spacecad-workspace-layout-v2",validStates=["open","minimized","closed"];
 function createManager(doc,host){
  const get=id=>doc.getElementById(id),menus=Array.from(doc.querySelectorAll(".application-menu")),grid=get("viewport-grid"),workspace=get("workspace-root");
@@ -22,9 +22,12 @@ function createManager(doc,host){
    if(legacy.geometry==="open"){legacy.geometry="closed";legacy.thermal="open";}
   }
  }catch{}
+ // The simulation preset is opt-in for new users and fills missing entries in older saved layouts.
+ const hasSavedLayout=definitions.some(d=>validStates.includes(saved?.panes[d.id]?.state)||validStates.includes(legacy[d.id]));
  const cleanRect=r=>r&&[r.left,r.top,r.width,r.height].every(Number.isFinite)&&r.width>0&&r.height>0?{left:r.left,top:r.top,width:r.width,height:r.height}:null;
  const entries=Object.fromEntries(definitions.map(d=>{
-  const stored=saved?.panes[d.id];return [d.id,{...d,panel:get(d.id+"-window"),state:validStates.includes(stored?.state)?stored.state:validStates.includes(legacy[d.id])?legacy[d.id]:d.initial,
+  const stored=saved?.panes[d.id],fallbackState=hasSavedLayout?d.presetState:"closed";
+  return [d.id,{...d,panel:get(d.id+"-window"),state:validStates.includes(stored?.state)?stored.state:validStates.includes(legacy[d.id])?legacy[d.id]:fallbackState,
    dock:stored&&(stored.dock===null||slots.includes(stored.dock))?stored.dock:d.dock,maximized:false,floatRect:cleanRect(stored?.floatRect)}];
  }));
  const active=Object.fromEntries(slots.map(slot=>[slot,typeof saved?.active?.[slot]==="string"?saved.active[slot]:null]));
@@ -98,7 +101,7 @@ function createManager(doc,host){
  function float(id,rect){if(sizing?.id===id)stopDrag();const e=entry(id),old=cleanRect(e.panel.getBoundingClientRect());e.dock=null;e.state="open";e.maximized=false;clearRect(e.panel);
   placeFloat(e,rect||e.floatRect||{left:(old?.left||16)+24,top:(old?.top||90)+24,width:Math.min(old?.width||600,760),height:Math.min(old?.height||440,600)});bring(e);render();live.textContent=e.label+" is floating.";
  }
- function resetLayout(){stopDrag();for(const e of Object.values(entries)){e.state=e.initial;e.dock=definitions.find(d=>d.id===e.id).dock;e.maximized=false;e.floatRect=null;clearRect(e.panel);}for(const slot of slots)active[slot]=null;dismissMenus();render();}
+ function resetLayout(){stopDrag();for(const e of Object.values(entries)){e.state=e.presetState;e.dock=definitions.find(d=>d.id===e.id).dock;e.maximized=false;e.floatRect=null;clearRect(e.panel);}for(const slot of slots)active[slot]=null;dismissMenus();render();}
  function targetAt(x,y){
   const r=workspace.getBoundingClientRect();if(x<r.left||x>r.right||y<r.top||y>r.bottom||r.width<=0||r.height<=0)return null;
   const edge=Math.min(64,r.height*.18),side=Math.min(72,r.width*.18);
