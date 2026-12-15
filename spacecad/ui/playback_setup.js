@@ -475,5 +475,17 @@ window.addEventListener("spacecad:windowschange",draw);
 if(window.ResizeObserver){const observer=new window.ResizeObserver(draw);observer.observe(canvas);observer.observe(byId("season-view"));}
 thermal.setModel(activeModel);fill(boot.initial_setup.orbit);fillScene(boot.initial_scene);update();
 thermal.setImportState?.({phase:'ready',message:activeModel?'Loaded '+modelName:'Import a CAD model to get started.'});
+if(window.location?.search==="?desktop=1"){
+ const report=byId("desktop-report"),frame=byId("desktop-report-frame");
+ for(const link of document.querySelectorAll("#geometry-link, #validation-settings a")){
+  link.addEventListener("click",event=>{
+   event.preventDefault();
+   byId("desktop-report-title").textContent=link.textContent.replace("↗","").trim();
+   frame.src=link.href;
+   report.showModal();
+  });
+ }
+ report.addEventListener("close",()=>frame.removeAttribute("src"));
+}
 if(window.location?.hash==="#thermal-settings")window.SpaceSettings?.select("thermal-settings");
 })();

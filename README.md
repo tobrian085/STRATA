@@ -23,6 +23,22 @@ Import limits: exact B-rep surfaces and editable features are not reconstructed.
 
 The application includes circular two-body time propagation and approximate date-based Sun positioning. Pending: higher-fidelity orbits/ephemerides, finite-disc eclipses, attitude histories, response maps, sweeps, solar-cell power, broader assembly profiles, higher-fidelity thermal response, and other environment modules. Actual NASA GMAT R2026a comparisons have now been run across 2026; the matched two-body reference passes, and the new Cartesian J2 comparison also passes its reference-year gate. No published-hardware thermal comparison has been run.
 
+## Portable Windows desktop app
+
+Extract the full Windows x64 ZIP and double-click `STRATA.exe`. Keep the `_internal` folder beside it. STRATA opens in its own window and includes Python and the native CAD reader. The app uses the Windows [Microsoft Edge WebView2 Runtime](https://learn.microsoft.com/microsoft-edge/webview2/concepts/distribution), which must be present on the computer. CAD import and analysis run locally. Closing the STRATA window stops the local import service.
+
+The desktop app starts without a model. Load a part, assembly, or saved project with **Import CAD**, and save your work with **File → Export project**. Window layout and theme preferences use a separate desktop profile under `%LOCALAPPDATA%\STRATA`. A `desktop.log` file in that folder records startup errors. The existing browser launcher remains available for browser-based development.
+
+Build the desktop ZIP on Windows using x64 Python 3.12:
+
+    python -m venv .venv
+    .venv\Scripts\python.exe -m pip install -r requirements-desktop.txt
+    .venv\Scripts\python.exe tools/build_desktop.py --zip
+
+The executable and ZIP are generated under the ignored `outputs/desktop` folder. The bundle contains the application assets, reader, and validation reports. Development CAD fixtures are local test inputs and stay out of the distribution. Use `--output` to build into a new directory when a prior build exists.
+
+Run `node tools/verify_desktop.cjs outputs/desktop/STRATA-portable/STRATA.exe` on a development Windows machine with Playwright and the optional local CAD fixtures. The test runs against the frozen executable in an isolated WebView2 profile and exercises the import picker, model report, thermal solver, project export data, reopen, and shutdown. If WebView2 cannot render in a restricted test session, append `--check-packed-service` to run the same checks against the bundled service and UI in Chrome. Use the default check on an interactive Windows desktop for WebView2 coverage.
+
 ## Run the demo
 
 Requires Python 3.11 or newer. The Python standard library and vendored reader are sufficient; no pip installation is needed.

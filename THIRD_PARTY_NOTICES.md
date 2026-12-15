@@ -33,3 +33,10 @@ Accessed 2026-11-17. This project implements a bounded subset independently; the
 ## IAU 1980 nutation coefficients
 
 The numeric 106-term series in spacecad/iau1980.json and the matching JavaScript table come from NASA GMAT R2026a application/data/planetary_coeff/NUTATION.DAT. Copyright 2002–2026 United States Government as represented by NASA. Distributed under Apache License 2.0; see spacecad/GMAT-DATA-LICENSE.txt. The app uses these numbers in independently implemented pole calculations; the provenance file records the original file hash. GMAT executable binaries are not distributed.
+
+## Portable Windows bundle
+
+The Windows release bundles CPython and the app's pinned Python dependencies. The build copies their license notices into the portable folder. The pywebview package includes redistributable Microsoft Edge WebView2 SDK libraries. Their license and notices are from the official NuGet package Microsoft.Web.WebView2 1.0.3856.49 and are retained verbatim under tools/desktop-licenses. The app uses the system WebView2 Runtime.
+
+- SDK package: https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3856.49
+- Python build dependencies: requirements-desktop.txt

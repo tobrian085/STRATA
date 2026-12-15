@@ -135,3 +135,8 @@ header{position:relative;z-index:70}.eclipse-table-wrap th,.eclipse-table-wrap t
 .pane-floating.thermal-window .thermal-content,.pane-floating.eclipse-window .eclipse-content{flex:1;height:auto;min-height:0;overflow:auto}.pane-floating.annual-window #season-view{min-height:0}
 .settings-window.pane-floating{container-type:size;container-name:properties-window}
 @container properties-window (max-height:440px){.options-scroll:has(#thermal-settings:not([hidden])){display:block;overflow:auto}#thermal-settings,.thermal-layout{display:block;height:auto;overflow:visible}.thermal-page-scroll{overflow:visible}.thermal-setup-header{overflow:visible}}
+#desktop-report{position:fixed;inset:0;margin:auto;width:min(1000px,calc(100vw - 32px));height:min(780px,calc(100vh - 32px));min-width:0;padding:0;border:1px solid var(--border-strong);background:var(--panel);color:var(--fg)}
+#desktop-report[open]{display:flex;flex-direction:column}
+#desktop-report::backdrop{background:rgba(0,0,0,.55)}
+#desktop-report form{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--border)}
+#desktop-report-frame{flex:1;min-height:0;width:100%;border:0;background:white}
