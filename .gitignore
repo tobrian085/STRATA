@@ -11,6 +11,7 @@ work/
 # Local CAD originals and generated development artifacts
 /CAD Files FOR DEVELOPMENT ONLY/
 /outputs/
+/local-context/
 /node_modules/
 .pytest_cache/
 .coverage
