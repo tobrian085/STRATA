@@ -55,6 +55,30 @@ function orthographicAreas(model,axis,resolution=640){
  return counts.map(count=>count*dx*dy);
 }
 
+function comparePistonResponse(model,map,sha){
+ assert.equal(map.model_sha256,sha);
+ assert.equal(map.samples.length,16);
+ assert.equal(map.shadow_rays_per_facing_triangle,16);
+ assert.deepEqual(map.components.map(c=>c.id),model.components.map(c=>c.id));
+ assert.ok(map.total_tumble_mean_projected_area_m2>0);
+ const axes=[];
+ for(const [axis,label] of [[0,"+X"],[2,"+Z"]]){
+  const reference=orthographicAreas(model,axis);
+  const totalReference=reference.reduce((sum,value)=>sum+value,0);
+  const sample=map.axis_samples.find(s=>s.axis===label);
+  const tolerance=totalReference*.03;
+  assert.ok(totalReference>0,label+" reference projected area");
+  assert.ok(Math.abs(sample.total_projected_area_m2-totalReference)<=tolerance,
+   label+" total projected area exceeds 3% tolerance");
+  sample.component_projected_area_m2.forEach((value,i)=>{
+   assert.ok(Math.abs(value-reference[i])<=tolerance,label+" "+map.components[i].name+" projected area");
+  });
+  axes.push({axis:label,reference_total_m2:totalReference,calculated_total_m2:sample.total_projected_area_m2,
+   reference_component_m2:reference,calculated_component_m2:sample.component_projected_area_m2});
+ }
+ return axes;
+}
+
 async function jsonDownload(page,selector){
  const downloading=page.waitForEvent("download");
  await page.locator(selector).click();
@@ -92,26 +116,7 @@ async function main(){
   await page.waitForFunction(()=>["ready","error"].includes(document.getElementById("sun-response-status").dataset.state),null,{timeout:120000});
   assert.equal(await page.locator("#sun-response-status").getAttribute("data-state"),"ready",await page.locator("#sun-response-status").textContent());
   const map=await jsonDownload(page,"#sun-response-save");
-  assert.equal(map.model_sha256,sha);
-  assert.equal(map.samples.length,16);
-  assert.equal(map.shadow_rays_per_facing_triangle,16);
-  assert.deepEqual(map.components.map(c=>c.id),model.components.map(c=>c.id));
-  assert.ok(map.total_tumble_mean_projected_area_m2>0);
-  const axes=[];
-  for(const [axis,label] of [[0,"+X"],[2,"+Z"]]){
-   const reference=orthographicAreas(model,axis);
-   const totalReference=reference.reduce((sum,value)=>sum+value,0);
-   const sample=map.axis_samples.find(s=>s.axis===label);
-   const tolerance=totalReference*.03;
-   assert.ok(totalReference>0,label+" reference projected area");
-   assert.ok(Math.abs(sample.total_projected_area_m2-totalReference)<=tolerance,
-    label+" total projected area exceeds 3% tolerance");
-   sample.component_projected_area_m2.forEach((value,i)=>{
-    assert.ok(Math.abs(value-reference[i])<=tolerance,label+" "+map.components[i].name+" projected area");
-   });
-   axes.push({axis:label,reference_total_m2:totalReference,calculated_total_m2:sample.total_projected_area_m2,
-    reference_component_m2:reference,calculated_component_m2:sample.component_projected_area_m2});
-  }
+  const axes=comparePistonResponse(model,map,sha);
   assert.ok(workers.some(url=>url.includes("/sun_response_worker.js")),"Response map worker loaded.");
   await page.locator("#file-menu summary").click();
   await page.locator("#close-model").click();
@@ -123,4 +128,5 @@ async function main(){
  }finally{await browser.close();}
 }
 
-main().catch(error=>{console.error(error);process.exitCode=1;});
+if(require.main===module)main().catch(error=>{console.error(error);process.exitCode=1;});
+module.exports={comparePistonResponse};

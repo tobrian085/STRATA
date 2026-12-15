@@ -1,5 +1,7 @@
 /* Run the frozen Windows app in an isolated WebView2 profile. */
 const assert=require('node:assert/strict');
+const crypto=require('node:crypto');
+const {comparePistonResponse}=require('./verify_sun_response_workspace.cjs');
 const {execFileSync,spawn}=require('node:child_process');
 const fs=require('node:fs/promises');
 const os=require('node:os');
@@ -8,6 +10,10 @@ const {setTimeout:delay}=require('node:timers/promises');
 let chromium;
 try{({chromium}=require('playwright'));}
 catch{({chromium}=require(path.resolve(path.dirname(process.execPath),'../node_modules/playwright')));}
+
+async function hashFile(file){
+ return crypto.createHash('sha256').update(await fs.readFile(file)).digest('hex');
+}
 
 async function waitFor(lookup,message,timeout=20000){
  const deadline=Date.now()+timeout;
@@ -63,8 +69,9 @@ async function verify(){
     'The desktop workspace did not load.');
   }
   base=new URL(page.url()).origin;
-  const errors=[];
+  const errors=[],workers=[];
   page.on('pageerror',error=>errors.push(error.message));
+  page.on('worker',worker=>workers.push(worker.url()));
   const initialMenu=page.locator('#file-menu summary');
   assert.match(await page.title(),/^STRATA/);
   await page.locator('#workspace-import').waitFor({state:'visible'});
@@ -84,6 +91,35 @@ async function verify(){
    assert.ok(await page.locator('#model-strip').isHidden());
   }
 
+  async function saveJson(selector,expectedName){
+   let name,text;
+   if(serviceCheck){
+    const saving=page.waitForEvent('download');
+    await page.locator(selector).click();
+    const download=await saving;
+    name=download.suggestedFilename();
+    text=await fs.readFile(await download.path(),'utf8');
+   }else{
+    // Read the result handed to the native save dialog inside WebView2.
+    await page.evaluate(()=>{
+     window.strataTestDownload=null;
+     if(window.strataTestDownloadHook)return;
+     window.strataTestDownloadHook=true;
+     const click=HTMLAnchorElement.prototype.click;
+     HTMLAnchorElement.prototype.click=function(){
+      if(!this.download||!this.href.startsWith('blob:'))return click.call(this);
+      const name=this.download;
+      fetch(this.href).then(response=>response.text()).then(text=>{window.strataTestDownload={name,text};});
+     };
+    });
+    await page.locator(selector).click();
+    const saved=await page.waitForFunction(()=>window.strataTestDownload||null);
+    ({name,text}=await saved.jsonValue());
+   }
+   assert.equal(name,expectedName);
+   return {name,text};
+  }
+
   const cad=path.resolve(__dirname,'../CAD Files FOR DEVELOPMENT ONLY');
   const rocket='Rocket (Model 1).SLDPRT';
   await choose('#workspace-import',path.join(cad,rocket),rocket);
@@ -95,7 +131,9 @@ async function verify(){
   await closeModel();
 
   const piston='Piston.SLDASM';
-  await choose('#workspace-import',path.join(cad,piston),piston);
+  const pistonPath=path.join(cad,piston);
+  const pistonHash=await hashFile(pistonPath);
+  await choose('#workspace-import',pistonPath,piston);
   assert.match(await page.locator('#model-mesh').textContent(),/16,496 decoded triangles · 4 components/);
   await page.locator('#thermal-window [data-settings-target="thermal-settings"]').click();
   await page.locator('#thermal-material-manual').check();
@@ -110,34 +148,29 @@ async function verify(){
   await page.waitForFunction(()=>!document.getElementById('thermal-export').disabled,null,{timeout:90000});
   assert.equal(await page.locator('#thermal-live-rows tr').count(),1);
 
-  let name,text;
   await initialMenu.click();
-  if(serviceCheck){
-   const saving=page.waitForEvent('download');
-   await page.locator('#export-project').click();
-   const download=await saving;
-   name=download.suggestedFilename();
-   text=await fs.readFile(await download.path(),'utf8');
-  }else{
-   // Inspect the exact JSON blob handed to the host save dialog without requiring keyboard input there.
-   await page.evaluate(()=>{
-    const click=HTMLAnchorElement.prototype.click;
-    HTMLAnchorElement.prototype.click=function(){
-     if(!this.download||!this.href.startsWith('blob:'))return click.call(this);
-     const name=this.download;
-     fetch(this.href).then(response=>response.text()).then(text=>{window.strataTestDownload={name,text};});
-    };
-   });
-   await page.locator('#export-project').click();
-   const saved=await page.waitForFunction(()=>window.strataTestDownload||null);
-   ({name,text}=await saved.jsonValue());
-  }
-  assert.equal(name,'STRATA-project.strata.json');
+  const {name,text}=await saveJson('#export-project','STRATA-project.strata.json');
   const project=JSON.parse(text);
   assert.equal(project.format,'strata-project');
   assert.equal(project.model.components.length,4);
   assert.equal(project.setup.thermal_setup.profiles[0].mass_kg,10);
+  await page.locator('#analysis-menu summary').click();
+  await page.locator('#data-sun-response').click();
+  await page.locator('#sun-response-count').fill('16');
+  await page.locator('#sun-response-resolution').fill('4');
+  await page.locator('#sun-response-run').click();
+  const responseStatus=page.locator('#sun-response-status');
+  await page.waitForFunction(()=>['ready','error'].includes(document.getElementById('sun-response-status').dataset.state),null,{timeout:120000});
+  assert.equal(await responseStatus.getAttribute('data-state'),'ready',await responseStatus.textContent());
+  const response=await saveJson('#sun-response-save','STRATA-sun-direction-response.json');
+  const axes=comparePistonResponse(project.model,JSON.parse(response.text),pistonHash);
+  assert.ok(workers.some(url=>url.includes('/sun_response_worker.js')),'Packaged response map worker loaded.');
+  console.log('Piston response map: '+axes.map(axis=>
+   axis.axis+' '+(100*Math.abs(axis.calculated_total_m2-axis.reference_total_m2)/axis.reference_total_m2).toFixed(4)+'% total area error'
+  ).join(', '));
+  assert.equal(await hashFile(pistonPath),pistonHash);
   await closeModel();
+  assert.ok(await page.locator('#sun-response-save').isDisabled());
   assert.ok(await page.locator('#thermal-export').isDisabled());
   await choose('#workspace-import',{name,mimeType:'application/json',buffer:Buffer.from(text)},piston);
   assert.deepEqual(errors,[]);
@@ -149,7 +182,7 @@ async function verify(){
   await assert.rejects(fetch(base+'/api/status'),'The loopback import service should stop with its window.');
   completed=true;
   console.log('PASS: '+(serviceCheck?'Frozen STRATA window and packaged workspace tested in Chrome':'Frozen STRATA workspace tested in WebView2')+
-   '; bundled Python without system Python on PATH, part and assembly import, model report, thermal worker, project export and reopen, Close Model, and native window/service shutdown.');
+   '; bundled Python without system Python on PATH, part and assembly import, model report, thermal worker, Piston response map, project export and reopen, Close Model, and native window/service shutdown.');
  }catch(error){
   try{console.error((await fs.readFile(path.join(profile,'desktop.log'),'utf8')).split(/\r?\n/).slice(-30).join('\n'));}
   catch{}

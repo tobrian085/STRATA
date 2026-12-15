@@ -37,7 +37,7 @@ Build the desktop ZIP on Windows using x64 Python 3.12:
 
 The executable and ZIP are generated under the ignored `outputs/desktop` folder. The bundle contains the application assets, reader, and validation reports. Development CAD fixtures are local test inputs and stay out of the distribution. Use `--output` to build into a new directory when a prior build exists.
 
-Run `node tools/verify_desktop.cjs outputs/desktop/STRATA-portable/STRATA.exe` on a development Windows machine with Playwright and the optional local CAD fixtures. The test runs against the frozen executable in an isolated WebView2 profile and exercises the import picker, model report, thermal solver, project export data, reopen, and shutdown. If WebView2 cannot render in a restricted test session, append `--check-packed-service` to run the same checks against the bundled service and UI in Chrome. Use the default check on an interactive Windows desktop for WebView2 coverage.
+Run `node tools/verify_desktop.cjs outputs/desktop/STRATA-portable/STRATA.exe` on a development Windows machine with Playwright and the optional local CAD fixtures. The test runs against the frozen executable in an isolated WebView2 profile and exercises the import picker, model report, thermal solver, Piston Sun-direction response map against independent projections, project export data, reopen, and shutdown. If WebView2 cannot render in a restricted test session, append `--check-packed-service` to run the same checks against the bundled service and UI in Chrome. Use the default check on an interactive Windows desktop for WebView2 coverage.
 
 ## Run the demo
 
