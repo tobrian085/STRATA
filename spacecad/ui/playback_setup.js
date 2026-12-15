@@ -376,12 +376,17 @@ function modelComponents(model){
  }
  return nodes;
 }
+function closeModelReport(){
+ const report=byId("desktop-report");
+ if(report.open&&report.dataset.reportKind==="model")report.close();
+}
 function applyModel(model,inspection,fileName){
  const geometry=SpaceFiles.geometry(model),rows=modelComponents(model);
  const nextReport=URL.createObjectURL(new Blob([SpaceFiles.reportHtml(model,inspection)],{type:"text/html"}));
  let nextViewer;
  try{nextViewer=createGeometryViewer(geometry.triangles,geometry.groups);}
  catch(error){URL.revokeObjectURL(nextReport);geometryViewer?.draw?.();throw error;}
+ closeModelReport();
  geometryViewer?.dispose?.();geometryViewer=nextViewer;activeModel=model;activeInspection=inspection;
  modelName=model.source?.name||fileName;modelHash=model.source?.sha256||null;
  updateModelDisplay(geometry.dimensions_mm,geometry.triangles.length);
@@ -404,6 +409,7 @@ function closeModel(){
  clearImportSelection();
  geometryViewer?.dispose?.();
  geometryViewer=null;
+ closeModelReport();
  if(reportUrl)URL.revokeObjectURL(reportUrl);
  reportUrl=null;
  activeModel=null;
@@ -483,11 +489,16 @@ if(window.location?.search==="?desktop=1"){
   link.addEventListener("click",event=>{
    event.preventDefault();
    byId("desktop-report-title").textContent=link.textContent.replace("↗","").trim();
+   report.dataset.reportKind=link.id==="geometry-link"?"model":"validation";
    frame.src=link.href;
    report.showModal();
   });
  }
- report.addEventListener("close",()=>frame.removeAttribute("src"));
+ report.addEventListener("close",()=>{
+  if(report.open)return;
+  frame.removeAttribute("src");
+  delete report.dataset.reportKind;
+ });
 }
 if(window.location?.hash==="#thermal-settings")window.SpaceSettings?.select("thermal-settings");
 })();

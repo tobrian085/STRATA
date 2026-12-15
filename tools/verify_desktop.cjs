@@ -75,7 +75,24 @@ async function verify(){
   const initialMenu=page.locator('#file-menu summary');
   assert.match(await page.title(),/^STRATA/);
   await page.locator('#workspace-import').waitFor({state:'visible'});
-  assert.ok(await page.locator('#model-strip').isHidden());
+  await assertEmptyWorkspace();
+  await page.evaluate(()=>{
+   SpaceWindows.show('environment');
+   SpaceWindows.show('annual');
+   SpaceWindows.minimize('annual');
+  });
+  await page.reload({waitUntil:'load'});
+  await assertEmptyWorkspace();
+
+  async function assertEmptyWorkspace(){
+   assert.ok(await page.locator('#workspace-import').isVisible());
+   assert.ok(await page.locator('#model-strip').isHidden());
+   assert.ok(await page.locator('#window-tray').isHidden());
+   assert.ok(await page.evaluate(()=>Object.values(SpaceWindows.getState()).every(pane=>pane.state==='closed')));
+   const footer=await page.locator('footer').boundingBox();
+   const workspace=await page.locator('#workspace-root').boundingBox();
+   assert.ok(footer&&workspace&&footer.y>=workspace.y+workspace.height-1,'The footer should stay below the model strip and workspace.');
+  }
 
   async function choose(button,file,modelName){
    if(button==='#import-open')await initialMenu.click();
@@ -87,8 +104,8 @@ async function verify(){
   async function closeModel(){
    await initialMenu.click();
    await page.locator('#close-model').click();
-   assert.ok(await page.locator('#workspace-import').isVisible());
-   assert.ok(await page.locator('#model-strip').isHidden());
+   await assertEmptyWorkspace();
+   assert.equal(await page.locator('#file-status').textContent(),'');
   }
 
   async function saveJson(selector,expectedName){
@@ -128,7 +145,14 @@ async function verify(){
   await page.locator('#geometry-link').click();
   await page.frameLocator('#desktop-report-frame').getByRole('heading',{name:rocket,exact:true}).waitFor();
   await page.getByRole('button',{name:'Close report',exact:true}).click();
-  await closeModel();
+  await initialMenu.click();
+  await page.locator('#geometry-link').click();
+  await page.frameLocator('#desktop-report-frame').getByRole('heading',{name:rocket,exact:true}).waitFor();
+  // Invoke Close Model while the native report dialog has focus.
+  await page.locator('#close-model').evaluate(button=>button.click());
+  await page.locator('#desktop-report').waitFor({state:'hidden'});
+  await page.waitForFunction(()=>!document.getElementById('desktop-report-frame').hasAttribute('src'));
+  await assertEmptyWorkspace();
 
   const piston='Piston.SLDASM';
   const pistonPath=path.join(cad,piston);
@@ -182,7 +206,7 @@ async function verify(){
   await assert.rejects(fetch(base+'/api/status'),'The loopback import service should stop with its window.');
   completed=true;
   console.log('PASS: '+(serviceCheck?'Frozen STRATA window and packaged workspace tested in Chrome':'Frozen STRATA workspace tested in WebView2')+
-   '; bundled Python without system Python on PATH, part and assembly import, model report, thermal worker, Piston response map, project export and reopen, Close Model, and native window/service shutdown.');
+   '; bundled Python without system Python on PATH, part and assembly import, model report, thermal worker, Piston response map, project export and reopen, empty startup with saved panes, model report and strip cleanup, and native window/service shutdown.');
  }catch(error){
   try{console.error((await fs.readFile(path.join(profile,'desktop.log'),'utf8')).split(/\r?\n/).slice(-30).join('\n'));}
   catch{}

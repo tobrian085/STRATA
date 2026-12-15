@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const {createManager,definitions}=require('../spacecad/ui/windows.js');
-function harness({storage=new Map(),blocked=false}={}){
+function harness({storage=new Map(),blocked=false,desktop=false}={}){
  let focused=null,notifications=0;
  class Element{
   constructor(id='',tag='DIV'){this.id=id;this.tagName=tag.toUpperCase();this.events={};this.style={};this.dataset={};this.classes=new Set();this.hidden=false;this.attrs={};this.children=[];this.parentNode=null;this.classList={toggle:(k,v)=>v?this.classes.add(k):this.classes.delete(k),add:k=>this.classes.add(k)};}
@@ -25,7 +25,7 @@ function harness({storage=new Map(),blocked=false}={}){
  }
  const proxy=new Element('proxy','BUTTON');proxy.dataset.command='save';menus[0].append(proxy);
  const doc={body,events:{},getElementById:get,createElement:tag=>new Element('',tag),querySelectorAll:s=>s==='.application-menu'?menus:s==='[data-window-action]'?buttons:[proxy],addEventListener(t,f){(this.events[t]||=[]).push(f);},fire(t,e){for(const f of this.events[t]||[])f({preventDefault(){},...e});}};
- const host={events:{},innerWidth:1280,innerHeight:900,Event:class{constructor(type){this.type=type;}},setTimeout:cb=>cb(),dispatchEvent:e=>{assert.equal(e.type,'spacecad:windowschange');notifications++;},addEventListener(t,f){this.events[t]=f;},localStorage:{getItem:k=>{if(blocked)throw Error('blocked');return storage.get(k);},setItem:(k,v)=>{if(blocked)throw Error('blocked');storage.set(k,v);}}};
+ const host={events:{},location:{search:desktop?"?desktop=1":""},innerWidth:1280,innerHeight:900,Event:class{constructor(type){this.type=type;}},setTimeout:cb=>cb(),dispatchEvent:e=>{assert.equal(e.type,'spacecad:windowschange');notifications++;},addEventListener(t,f){this.events[t]=f;},localStorage:{getItem:k=>{if(blocked)throw Error('blocked');return storage.get(k);},setItem:(k,v)=>{if(blocked)throw Error('blocked');storage.set(k,v);}}};
  const api=createManager(doc,host);return {api,get,menus,doc,host,proxy,storage,focused:()=>focused,notifications:()=>notifications};
 }
 const h=harness();
@@ -35,6 +35,21 @@ assert.equal(h.get('viewport-grid').hidden,true);
 assert.equal(h.get('window-tray').hidden,true);
 assert.equal(h.get('workspace-empty').hidden,false);
 assert.deepEqual(harness({storage:h.storage}).api.getState(),h.api.getState());
+h.api.resetLayout();
+h.api.dock('environment','top');
+h.api.float('annual',{left:320,top:120,width:460,height:260});
+h.api.minimize('annual');
+const desktop=harness({storage:new Map(h.storage),desktop:true});
+assert.ok(Object.values(desktop.api.getState()).every(pane=>pane.state==='closed'));
+assert.equal(desktop.get('workspace-empty').hidden,false);
+assert.equal(desktop.get('window-tray').hidden,true);
+desktop.api.show('environment');
+assert.equal(desktop.api.getState().environment.dock,'top');
+desktop.api.show('annual');
+assert.equal(desktop.get('annual-window').style.width,'460px');
+desktop.api.resetLayout();
+assert.equal(desktop.api.getState().thermal.state,'open');
+assert.equal(desktop.api.getState().environment.dock,'right');
 h.api.resetLayout();
 for(const d of definitions){h.api.minimize(d.id);assert.equal(h.get('tab-'+d.id).hidden,false);assert.equal(h.get(d.id+'-window').hidden,true);assert.equal(h.get('workspace-empty').hidden,true);h.api.show(d.id);assert.equal(h.get(d.id+'-window').hidden,false);}
 h.api.show('thermal');assert.equal(h.get('geometry-window').hidden,true);assert.equal(h.api.getState().geometry.state,'open','An inactive grouped tab remains open');

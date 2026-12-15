@@ -22,12 +22,14 @@ function createManager(doc,host){
    if(legacy.geometry==="open"){legacy.geometry="closed";legacy.thermal="open";}
   }
  }catch{}
- // The simulation preset is opt-in for new users and fills missing entries in older saved layouts.
+ // Desktop starts with an empty workspace, keeping any saved pane placement.
+ const startClosed=host.location?.search==="?desktop=1";
  const hasSavedLayout=definitions.some(d=>validStates.includes(saved?.panes[d.id]?.state)||validStates.includes(legacy[d.id]));
  const cleanRect=r=>r&&[r.left,r.top,r.width,r.height].every(Number.isFinite)&&r.width>0&&r.height>0?{left:r.left,top:r.top,width:r.width,height:r.height}:null;
  const entries=Object.fromEntries(definitions.map(d=>{
   const stored=saved?.panes[d.id],fallbackState=hasSavedLayout?d.presetState:"closed";
-  return [d.id,{...d,panel:get(d.id+"-window"),state:validStates.includes(stored?.state)?stored.state:validStates.includes(legacy[d.id])?legacy[d.id]:fallbackState,
+  const state=validStates.includes(stored?.state)?stored.state:validStates.includes(legacy[d.id])?legacy[d.id]:fallbackState;
+  return [d.id,{...d,panel:get(d.id+"-window"),state:startClosed?"closed":state,
    dock:stored&&(stored.dock===null||slots.includes(stored.dock))?stored.dock:d.dock,maximized:false,floatRect:cleanRect(stored?.floatRect)}];
  }));
  const active=Object.fromEntries(slots.map(slot=>[slot,typeof saved?.active?.[slot]==="string"?saved.active[slot]:null]));

@@ -201,7 +201,14 @@ async function run(){
  get('import-file').files=[{name:'late.strata.json',size:1000,text:()=>delayedRead}];
  const pendingImport=get('import-file').fire('change');
  assert.equal(get('workspace-import').disabled,true);
+ const modelReport=get('desktop-report');
+ modelReport.open=true;modelReport.dataset.reportKind='model';
+ modelReport.close=()=>{modelReport.open=false;};
  get('close-model').fire('click');
+ assert.equal(modelReport.open,false,'The active model report must close with the file');
+ assert.equal(get('model-name').textContent,'');
+ assert.equal(get('model-mesh').textContent,'');
+ assert.equal(get('file-status').textContent,'');
  assert.equal(get('data-sun-response').disabled,true);
  assert.equal(get('sun-response-save').disabled,true);
  assert.equal(closedWorkspaces,1);
