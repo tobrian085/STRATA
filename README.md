@@ -21,7 +21,7 @@ Native assembly import now reads Piston.SLDASM: four placed components, 16,496 t
 
 Import limits: exact B-rep surfaces and editable features are not reconstructed. Assembly support covers the observed complete, visible flat-assembly cache profile and a single saved display state. Nested, flexible, virtual, hidden, suppressed, stale, simplified or assembly-feature profiles are rejected. Solid component overrides and a conservative validated single-body appearance profile are supported; unresolved color mapping stays gray with a warning. Textures and general face/body appearance mapping remain pending. No historical external reference paths are opened. Independent dimensional/material comparison in SolidWorks remains pending.
 
-The application includes circular two-body time propagation and approximate date-based Sun positioning. Pending: higher-fidelity orbits/ephemerides, finite-disc eclipses, attitude histories, response maps, sweeps, solar-cell power, broader assembly profiles, higher-fidelity thermal response, and other environment modules. Actual NASA GMAT R2026a comparisons have now been run across 2026; the matched two-body reference passes, and the new Cartesian J2 comparison also passes its reference-year gate. No published-hardware thermal comparison has been run.
+The application includes circular two-body time propagation and approximate date-based Sun positioning. Pending: higher-fidelity orbits/ephemerides, finite-disc eclipses, attitude histories, sweeps, solar-cell power, broader assembly profiles, higher-fidelity thermal response, and other environment modules. Actual NASA GMAT R2026a comparisons have now been run across 2026; the matched two-body reference passes, and the new Cartesian J2 comparison also passes its reference-year gate. No published-hardware thermal comparison has been run.
 
 ## Portable Windows desktop app
 
@@ -239,6 +239,16 @@ The supplied production pipeline is a planning reference. The user expanded its 
 
 Stage 1 reference eclipse evidence is recorded: the matched two-body gate and new Cartesian J2 reference-year gate pass. Their scope remains the recorded starting orbit, controlled point Sun and spherical Earth. Native CAD work also needs independent dimensional/material comparison and broader configuration/body mapping; current assembly support remains limited to its validated saved-cache profile.
 
+
+## Sun-direction response map
+
+Import a model and open **Data → Sun-direction response**. Choose the number of directions and shadow sampling resolution, then calculate and export the map as JSON. The export lists each Sun vector in the CAD axes and the sunlit projected area for every component in square meters. The whole model casts shadows. The map uses parallel rays, saved mesh normals and opaque geometry.
+
+The tumble mean uses equal-weight directions distributed over the sphere. The six additional model-axis directions provide spot checks and are excluded from the mean. The calculation uses the active geometry. Orbit, eclipse, material and camera settings are separate. Increase the direction count and shadow resolution to check convergence when a result depends on narrow shadows.
+
+Run `node tests/test_sun_response.cjs` to check directional projection of a 10 × 10 × 34 cm box, its analytic 0.039 m² tumble mean, and a hand-computed two-plate shadow. With the workspace server running, `node tools/verify_sun_response_workspace.cjs http://127.0.0.1:8773/` checks native Piston import and map export against independent orthographic area estimates for +X and +Z. It requires the local Piston fixture, Playwright and Chrome.
+
+The 4,096-direction box check returned 0.0390000523 m², a relative error of 0.000134%. The Piston check imported four components and 16,496 triangles. With 16 sphere directions and a shadow resolution of four, the assembly totals differed from the independent 640 × 640 orthographic reference by 0.0842% for +X and 0.0300% for +Z.
 
 ## Material-aware thermal screening
 

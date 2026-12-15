@@ -2,12 +2,14 @@
 (function(root){
 "use strict";
 const names={"thermal-settings":"Thermal setup","validation-settings":"Validation","orbit-settings":"Orbit & part","sun-settings":"Sun positioning","playback-settings":"Playback options",
- "appearance-settings":"Appearance","reading-settings":"Simulation readings","limits-settings":"Assumptions & limits","model-settings":"Model components","date-settings":"Simulation dates","range-report-settings":"Date-range report"};
+ "appearance-settings":"Appearance","reading-settings":"Simulation readings","limits-settings":"Assumptions & limits","model-settings":"Model components","date-settings":"Simulation dates","range-report-settings":"Date-range report","sun-response-settings":"Sun-direction response"};
 function createSettings(doc,host){
  const sections=Array.from(doc.querySelectorAll("[data-settings-section]"));let selected="orbit-settings";
  function select(id,show=true){
   if(!names[id])throw Error("Unknown properties section.");
-  if(id==="range-report-settings"&&doc.getElementById("data-range-report")?.disabled)return;selected=id;
+  if(id==="range-report-settings"&&doc.getElementById("data-range-report")?.disabled)return;
+  if(id==="sun-response-settings"&&doc.getElementById("data-sun-response")?.disabled)return;
+  selected=id;
   for(const section of sections){section.hidden=section.id!==id;if(section.tagName==="DETAILS")section.open=section.id===id;}
   doc.getElementById("settings-title").textContent=names[id];
   if(show){host.SpaceWindows.show("settings");const scroll=doc.getElementById("settings-window")?.querySelector(".options-scroll");if(scroll)scroll.scrollTop=0;const inner=doc.getElementById(id).querySelector(".thermal-page-scroll");if(inner)inner.scrollTop=0;const input=doc.getElementById(id).querySelector("input,select,button");if(input)input.focus({preventScroll:true});}

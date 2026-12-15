@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const SpaceOrbit=require('../spacecad/ui/orbit_math.js'),SpaceScene=require('../spacecad/ui/scene_math.js'),SpaceTime=require('../spacecad/ui/time_math.js');
 const SpaceSolar=require('../spacecad/ui/solar_math.js');
 class Element{
- constructor(){this.events={};this.style={};this.classList={toggle(){}};this.validity={valid:true};this._value='';this.children=[];}
+ constructor(){this.events={};this.style={};this.dataset={};this.classList={toggle(){}};this.validity={valid:true};this._value='';this.children=[];}
  set value(v){this._value=String(v);this.valueWrites=(this.valueWrites||0)+1;}get value(){return this._value;}
  set disabled(v){this._disabled=v;this.disabledWrites=(this.disabledWrites||0)+1;}get disabled(){return this._disabled||false;}
  addEventListener(t,cb){this.events[t]=cb;}fire(t){return this.events[t]({target:this,preventDefault(){}});}
@@ -34,6 +34,7 @@ const sandbox={
  SpaceSceneView:{draw:(canvas,state,light)=>{lastScene=light;lastDraw=state;},drawSeason:(canvas,light)=>assert.equal(light,lastScene)},Blob,
  URL:{createObjectURL:blob=>{savedBlob=blob;return 'blob:test';},revokeObjectURL(){}},setTimeout:cb=>cb()};
 vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../spacecad/ui/file_io.js'),'utf8'),sandbox);
+vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../spacecad/ui/sun_response_view.js'),'utf8'),sandbox);
 vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../spacecad/ui/playback_setup.js'),'utf8'),sandbox);
 const edit=(id,v,type='input')=>{
  if(id==='time-slider')v=Number(v)/(Number(get('time-elapsed').max))*1000000;
@@ -44,6 +45,7 @@ function frame(delta){ms+=delta;const [id,callback]=frames.entries().next().valu
 const play=()=>get('time-play').fire('click'),reset=()=>get('reset').fire('click');
 async function load(value){get('file').files=[{size:5000,text:async()=>JSON.stringify(value)}];await get('file').fire('change');}
 async function run(){
+ assert.equal(get('data-sun-response').disabled,false);
  assert.equal(get('time-state').textContent,'Paused');assert.equal(frames.size,0);
  for(const duration of [5676.9780285258585,0.001,1,12345678.9012345,31622400]){
   edit('time-duration',duration/3600);
@@ -200,6 +202,8 @@ async function run(){
  const pendingImport=get('import-file').fire('change');
  assert.equal(get('workspace-import').disabled,true);
  get('close-model').fire('click');
+ assert.equal(get('data-sun-response').disabled,true);
+ assert.equal(get('sun-response-save').disabled,true);
  assert.equal(closedWorkspaces,1);
  assert.equal(geometryDisposals,2);
  assert.equal(get('model-strip').hidden,true);

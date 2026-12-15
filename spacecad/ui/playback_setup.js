@@ -49,6 +49,7 @@ function updateModelDisplay(dimensions,triangleCount){
 updateModelDisplay(boot.geometry?.dimensions_mm,boot.triangles);
 const environmentCamera=SpaceSceneCamera.createController(canvas,byId("environment-reset"),draw);
 const periodReport=SpacePeriodView.createController(document,window);
+const sunResponse=SpaceSunResponseView.createController(document,window,{workerRevision:boot.thermal_worker_revision});
 const eclipseResults=SpaceEclipseView.createController(document,window,{seek:value=>{if(sceneValid&&controlsValid)seek(value);},onComplete:()=>updatePeriodReport()});
 const thermal=SpaceThermalUI.createController(document,window,{getContext:()=>({valid:sceneValid&&controlsValid,orbit:reference?.orbit,scene:sceneConfig,duration_s:clock.state().duration_s,eclipses:eclipseResults.getResult?.(),worker_revision:boot.thermal_worker_revision}),onComputed:()=>draw(),onImport:beginImport,onTogglePlayback:()=>{window.SpaceWindows.show('playback');byId('time-play').click();}});
 function optionsMessage(text,error){byId("options-feedback").textContent=text;byId("options-feedback").classList.toggle("error",error);}
@@ -386,7 +387,7 @@ function applyModel(model,inspection,fileName){
  updateModelDisplay(geometry.dimensions_mm,geometry.triangles.length);
  byId("model-components").replaceChildren(...rows);byId("geometry-link").href=nextReport;
  if(reportUrl)URL.revokeObjectURL(reportUrl);reportUrl=nextReport;
- thermal.setModel(model);window.SpaceWindows.show("thermal");updatePeriodReport();
+ thermal.setModel(model);sunResponse.setModel(model);window.SpaceWindows.show("thermal");updatePeriodReport();
 }
 function importNotice(phase,text){byId('file-status').textContent=text;thermal.setImportState?.({phase,message:text});}
 const importButtons=[byId("import-open"),byId("workspace-import")];
@@ -416,6 +417,7 @@ function closeModel(){
  byId("model-components").replaceChildren(emptyNote);
  updateModelDisplay();
  thermal.setModel(null);
+ sunResponse.setModel(null);
  periodReport.invalidate();
  thermal.setImportState?.({phase:"ready",message:"Import a CAD model to get started."});
  window.SpaceWindows.closeAll();
@@ -473,7 +475,7 @@ window.addEventListener("resize",draw);
 window.addEventListener("spacecad:themechange",draw);
 window.addEventListener("spacecad:windowschange",draw);
 if(window.ResizeObserver){const observer=new window.ResizeObserver(draw);observer.observe(canvas);observer.observe(byId("season-view"));}
-thermal.setModel(activeModel);fill(boot.initial_setup.orbit);fillScene(boot.initial_scene);update();
+thermal.setModel(activeModel);sunResponse.setModel(activeModel);fill(boot.initial_setup.orbit);fillScene(boot.initial_scene);update();
 thermal.setImportState?.({phase:'ready',message:activeModel?'Loaded '+modelName:'Import a CAD model to get started.'});
 if(window.location?.search==="?desktop=1"){
  const report=byId("desktop-report"),frame=byId("desktop-report-frame");
